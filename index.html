@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<!-- Isi halaman diatur lewat data.json; ubah melalui /admin/ -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aufst · Khaerul Mahruf · Teknologi, Operasional & Kreatif</title>
+<meta name="description" content="Portofolio Khaerul Mahruf (Aufst): Fleet Control Staff di Graha Trans, mahasiswa D4 Rekayasa Jaringan Komputer, berpengalaman di teknologi, operasional, administrasi, dan kreatif.">
+<link rel="canonical" href="https://aufst.my.id/">
+<meta property="og:title" content="Aufst · Khaerul Mahruf">
+<meta property="og:description" content="Teknologi, operasional & kreatif dalam satu profil.">
+<meta property="og:url" content="https://aufst.my.id/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#14171E">
+<meta property="og:image" content="https://aufst.my.id/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID"><meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>(function(){try{var q=location.search.match(/[?&]theme=(dark|light|paper)/),t=q?q[1]:localStorage.getItem('aufst_theme');if(t&&t!=='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#14171E;--bg2:#1B1F29;--bg3:#222734;--ink:#F3F1EC;--mut:#A3AAB8;--dim:#6E7686;
+  --blue:#2F6BFF;--blue2:#5B8CFF;--org:#FF8A2B;--line:rgba(255,255,255,.09);
+  --disp:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+  --body:"Inter","Segoe UI",system-ui,sans-serif;
+  --hand:"Caveat","Segoe Print","Comic Sans MS",cursive;
+  --w:1200px;--tline:rgba(255,255,255,.25);--hdr:rgba(20,23,30,.86);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 32px}
+.box{display:inline-block;padding:0 .18em;line-height:1.08;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.nw{white-space:nowrap}
+.box.o{background:var(--org);color:#1A1206}
+.box.b{background:var(--blue);color:#fff}
+.lbl{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:700;font-size:.92rem;letter-spacing:.12em;text-transform:uppercase}
+.lbl i{color:var(--org);font-style:normal;font-size:1.1em}
+.lnk{display:inline-flex;align-items:center;gap:8px;font-family:var(--disp);font-weight:700;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding-bottom:4px;border-bottom:2px solid var(--ink);transition:gap .25s,color .2s,border-color .2s}
+.lnk:hover{gap:13px;color:var(--org);border-color:var(--org)}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+header.sc{background:var(--hdr);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:84px;transition:height .3s}
+header.sc .nav{height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--disp);font-weight:700;font-size:1.5rem;letter-spacing:-.01em}
+.logo svg{width:34px;height:34px}
+.logo b{color:var(--org)}
+.menu{display:flex;align-items:center;gap:30px;list-style:none}
+.menu a{text-decoration:none;font-size:.98rem;color:#DDE1E8;transition:color .2s}
+.menu a:hover{color:var(--org)}
+.menu .cv{padding:9px 18px;border:1.5px solid var(--ink);border-radius:999px;font-weight:600;font-size:.88rem}
+.menu .cv:hover{background:var(--ink);color:var(--bg)}
+.burger{display:none;width:40px;height:40px;background:none;border:0;cursor:pointer;position:relative}
+.burger span{position:absolute;left:6px;right:6px;height:2px;background:var(--ink);transition:transform .3s,opacity .3s}
+.burger span:nth-child(1){top:13px}.burger span:nth-child(2){top:19px;left:14px}.burger span:nth-child(3){top:25px}
+header.open .burger span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+header.open .burger span:nth-child(2){opacity:0}
+header.open .burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* hero */
+.hero{position:relative;min-height:880px;padding-top:84px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 420px at 50% 42%,rgba(47,107,255,.16),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;height:796px}
+.h-left{position:absolute;left:32px;top:120px;width:540px;z-index:3}
+.bar{display:block;width:120px;height:6px;background:var(--ink);margin-bottom:38px;transform-origin:left;animation:grow .9s .2s cubic-bezier(.2,.7,.2,1) both}
+.hello{font-family:var(--hand);font-size:2rem;color:var(--org);line-height:1;margin-bottom:6px;animation:fadeUp .7s .3s both}
+h1{font-family:var(--disp);font-weight:700;font-size:clamp(2.4rem,4.4vw,3.85rem);line-height:1.08;letter-spacing:-.025em;text-shadow:0 2px 24px rgba(20,23,30,.55);animation:fadeUp .8s .4s both}
+h1 .box{margin:.06em 0}
+.intro{max-width:400px;color:var(--mut);margin-top:24px;font-size:1.02rem;animation:fadeUp .8s .55s both}
+.down{margin-top:52px;width:104px;height:104px;border-radius:50%;background:var(--blue);display:grid;place-items:center;text-decoration:none;box-shadow:0 14px 40px rgba(47,107,255,.35);transition:transform .3s,background .3s;animation:fadeUp .8s .7s both}
+.down:hover{transform:translateY(4px);background:var(--blue2)}
+.down svg{width:34px;height:34px;animation:nudge 2.4s 1.6s ease-in-out infinite}
+
+.h-photo{position:absolute;left:50%;bottom:0;width:450px;transform:translateX(-40%);z-index:2;animation:rise 1.1s .25s cubic-bezier(.2,.7,.2,1) both}
+.h-photo img{width:100%;height:auto;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%)}
+.ring{position:absolute;left:50%;top:-34px;width:440px;height:440px;transform:translateX(-50%);z-index:-1}
+.ring circle{fill:none}
+.ring .r1{stroke:rgba(255,255,255,.08);stroke-width:1}
+.ring .r2{stroke:var(--org);stroke-width:2;stroke-dasharray:4 12;stroke-linecap:round;transform-origin:220px 220px;animation:spin 40s linear infinite}
+.ring .r3{stroke:var(--blue);stroke-width:2.5;stroke-dasharray:180 1200;stroke-linecap:round;transform-origin:220px 220px;animation:spin 14s linear infinite reverse}
+.note{position:absolute;font-family:var(--hand);font-size:1.5rem;color:var(--org);white-space:nowrap;z-index:3;animation:fadeUp .8s 1.2s both}
+.note svg{position:absolute;width:56px;height:40px;stroke:var(--org);fill:none;stroke-width:2;stroke-linecap:round}
+.note.n1{left:-104px;top:150px;transform:rotate(-6deg)}
+.note.n1 svg{left:72px;top:26px}
+
+.h-right{position:absolute;right:32px;top:212px;width:300px;z-index:3}
+.h-right section{padding:26px 0;border-bottom:1px solid var(--line);animation:fadeL .8s both}
+.h-right section:nth-child(1){padding-top:0;animation-delay:.6s}
+.h-right section:nth-child(2){animation-delay:.75s}
+.h-right section:nth-child(3){border:0;animation-delay:.9s}
+.h-right h2{font-family:var(--disp);font-size:.95rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+.h-right p{color:var(--mut);font-size:.95rem;margin-bottom:18px}
+.soc{display:flex;gap:10px}
+.soc a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);transition:background .25s,border-color .25s,transform .25s}
+.soc a:hover{background:var(--blue);border-color:var(--blue);transform:translateY(-3px)}
+.soc svg{width:18px;height:18px;fill:var(--ink)}
+
+/* about */
+.about{background:var(--bg2);padding:130px 0 110px;position:relative}
+.ab-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:80px;align-items:end}
+.about h2{font-family:var(--disp);font-size:clamp(2rem,3.6vw,3rem);line-height:1.15;letter-spacing:-.02em;margin-top:22px}
+.about .lead{color:var(--mut);margin-top:22px;max-width:560px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:38px 30px}
+.stat b{display:block;font-family:var(--disp);font-size:clamp(3rem,5vw,4.2rem);line-height:1;letter-spacing:-.03em}
+.stat b sup{font-size:.45em;color:var(--org);vertical-align:top;margin-left:2px}
+.stat span{display:block;color:var(--mut);font-size:.92rem;margin-top:10px;max-width:190px}
+.sketch{margin-top:90px;position:relative}
+.sketch svg{width:100%;height:auto;overflow:visible}
+.sketch .sk-tall{display:none}
+.sketch .ln{fill:none;stroke:#D9DDE5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sketch .fa{stroke:rgba(217,221,229,.28)}
+.sketch .ac{stroke:var(--org)}
+.sketch .bl{stroke:var(--blue2)}
+.sketch .dash{stroke-dasharray:3 9}
+.sketch text{font-family:var(--hand);font-size:26px;fill:var(--org)}
+.sketch .dr{stroke-dasharray:var(--L);stroke-dashoffset:var(--L);transition:stroke-dashoffset 2.2s cubic-bezier(.4,.1,.2,1)}
+.sketch.on .dr{stroke-dashoffset:0}
+.sketch text{opacity:0;transition:opacity .6s 1.6s}
+.sketch.on text{opacity:1}
+.sketch .pencil{position:absolute;width:70px;height:70px;min-width:0;top:-30px;left:-10px;offset-rotate:0deg;opacity:0}
+.sketch.on .pencil{animation:pencil 3s .2s ease-in-out forwards}
+
+/* sections */
+.sec{padding:120px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:54px;flex-wrap:wrap}
+.sh h2{font-family:var(--disp);font-size:clamp(2rem,3.6vw,3rem);line-height:1.1;letter-spacing:-.02em;margin-top:18px}
+.sh p{color:var(--mut);max-width:380px}
+
+/* experience */
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{font:600 .86rem var(--body);color:var(--mut);background:transparent;border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer;transition:all .2s}
+.chips button:hover{color:var(--ink);border-color:var(--mut)}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tl{position:relative}
+.tl::before{content:"";position:absolute;left:190px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.it{display:grid;grid-template-columns:190px 1fr;transition:opacity .35s,filter .35s}
+.it.off{display:none!important}
+.it.pop{animation:popIn .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes popIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.fcount{display:block;margin:-30px 0 26px;color:var(--mut);font-size:.9rem;min-height:1.4em}
+.fcount b{color:var(--ink)}
+.chips button{position:relative}
+.chips button .n{font-size:.74rem;opacity:.65;margin-left:6px}
+.it .d{font-family:var(--disp);font-weight:600;font-size:.9rem;color:var(--dim);padding:26px 34px 0 0;text-align:right;position:relative}
+.it .d::after{content:"";position:absolute;right:-6px;top:32px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--dim);z-index:1;transition:all .3s}
+.it.now .d{color:var(--org)}
+.it.now .d::after{background:var(--org);border-color:var(--org);box-shadow:0 0 0 6px rgba(255,138,43,.18)}
+.it .c{padding:20px 0 20px 40px}
+.card{padding:22px 26px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.025),transparent);transition:border-color .3s,transform .3s,background .3s}
+.it:hover .card{border-color:rgba(255,255,255,.2);transform:translateX(6px);background:rgba(255,255,255,.035)}
+.card .top{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap}
+.card h3{font-family:var(--disp);font-size:1.22rem;letter-spacing:-.01em}
+.card .co{color:var(--mut);font-size:.93rem;margin-top:2px}
+.card p{color:#C4C9D3;font-size:.94rem;margin-top:12px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;border-radius:6px;white-space:nowrap}
+.t-tek{background:rgba(47,107,255,.16);color:#8EB0FF}
+.t-ops{background:rgba(255,138,43,.15);color:#FFB273}
+.t-adm{background:rgba(255,255,255,.08);color:#D3D7DE}
+.t-kre{background:rgba(190,120,255,.15);color:#D3A9FF}
+
+/* works */
+.works{background:var(--bg2)}
+.wg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.wg.f1 .wk:first-child,.wg.f2 .wk:first-child,.wg.f2 .wk:last-child{grid-column:span 2}
+.wg.f1 .wk:first-child .vis,.wg.f2 .wk:first-child .vis,.wg.f2 .wk:last-child .vis{height:250px}
+@media (max-width:900px){.wg.f1 .wk,.wg.f2 .wk{grid-column:auto!important}.wg .wk .vis{height:170px!important}}
+.wk{border-radius:16px;overflow:hidden;background:var(--bg);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .35s,border-color .35s,box-shadow .35s}
+.wk:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.18);box-shadow:0 22px 50px rgba(0,0,0,.35)}
+.wk .vis{height:170px;position:relative;display:grid;place-items:center;background:var(--bg3);overflow:hidden}
+.wk .vis::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:22px 22px;opacity:.6}
+.wk .vis img{position:relative;width:100%;height:100%;object-fit:cover}
+.wk .vis svg{position:relative;width:150px;height:110px;fill:none;stroke:#E6E9EF;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s}
+.wk:hover .vis svg{transform:scale(1.07) rotate(-2deg)}
+.wk .vis .a{stroke:var(--org)}
+.wk .vis .b{stroke:var(--blue2)}
+.wk .no{position:absolute;left:14px;top:12px;font-family:var(--disp);font-weight:700;color:var(--mut);font-size:.82rem;z-index:1;background:rgba(20,23,30,.8);padding:3px 8px;border-radius:6px}
+.wk .st{position:absolute;right:16px;top:14px;z-index:1}
+.st.live{background:var(--org);color:#1A1206}
+.st.dev{background:rgba(255,255,255,.1);color:#D3D7DE}
+.wk .bd{padding:24px 24px 26px;display:flex;flex-direction:column;flex:1}
+.wk .cat{font-size:.76rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--blue2)}
+.wk h3{font-family:var(--disp);font-size:1.32rem;margin:8px 0 10px;letter-spacing:-.01em}
+.wk p{color:var(--mut);font-size:.93rem;flex:1}
+.wk .ft{display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:.84rem;color:var(--dim)}
+.wk .ft a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--org)}
+.wk .ft a:hover{color:var(--org)}
+
+/* skills + edu */
+.se{display:grid;grid-template-columns:1fr 1fr;gap:70px}
+.sk-grp{padding:22px 0;border-top:1px solid var(--line)}
+.sk-grp:first-child{border-top:0;padding-top:0}
+.sk-grp h3{font-family:var(--disp);font-size:1.02rem;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.sk-grp h3 i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills span{font-size:.9rem;padding:7px 13px;border-radius:999px;border:1px solid var(--line);color:#D6DAE1;transition:border-color .2s,color .2s}
+.pills span:hover{border-color:var(--org);color:#fff}
+.langs{color:var(--mut);font-size:.92rem;margin-top:22px}
+.ed h3.t{font-family:var(--disp);font-size:.86rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
+.ed h3.t:not(:first-child){margin-top:34px}
+.er{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:13px 0;border-bottom:1px dashed var(--line)}
+.er span{font-family:var(--disp);font-weight:600;color:var(--org);font-size:.88rem;padding-top:2px}
+.er b{display:block;font-weight:600}
+.er small{color:var(--mut);font-size:.88rem}
+
+/* contact */
+.contact{padding:120px 0 60px;position:relative;overflow:hidden}
+.cta{position:relative;border-radius:24px;padding:72px 64px;background:linear-gradient(135deg,#1F2C55 0%,#1B1F29 60%);border:1px solid rgba(91,140,255,.25);overflow:hidden}
+.cta::after{content:"";position:absolute;right:-120px;bottom:-160px;width:420px;height:420px;border-radius:50%;border:2px dashed rgba(255,138,43,.35);animation:spin 60s linear infinite}
+.cta h2{font-family:var(--disp);font-size:clamp(2.2rem,4.6vw,3.8rem);line-height:1.1;letter-spacing:-.025em;max-width:760px;position:relative}
+.cta p{color:var(--mut);margin-top:20px;max-width:520px;position:relative}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px;position:relative;z-index:1}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:999px;font-weight:600;font-size:.95rem;text-decoration:none;border:1.5px solid var(--tline);transition:all .25s}
+.btn:hover{border-color:var(--ink);transform:translateY(-2px)}
+.btn.p{background:var(--org);border-color:var(--org);color:#1A1206}
+.btn.p:hover{background:#FFA052}
+.btn svg{width:17px;height:17px;fill:currentColor}
+footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:60px;padding-top:26px;border-top:1px solid var(--line);color:var(--dim);font-size:.88rem}
+
+
+/* lang toggle */
+.lang{display:flex;border:1.5px solid var(--tline);border-radius:999px;background:none;cursor:pointer;padding:3px;gap:2px}
+.lang span{font:700 .74rem var(--disp);letter-spacing:.06em;padding:5px 9px;border-radius:999px;color:var(--mut);transition:.2s}
+html[lang=id] .lang [data-l=id],html[lang=en] .lang [data-l=en]{background:var(--ink);color:var(--bg)}
+/* case study */
+.wk .case{background:none;border:0;color:var(--org);font:600 .84rem var(--body);cursor:pointer;padding:0;border-bottom:1.5px solid transparent}
+.wk .case:hover{border-color:var(--org)}
+.wk .ft .demo{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--blue2)}
+.wk .ft .demo:hover{color:var(--blue2)}
+.wk .vis img{object-position:top}
+.mbody #mLink .btn{margin-right:8px}
+.wk .ft .lk{display:flex;gap:14px;align-items:center}
+.wk .vis.shot{cursor:zoom-in}
+.modal{position:fixed;inset:0;z-index:80;background:rgba(8,10,14,.78);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px;animation:fadeIn .25s}
+.modal[hidden]{display:none}
+.mbox{position:relative;width:min(820px,100%);max-height:calc(100vh - 40px);overflow:auto;background:var(--bg2);border:1px solid var(--line);border-radius:18px;animation:fadeUp .35s}
+.mclose{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:1rem;cursor:pointer;z-index:2}
+.mimg img{width:100%;display:block;border-bottom:1px solid var(--line)}
+.mbody{padding:28px 32px 32px}
+.mbody .cat{font-size:.76rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--blue2)}
+.mbody h3{font-family:var(--disp);font-size:1.7rem;margin:6px 0 18px}
+.mbody h4{font-family:var(--disp);font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:var(--org);margin:18px 0 6px}
+.mbody p{color:#C9CED8}
+.mbody .btn{margin-top:22px}
+@keyframes fadeIn{from{opacity:0}}
+/* contact form */
+.cform{position:relative;z-index:1;margin-top:34px;padding-top:30px;border-top:1px solid rgba(255,255,255,.12);display:grid;gap:14px;max-width:720px}
+.cform .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cform label{display:flex;flex-direction:column;gap:6px;font-size:.84rem;font-weight:600;color:var(--mut)}
+.cform input,.cform textarea{font:400 .98rem var(--body);color:var(--ink);background:rgba(10,12,18,.5);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;outline:none;resize:vertical;transition:border-color .2s}
+.cform input:focus,.cform textarea:focus{border-color:var(--org)}
+.cform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.cform .frow{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.cform button{cursor:pointer;font-family:var(--body)}
+.fstat{font-size:.9rem;color:var(--mut)}
+.fstat.ok{color:#5EE39A}.fstat.bad{color:#FF8F8F}
+@media (max-width:600px){.cform .row2{grid-template-columns:1fr}.mbody{padding:22px 20px 24px}.mbody h3{font-size:1.35rem}}
+@media (max-width:900px){.menu li:last-child{padding-top:16px}}
+
+
+/* theme picker */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tools{display:flex;align-items:center;gap:10px}
+.thm-wrap{position:relative}
+.thm{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--tline);background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:border-color .2s,transform .3s}
+.thm:hover{border-color:var(--org);transform:rotate(30deg)}
+.thm svg{width:18px;height:18px}
+.thm-menu{position:absolute;right:0;top:calc(100% + 10px);min-width:180px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 18px 40px rgba(0,0,0,.22);z-index:70;animation:fadeUp .2s}
+.thm-menu[hidden]{display:none}
+.thm-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;background:none;border-radius:9px;color:var(--ink);font:500 .92rem var(--body);cursor:pointer;text-align:left}
+.thm-menu button:hover,.thm-menu button:focus-visible{background:var(--bg3);outline:none}
+.thm-menu button[aria-checked="true"]::after{content:"✓";margin-left:auto;color:var(--org);font-weight:700}
+.thm-menu i{width:20px;height:20px;border-radius:6px;border:1px solid var(--line);flex:none}
+body,header.sc,.about,.works,.card,.wk,.cta{transition:background-color .35s,color .35s,border-color .35s}
+
+/* ===== Tema Terang & Kertas ===== */
+html[data-theme=light]{--bg:#F5F6F8;--bg2:#FFFFFF;--bg3:#EDF0F4;--ink:#14171E;--mut:#525A69;--dim:#8A92A1;--blue:#2F6BFF;--blue2:#2457D6;--org:#F07A12;--line:rgba(20,23,30,.1);--tline:rgba(20,23,30,.22);--hdr:rgba(245,246,248,.88)}
+html[data-theme=paper]{--bg:#F3EEE3;--bg2:#EAE2D1;--bg3:#E2D8C3;--ink:#2A2620;--mut:#655D50;--dim:#978C7A;--blue:#2F5FD9;--blue2:#2350C4;--org:#E2701A;--line:rgba(42,38,32,.14);--tline:rgba(42,38,32,.28);--hdr:rgba(243,238,227,.9)}
+html[data-theme=paper] body{background-image:radial-gradient(rgba(42,38,32,.07) 1px,transparent 1.2px);background-size:20px 20px}
+html[data-theme=paper] .about,html[data-theme=paper] .works{background-image:repeating-linear-gradient(transparent 0 31px,rgba(47,95,217,.07) 31px 32px)}
+html[data-theme] .menu a{color:var(--ink)}
+html[data-theme] h1{text-shadow:none}
+html[data-theme] .hero::before{background:radial-gradient(600px 420px at 50% 42%,rgba(47,107,255,.10),transparent 70%)}
+html[data-theme] .ring .r1{stroke:rgba(0,0,0,.1)}
+html[data-theme] .sketch .ln{stroke:var(--ink)}
+html[data-theme] .sketch .fa{stroke:rgba(0,0,0,.18)}
+html[data-theme] .sketch .ac{stroke:var(--org)}
+html[data-theme] .sketch .bl{stroke:var(--blue)}
+html[data-theme] .card{background:var(--bg2)}
+html[data-theme=paper] .card{background:rgba(255,255,255,.45)}
+html[data-theme=paper] .it:hover .card{background:rgba(255,255,255,.75)}
+html[data-theme] .it:hover .card{border-color:rgba(0,0,0,.18);background:var(--bg2);box-shadow:0 10px 28px rgba(0,0,0,.06)}
+html[data-theme] .card p,html[data-theme] .mbody p{color:#3D4452}
+html[data-theme=paper] .card p,html[data-theme=paper] .mbody p{color:#4A4338}
+html[data-theme] .t-tek{background:rgba(47,107,255,.12);color:#2152CC}
+html[data-theme] .t-ops{background:rgba(240,122,18,.14);color:#A9500A}
+html[data-theme] .t-adm{background:rgba(0,0,0,.06);color:#4A5160}
+html[data-theme] .t-kre{background:rgba(140,70,220,.12);color:#6E35B8}
+html[data-theme] .wk{background:var(--bg)}
+html[data-theme=light] .wk{background:#FAFBFC}
+html[data-theme] .wk:hover{border-color:rgba(0,0,0,.16);box-shadow:0 22px 50px rgba(0,0,0,.08)}
+html[data-theme] .wk .vis svg{stroke:var(--ink)}
+html[data-theme] .wk .no{background:rgba(255,255,255,.85)}
+html[data-theme] .st.dev{background:rgba(0,0,0,.08);color:#4A5160}
+html[data-theme] .pills span{color:var(--ink)}
+html[data-theme] .pills span:hover{color:var(--ink)}
+html[data-theme=light] .cta{background:linear-gradient(135deg,#E2EBFF 0%,#FFFFFF 65%);border-color:rgba(47,107,255,.22)}
+html[data-theme=paper] .cta{background:linear-gradient(135deg,#E4D9C2 0%,#F3EEE3 70%);border-color:rgba(42,38,32,.18)}
+html[data-theme] .btn:hover{border-color:var(--ink)}
+html[data-theme] .modal{background:rgba(20,23,30,.5)}
+html[data-theme] .mbox{background:var(--bg2)}
+html[data-theme] .cform{border-top-color:rgba(0,0,0,.12)}
+html[data-theme] .cform input,html[data-theme] .cform textarea{background:rgba(255,255,255,.8);border-color:rgba(0,0,0,.15)}
+html[data-theme] .fstat.ok{color:#178548}
+html[data-theme] .fstat.bad{color:#C33232}
+html[data-theme] .thm-menu{box-shadow:0 18px 40px rgba(0,0,0,.12)}
+@media (max-width:900px){.tools{padding-top:16px}.thm-menu{right:auto;left:0}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes fadeL{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translate(-40%,50px)}to{opacity:1;transform:translate(-40%,0)}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+@keyframes pencil{0%{opacity:0;left:0%}8%{opacity:1}90%{opacity:1;left:88%}100%{opacity:0;left:90%}}
+
+/* responsive */
+@media (max-width:1100px) and (min-width:901px){
+  .hero{min-height:0}
+  .hero .wrap{height:auto;display:grid;grid-template-columns:1fr 360px;column-gap:24px;padding-top:40px}
+  .h-left,.h-photo,.h-right{position:relative;left:auto;right:auto;top:auto;bottom:auto;transform:none;width:auto}
+  .h-left{align-self:center;padding-bottom:40px}
+  .h-photo{align-self:end;animation:fadeUp 1s .3s both}
+  .ring{width:340px;height:340px;top:-20px}
+  .down{display:none}
+  .h-right{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:32px;padding:44px 0 64px;border-top:1px solid var(--line)}
+  .h-right section{border:0;padding:0!important}
+}
+@media (max-width:900px){
+  .menu{position:fixed;inset:68px 0 auto;flex-direction:column;align-items:flex-start;gap:0;background:var(--bg);padding:10px 24px 24px;border-bottom:1px solid var(--line);transform:translateY(-12px);opacity:0;pointer-events:none;transition:all .3s}
+  header.open .menu{transform:none;opacity:1;pointer-events:auto}
+  header.open{background:var(--bg)}
+  .menu li{width:100%}
+  .menu a{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
+  .menu .cv{display:inline-block;margin-top:16px;border-bottom:1.5px solid var(--ink);padding:10px 20px}
+  .burger{display:block}
+  .nav,header.sc .nav{height:68px}
+  .hero{min-height:0;padding-top:68px}
+  .hero .wrap{height:auto;display:flex;flex-direction:column}
+  .h-left,.h-right,.h-photo{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:auto;transform:none}
+  .h-left{padding-top:48px}
+  .h-photo{order:2;width:min(330px,82vw);margin:44px auto 0;animation:fadeUp 1s .3s both}
+  .ring{width:310px;height:310px;top:-22px}
+  .ring svg{width:100%;height:100%}
+  .down{display:none}
+  .h-right{order:3;padding:36px 0 10px}
+  .h-right section{border-bottom:1px solid var(--line)}
+  .ab-grid,.se{grid-template-columns:1fr;gap:56px}
+  .wg{grid-template-columns:1fr 1fr}
+  .tl::before{left:6px}
+  .it{grid-template-columns:1fr}
+  .it .d{text-align:left;padding:22px 0 0 30px}
+  .it .d::after{left:1px;right:auto;top:28px}
+  .it .c{padding:10px 0 10px 30px}
+  .cta{padding:52px 32px}
+}
+@media (max-width:600px){
+  .wrap{padding:0 20px}
+  .hello{font-size:1.7rem}
+  .about,.sec{padding:84px 0}
+  .wg{grid-template-columns:1fr}
+  .sketch{margin-top:56px;max-width:420px;margin-left:auto;margin-right:auto}
+  .sketch .sk-wide{display:none}
+  .sketch .sk-tall{display:block}
+  .sketch .pencil{display:none}
+  .er{grid-template-columns:78px 1fr}
+  .cta{padding:44px 24px;border-radius:18px}
+  .card{padding:18px 18px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .sketch .dr{stroke-dashoffset:0}
+  .sketch text{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Aufst, ke atas">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="2" width="22" height="22" rx="6" fill="none" stroke="#FF8A2B" stroke-width="2.5"/><rect x="10" y="10" width="22" height="22" rx="6" fill="#2F6BFF"/><path d="M16.5 26 21 15.5 25.5 26M18.3 22.2h5.4" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span id="logoTxt">aufst<b>.</b></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#tentang" data-i="nav_tentang">Tentang</a></li>
+      <li><a href="#pengalaman" data-i="nav_pengalaman">Pengalaman</a></li>
+      <li><a href="#karya" data-i="nav_karya">Karya</a></li>
+      <li><a href="#keahlian" data-i="nav_keahlian">Keahlian</a></li>
+      <li><a href="#kontak" data-i="nav_kontak">Kontak</a></li>
+      <li><a class="cv" id="navCv" href="CV_Khaerul_Mahruf.pdf" download data-i="cv">Unduh CV</a></li>
+      <li class="tools">
+        <div class="thm-wrap">
+          <button type="button" class="thm" id="thmBtn" aria-haspopup="true" aria-expanded="false" aria-controls="thmMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg><span class="sr" data-i="th_label">Tema</span></button>
+          <div class="thm-menu" id="thmMenu" role="menu" hidden>
+            <button type="button" role="menuitemradio" data-t="dark" aria-checked="true"><i style="background:linear-gradient(135deg,#14171E 50%,#2F6BFF 50%)"></i><span data-i="th_dark">Gelap</span></button>
+            <button type="button" role="menuitemradio" data-t="light" aria-checked="false"><i style="background:linear-gradient(135deg,#FFFFFF 50%,#2F6BFF 50%)"></i><span data-i="th_light">Terang</span></button>
+            <button type="button" role="menuitemradio" data-t="paper" aria-checked="false"><i style="background:linear-gradient(135deg,#F3EEE3 50%,#E8741A 50%)"></i><span data-i="th_paper">Kertas</span></button>
+          </div>
+        </div>
+        <button type="button" class="lang" id="langBtn" aria-label="Ganti bahasa / Switch language"><span data-l="id">ID</span><span data-l="en">EN</span></button>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="h-left">
+      <span class="bar" aria-hidden="true"></span>
+      <p class="hello" id="hHello"></p>
+      <h1 id="hHead"></h1>
+      <p class="intro" id="hIntro"></p>
+      <a class="down" href="#tentang" aria-label="Gulir ke bagian Tentang">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+      </a>
+    </div>
+
+    <div class="h-photo">
+      <svg class="ring" viewBox="0 0 440 440" aria-hidden="true"><circle class="r1" cx="220" cy="220" r="210"/><circle class="r1" cx="220" cy="220" r="160"/><circle class="r2" cx="220" cy="220" r="190"/><circle class="r3" cx="220" cy="220" r="210"/></svg>
+      <img id="hPhoto" src="foto.webp" alt="" width="720" height="840">
+    </div>
+
+    <aside class="h-right">
+      <section>
+        <h2 data-i="r_about">Tentang saya</h2>
+        <p id="hAbout"></p>
+        <a class="lnk" href="#tentang"><span data-i="more">Selengkapnya</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section>
+        <h2 data-i="r_works">Karya saya</h2>
+        <p id="hWorks"></p>
+        <a class="lnk" href="#karya"><span data-i="seeworks">Lihat karya</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section>
+        <h2 data-i="r_find">Temukan saya</h2>
+        <div class="soc" id="soc"></div>
+      </section>
+    </aside>
+  </div>
+</section>
+
+<section class="about" id="tentang">
+  <div class="wrap">
+    <div class="ab-grid">
+      <div class="rv">
+        <p class="lbl"><i>/</i> <span data-i="l_about">Tentang saya</span></p>
+        <h2 id="aHead"></h2>
+        <p class="lead" id="aLead"></p>
+      </div>
+      <div class="stats rv" id="stats"></div>
+    </div>
+
+    <div class="sketch" id="sketch" aria-hidden="true">
+      <svg class="sk-wide" viewBox="0 0 1136 260">
+        <defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></defs>
+        <g filter="url(#rough)">
+          <!-- skyline -->
+          <path class="ln fa dr" d="M10 212V150h40v-30h34v92M84 212V96h46v116M150 212v-74h30v-26h28v100M640 212v-82h36v-40h40v122M716 212v-66h44v66M980 212v-112h34v-26h30v138M1044 212V140h50v72"/>
+          <!-- monitor / video wall -->
+          <path class="ln dr" d="M200 54h200a8 8 0 0 1 8 8v104a8 8 0 0 1-8 8H200a8 8 0 0 1-8-8V62a8 8 0 0 1 8-8zM300 174v26M262 210h76"/>
+          <path class="ln bl dr" d="M210 68h86v44h-86zM304 68h86v44h-86zM210 120h86v42h-86zM304 120h86v42h-86z"/>
+          <path class="ln ac dr" d="M222 98l14-12 12 8 14-14 16 10M318 150c10-18 22-18 32 0s22 18 30 0"/>
+          <!-- dashed route 1 -->
+          <path class="ln ac dash dr" d="M420 150c40-40 70-40 104-10"/>
+          <!-- bus -->
+          <path class="ln dr" d="M540 96h196a14 14 0 0 1 14 14v70H526v-70a14 14 0 0 1 14-14zM526 152h224M556 182a16 16 0 1 0 32 0M688 182a16 16 0 1 0 32 0"/>
+          <path class="ln bl dr" d="M546 112h40v28h-40zM596 112h40v28h-40zM646 112h40v28h-40zM700 112h36v28h-36z"/>
+          <!-- gps pin -->
+          <path class="ln ac dr" d="M638 30c-14 0-24 10-24 23 0 17 24 37 24 37s24-20 24-37c0-13-10-23-24-23zM638 46a7 7 0 1 0 0 14 7 7 0 1 0 0-14"/>
+          <!-- dashed route 2 -->
+          <path class="ln ac dash dr" d="M770 150c40-44 70-44 104-6"/>
+          <!-- camera on tripod -->
+          <path class="ln dr" d="M890 70h120a8 8 0 0 1 8 8v58a8 8 0 0 1-8 8H890a8 8 0 0 1-8-8V78a8 8 0 0 1 8-8zM912 70l8-14h40l8 14M950 144v20M950 164l-36 48M950 164l36 48M950 164v48"/>
+          <path class="ln bl dr" d="M950 81a26 26 0 1 0 0 52 26 26 0 1 0 0-52M950 95a12 12 0 1 0 0 24 12 12 0 1 0 0-24"/>
+          <path class="ln ac dr" d="M1032 76l20-10M1032 96h24M1032 116l20 10"/>
+          <!-- ground -->
+          <path class="ln dr" d="M4 214c120-3 240 3 380-1s300 3 460-1 200 2 290 0"/>
+        </g>
+        <text x="236" y="248" data-i="sk1">ruang kontrol</text>
+        <text x="566" y="248" data-i="sk2">armada di jalan</text>
+        <text x="874" y="248" data-i="sk3">panggung &amp; kamera</text>
+      </svg>
+      <svg class="sk-tall" viewBox="0 0 360 790">
+        <defs><filter id="rough2"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></defs>
+        <g filter="url(#rough2)">
+          <path class="ln fa dr" d="M18 188V132h30v-26h26v82M296 188V118h40v70"/>
+          <g transform="translate(-120 -24)">
+            <path class="ln dr" d="M200 54h200a8 8 0 0 1 8 8v104a8 8 0 0 1-8 8H200a8 8 0 0 1-8-8V62a8 8 0 0 1 8-8zM300 174v26M262 210h76"/>
+            <path class="ln bl dr" d="M210 68h86v44h-86zM304 68h86v44h-86zM210 120h86v42h-86zM304 120h86v42h-86z"/>
+            <path class="ln ac dr" d="M222 98l14-12 12 8 14-14 16 10M318 150c10-18 22-18 32 0s22 18 30 0"/>
+          </g>
+          <path class="ln dr" d="M10 190c90-3 200 3 340-1"/>
+          <path class="ln ac dash dr" d="M180 238c44 18 44 40 0 58"/>
+          <path class="ln fa dr" d="M300 470V404h40v66M20 470V420h28v50"/>
+          <g transform="translate(-458 270)">
+            <path class="ln dr" d="M540 96h196a14 14 0 0 1 14 14v70H526v-70a14 14 0 0 1 14-14zM526 152h224M556 182a16 16 0 1 0 32 0M688 182a16 16 0 1 0 32 0"/>
+            <path class="ln bl dr" d="M546 112h40v28h-40zM596 112h40v28h-40zM646 112h40v28h-40zM700 112h36v28h-36z"/>
+            <path class="ln ac dr" d="M638 30c-14 0-24 10-24 23 0 17 24 37 24 37s24-20 24-37c0-13-10-23-24-23zM638 46a7 7 0 1 0 0 14 7 7 0 1 0 0-14"/>
+          </g>
+          <path class="ln dr" d="M10 470c110-3 210 3 340-1"/>
+          <path class="ln ac dash dr" d="M180 518c-44 18-44 40 0 58"/>
+          <path class="ln fa dr" d="M18 734V676h34v-22h26v80"/>
+          <g transform="translate(-770 520)">
+            <path class="ln dr" d="M890 70h120a8 8 0 0 1 8 8v58a8 8 0 0 1-8 8H890a8 8 0 0 1-8-8V78a8 8 0 0 1 8-8zM912 70l8-14h40l8 14M950 144v20M950 164l-36 48M950 164l36 48M950 164v48"/>
+            <path class="ln bl dr" d="M950 81a26 26 0 1 0 0 52 26 26 0 1 0 0-52M950 95a12 12 0 1 0 0 24 12 12 0 1 0 0-24"/>
+            <path class="ln ac dr" d="M1032 76l20-10M1032 96h24M1032 116l20 10"/>
+          </g>
+          <path class="ln dr" d="M10 734c110-3 210 3 340-1"/>
+        </g>
+        <text x="180" y="224" text-anchor="middle" data-i="sk1">ruang kontrol</text>
+        <text x="180" y="506" text-anchor="middle" data-i="sk2">armada di jalan</text>
+        <text x="180" y="770" text-anchor="middle" data-i="sk3">panggung &amp; kamera</text>
+      </svg>
+      <svg class="pencil" viewBox="0 0 70 70"><g transform="rotate(35 35 35)"><rect x="29" y="2" width="12" height="46" rx="2" fill="#FFC53D"/><rect x="29" y="2" width="12" height="8" rx="2" fill="#F48FB1"/><rect x="29" y="10" width="12" height="3" fill="#B0B6C3"/><path d="M29 48h12l-6 14z" fill="#F2D3A8"/><path d="M33 57h4l-2 5z" fill="#333"/></g></svg>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="pengalaman">
+  <div class="wrap">
+    <div class="sh rv">
+      <div><p class="lbl"><i>/</i> <span data-i="l_exp">Pengalaman</span></p><h2 data-i="h_exp">Perjalanan kerja sejak 2017</h2></div>
+      <div class="chips" role="group" aria-label="Saring berdasarkan bidang">
+        <button type="button" data-f="all" aria-pressed="true"><span data-i="f_all">Semua</span></button>
+        <button type="button" data-f="tek" aria-pressed="false"><span data-i="f_tek">Teknologi</span></button>
+        <button type="button" data-f="ops" aria-pressed="false"><span data-i="f_ops">Operasional</span></button>
+        <button type="button" data-f="adm" aria-pressed="false"><span data-i="f_adm">Administrasi</span></button>
+        <button type="button" data-f="kre" aria-pressed="false"><span data-i="f_kre">Kreatif</span></button>
+      </div>
+    </div>
+    <p class="fcount" id="fcount" aria-live="polite"></p>
+    <div class="tl" id="tl"></div>
+  </div>
+</section>
+
+<section class="sec works" id="karya">
+  <div class="wrap">
+    <div class="sh rv"><div><p class="lbl"><i>/</i> <span data-i="l_works">Karya</span></p><h2 data-i="h_works">Hal yang pernah saya buat</h2></div><p data-i="p_works">Proyek pribadi, kuliah, dan dukungan event. Status ditulis apa adanya.</p></div>
+    <div class="wg" id="wg"></div>
+  </div>
+</section>
+
+<section class="sec" id="keahlian">
+  <div class="wrap">
+    <div class="sh rv"><div><p class="lbl"><i>/</i> <span data-i="l_skills">Keahlian &amp; latar</span></p><h2 data-i="h_skills">Yang saya kuasai dan pelajari</h2></div><p data-i="p_skills">Dikelompokkan per bidang, tanpa skor yang dibuat-buat.</p></div>
+    <div class="se"><div class="rv" id="sk"></div><div class="ed rv" id="ed"></div></div>
+  </div>
+</section>
+
+<section class="contact" id="kontak">
+  <div class="wrap">
+    <div class="cta rv">
+      <p class="lbl"><i>/</i> <span data-i="l_contact">Kontak</span></p>
+      <h2 style="margin-top:18px" id="cHead"></h2>
+      <p id="cText"></p>
+      <div class="btns" id="cBtns"></div>
+      <form class="cform" id="cform" novalidate>
+        <div class="row2"><label><span data-i="fm_name">Nama</span><input name="name" required autocomplete="name"></label><label><span data-i="fm_email">Email</span><input name="email" type="email" required autocomplete="email"></label></div>
+        <label><span data-i="fm_msg">Pesan</span><textarea name="message" rows="4" required></textarea></label>
+        <input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="frow"><button class="btn p" type="submit" data-i="fm_send">Kirim pesan</button><span class="fstat" id="fstat" role="status"></span></div>
+      </form>
+    </div>
+    <footer id="foot"></footer>
+  </div>
+</section>
+</main>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+  <div class="mbox">
+    <button class="mclose" id="mClose" aria-label="Tutup">✕</button>
+    <div class="mimg" id="mImg"></div>
+    <div class="mbody"><span class="cat" id="mCat"></span><h3 id="mTitle"></h3><div id="mText"></div><div id="mLink"></div></div>
+  </div>
+</div>
+
+<script id="fallback" type="application/json">{"meta": {"title": "Aufst · Khaerul Mahruf · Teknologi, Operasional & Kreatif", "description": "Portofolio Khaerul Mahruf (Aufst): Fleet Control Staff di Graha Trans, mahasiswa D4 Rekayasa Jaringan Komputer, berpengalaman di teknologi, operasional, administrasi, dan kreatif.", "url": "https://aufst.my.id/"}, "profile": {"name": "Khaerul Mahruf", "nick": "aufst", "photo": "foto.webp", "cv": "CV_Khaerul_Mahruf.pdf", "email": "auf.workmail@gmail.com", "whatsapp": "6285155422129", "linkedin": "https://linkedin.com/in/khaerul-mahruf", "location": "Bekasi, Jawa Barat", "cv_en": "CV_Khaerul_Mahruf_EN.pdf", "phone": "+62 851-5542-2129", "formspree": "", "goatcounter": "", "theme": "dark", "hide_cv": false}, "hero": {"hello": "Halo, saya Khaerul Mahruf", "headline": "Satu profil untuk ==teknologi==, ++operasional++ & kreatif.", "intro": "Fleet Control Staff di Graha Trans dan mahasiswa D4 Rekayasa Jaringan Komputer. Sejak 2017 saya bekerja di ruang kontrol, di meja administrasi, sampai di belakang layar acara.", "about": "Terbiasa menjaga sistem tetap berjalan: memantau armada dan CCTV, merapikan data dan laporan, lalu menyiapkan visual untuk panggung.", "works": "Situs undangan digital mapag.my.id, website Prime Medika, portal akademik PHP, dan eksperimen IoT ESP32."}, "about": {"headline": "Bidangnya berganti, tugasnya tetap sama: ==memastikan semuanya berjalan.==", "lead": "Saya mulai dari desain dan ilustrasi, lalu masuk ke administrasi, penjualan, IT support, dan command center. Sekarang saya memantau armada di Graha Trans sambil kuliah jaringan komputer, dan masih aktif di produksi video serta event.", "stats": [{"n": "11", "label": "peran kerja di 10 tempat berbeda"}, {"n": "4", "label": "bidang: teknologi, operasional, administrasi, kreatif"}, {"n": "2017", "label": "tahun pertama saya bekerja (magang desain)"}, {"n": "7", "label": "karya tampil: web, IoT, siaran, dan konten"}]}, "experience": [{"period": "Feb 2026 – kini", "current": true, "role": "Fleet Control Staff", "company": "Graha Trans (PT Grahaprima) · Cikarang", "tags": [{"f": "ops", "label": "Operasional"}], "desc": "Memantau armada, melacak SLA dan lead time, menyusun laporan harian, serta menganalisis data utilisasi armada.", "points": ["Memantau dan mengendalikan pergerakan armada serta status pengiriman harian secara real-time dalam sistem shift pagi, sore, dan malam.", "Memonitor pengiriman customer ekspedisi (J&T, SPX Express, Anteraja) dan charter, termasuk ketepatan SLA dan lead time.", "Berkoordinasi dengan pengemudi, tim lapangan, dan pihak terkait saat terjadi kendala di jalan.", "Menyusun laporan harian serta laporan khusus periode Nataru, termasuk data unit trouble dan kecelakaan.", "Memverifikasi ratusan data pengiriman (No Order, tujuan, nopol, tanggal DO) di spreadsheet dan membuat alat cari serta filter untuk mempercepat pengecekan.", "Inisiatif: membuat ekstensi Chrome yang memeriksa status situs TMS perusahaan setiap 1 menit."]}, {"period": "Mar 2025 – Jan 2026", "current": false, "role": "IT Support & Command Center", "company": "PT Lentera Sinyal Nusantara", "tags": [{"f": "tek", "label": "Teknologi"}, {"f": "ops", "label": "Operasional"}], "desc": "Mengoperasikan CCTV dan video wall, memantau server dan backup, troubleshooting PC, menangani tiket gangguan, mencatat aset IT, serta koordinasi ISP dan rute jaringan saat Nataru dan Mudik.", "points": ["Menjadi titik kontak pertama untuk keluhan teknis dan operasional.", "Mengoperasikan monitoring CCTV dan mengatur tampilan video wall di command center, lalu menyusun laporan harian.", "Mengelola server, memantau backup, dan menangani troubleshooting PC pengguna serta tiket gangguan.", "Mencatat dan memperbarui data aset IT.", "Berkoordinasi dengan penyedia layanan internet (ISP) dan mengatur rute jaringan selama lonjakan trafik Nataru dan Mudik."]}, {"period": "Jul 2024 – kini", "current": true, "role": "Desain Grafis, Editing & Operator Vidiotron", "company": "Kreatif Media (Karya 2 Bintang)", "tags": [{"f": "kre", "label": "Kreatif"}], "desc": "Desain grafis, editing video, dan operator vidiotron saat acara.", "points": ["Mendesain dan mengedit materi visual serta video promosi dengan Adobe Photoshop, Illustrator, dan CapCut, dalam format portrait dan landscape.", "Membuat animasi tayangan untuk layar vidiotron, misalnya untuk UI Ultra Marathon 2026.", "Mengoperasikan layar vidiotron untuk penayangan konten saat acara."]}, {"period": "Sep – Des 2024", "current": false, "role": "Admin Intern (Magang)", "company": "PT Berkah Usaha Service · dukungan PLN", "tags": [{"f": "adm", "label": "Administrasi"}], "desc": "Magang administrasi untuk pekerjaan dukungan PLN: dokumen pekerjaan mitra, rekap absen, backup database, dan pengarsipan.", "points": ["Membuat dan mencetak dokumen pekerjaan mitra, serta mengecek laporan mitra yang sudah selesai.", "Merekap absensi pegawai dan pekerja lapangan, serta mem-backup database dari sistem.", "Mengarsipkan berkas (hardcopy dan softcopy) dan membuat surat pengiriman dokumen ke kantor pusat."]}, {"period": "Apr – Agu 2024", "current": false, "role": "Sales", "company": "BigAdventure Indonesia", "tags": [{"f": "adm", "label": "Penjualan"}], "desc": "Admin marketplace, kasir POS dan EDC, penjualan produk, dan host live marketplace.", "points": ["Mengelola toko di marketplace (Shopee, Tokopedia, Lazada, TikTok Shop) dan menjadi host live streaming penjualan.", "Melayani penjualan di toko dan transaksi kasir dengan sistem POS dan mesin EDC."]}, {"period": "Jan – Mar 2024", "current": false, "role": "Staff Admin & Medsos", "company": "LSP Kreatif Daya Indonesia", "tags": [{"f": "adm", "label": "Admin"}, {"f": "kre", "label": "Media"}], "desc": "Admin website, media sosial, perencanaan dan peralatan event.", "points": ["Mengelola website dan media sosial lembaga, serta membuat dokumentasi foto dan video.", "Merencanakan acara, menyusun timeline, dan menyiapkan peralatannya."]}, {"period": "Apr – Des 2023", "current": false, "role": "Staff Admin & Social Media", "company": "PT Duta Lintas Jejaring", "tags": [{"f": "adm", "label": "Admin"}, {"f": "kre", "label": "Media"}, {"f": "tek", "label": "IT"}], "desc": "Media sosial, perencanaan dan timeline event, foto-video, dan IT support.", "points": ["Mengelola konten media sosial dan menghubungkan akun Instagram dengan fanspage.", "Menyusun rencana dan timeline acara, menyiapkan peralatan, serta membuat dokumentasi foto dan video.", "Memberikan IT support untuk kebutuhan kantor."]}, {"period": "Jul 2021 – Jun 2022", "current": false, "role": "Owner", "company": "Kamaruf Store & Solution", "tags": [{"f": "adm", "label": "Usaha"}, {"f": "tek", "label": "IT"}], "desc": "Usaha fotokopi, scan, print, dan ATK, plus layanan IT support ke rumah dan pengadaan barang.", "points": ["Menjalankan usaha fotokopi, scan, print, dan ATK beserta pengadaan barang, plus layanan IT support ke rumah pelanggan."]}, {"period": "Des 2019 – Mei 2020", "current": false, "role": "Desain, Ilustrasi & Edit Gambar", "company": "Barbershot Film", "tags": [{"f": "kre", "label": "Kreatif"}], "desc": "Mendesain buku tahunan, menyiapkan bahan ilustrasi untuk tim editing, edit gambar dengan Photoshop dan Illustrator, video BTS, dan membantu skrip syuting.", "points": ["Mendesain buku tahunan.", "Menyiapkan bahan ilustrasi dan mengedit gambar dengan Photoshop dan Illustrator untuk tim editing.", "Membuat video behind the scenes, menyiapkan alat syuting, dan membantu penyusunan skrip."]}, {"period": "Jun – Agu 2018", "current": false, "role": "Admin Paruh Waktu", "company": "Parfi Film", "tags": [{"f": "adm", "label": "Administrasi"}], "desc": "Merapikan teks komik Laksamana Malahayati dan ikut audiensi ke Kemensos dan Universitas Indonesia.", "points": ["Merapikan teks komik Laksamana Malahayati serta ikut audiensi ke Kementerian Sosial dan Universitas Indonesia."]}, {"period": "Jan – Mei 2017", "current": false, "role": "Junior Designer & Illustrator", "company": "Hycom Communication · magang", "tags": [{"f": "kre", "label": "Kreatif"}], "desc": "Desain logo, ilustrasi, foto-video, skema website, dan naskah syuting.", "points": ["Mendesain logo dan ilustrasi, membantu produksi foto dan video, serta menulis naskah dan menyiapkan alat syuting.", "Menyusun skema website statis dan dinamis, menganalisis pasar digital, dan membuat presentasi PowerPoint."]}], "works": [{"cat": "Produk digital", "title": "mapag.my.id", "desc": "Layanan undangan digital dengan nama tamu, RSVP, galeri, musik, dan tiket QR, di bawah brand time to .explore.", "role": "Pembuat", "link": "https://mapag.my.id", "status": "live", "icon": "phone", "image": "img/mapag.webp", "case_problem": "Undangan pernikahan digital umumnya satu tautan untuk semua tamu, sehingga tuan rumah sulit menyapa tamu secara personal dan tidak tahu siapa yang benar-benar datang.", "case_solution": "Saya membangun mapag.my.id: setiap tamu mendapat tautan dengan namanya sendiri, ada konfirmasi hadir, ucapan, galeri, musik, dan tiket QR untuk check-in di meja tamu. Calon pengantin bisa mencoba gratis tanpa daftar, lalu mengubah teks, foto, model, dan musik dengan pratinjau langsung.", "case_result": "Situs sudah live dengan pilihan model bernuansa adat dan gaya, antara lain Minang, Kubah, Klasik Bunga, Sunda, dan Tionghoa. Alurnya dibuat tiga langkah: coba gratis, aktifkan paket, lalu bagikan lewat WhatsApp.", "demo": ""}, {"cat": "Desain web", "title": "Website Prime Medika Indonesia", "desc": "Rancangan website usaha sewa, jual beli, dan perbaikan alat kesehatan: katalog, formulir tanya cepat ke WhatsApp, alur perbaikan, dan panduan kesehatan.", "role": "Desain & pembuatan", "link": "", "status": "", "icon": "web", "image": "img/karya/prime-medika.webp", "demo": "karya/prime-medika/", "case_problem": "", "case_solution": "", "case_result": ""}, {"cat": "Event & video", "title": "Event lari D2S", "desc": "Support Bekasi Marathon, Ciputra Run The Rump, dan UI Ultra; materi video Bekasi 10K 2027 untuk vidiotron dan media sosial.", "role": "Support event & video", "link": "", "status": "", "icon": "run", "image": "", "case_problem": "", "case_solution": "", "case_result": "", "demo": ""}, {"cat": "Produksi siaran", "title": "OBS Lower Third Dock", "desc": "Lower third, papan skor, dan logo sponsor untuk siaran Jatikarya Fest.", "role": "Pembuat", "link": "", "status": "", "icon": "broadcast", "image": "", "case_problem": "", "case_solution": "", "case_result": "", "demo": ""}, {"cat": "Perencanaan konten", "title": "Plan Konten Jatikarya Fest 2026", "desc": "Kalender konten gambar dan video 7 Oktober–5 Desember untuk Karang Taruna Jatikarya: lima pilar konten, spesifikasi produksi, dan alur unggah hari H.", "role": "Penyusun", "link": "", "status": "", "icon": "doc", "image": "img/karya/plan-konten-jatikarya-fest.webp", "demo": "karya/plan-konten-jatikarya-fest/", "case_problem": "", "case_solution": "", "case_result": ""}, {"cat": "Web · PHP & MySQL", "title": "Portal Akademik", "desc": "Proyek UTS dengan dashboard admin, dosen, mahasiswa, dan pendaftaran mahasiswa baru.", "role": "Pembuat", "link": "", "status": "", "icon": "web", "image": "", "case_problem": "", "case_solution": "", "case_result": "", "demo": ""}, {"cat": "IoT · ESP32", "title": "ESP32 Arcade", "desc": "Konsol game mini (Snake dan Space Shooter) di OLED 128×64 yang dikendalikan HP lewat WebSocket. Ada simulasi di browser, kode Arduino, dan rangkaian Wokwi.", "role": "Pembuat", "link": "", "status": "", "icon": "iot", "image": "img/karya/esp32-arcade.webp", "case_problem": "", "case_solution": "", "case_result": "", "demo": "karya/esp32-arcade/"}, {"cat": "Materi belajar", "title": "Materi Dasar-Dasar Fotografi", "desc": "Halaman materi fotografi pemula: komposisi, segitiga eksposur, lensa, dan cahaya.", "role": "Penyusun materi", "link": "", "status": "", "icon": "design", "image": "img/karya/materi-dasar-fotografi.webp", "demo": "karya/materi-dasar-fotografi/", "case_problem": "", "case_solution": "", "case_result": "", "hidden": true}, {"cat": "Data & AI", "title": "FleetControlAI", "desc": "Analisis data armada dengan AI lokal.", "role": "Pembuat", "link": "", "status": "dev", "icon": "chart", "image": "", "case_problem": "", "case_solution": "", "case_result": "", "demo": "", "hidden": true}], "skills": [{"name": "Teknologi", "color": "#2F6BFF", "items": ["Troubleshooting PC", "Instalasi software", "Bongkar pasang PC, laptop & printer", "Manajemen server & backup", "Konfigurasi dasar MikroTik", "Otomasi jaringan Python (Paramiko)", "Jaringan & alamat IP", "ESP32 & WebSocket", "PHP & MySQL", "Windows & macOS"]}, {"name": "Operasional", "color": "#FF8A2B", "items": ["CCTV & video wall", "Monitoring armada", "SLA & lead time", "Laporan harian", "Otomasi laporan Excel"]}, {"name": "Admin & bisnis", "color": "#D3D7DE", "items": ["Microsoft Office", "Google Form", "Dokumen & arsip", "Admin website", "Admin marketplace", "Kasir POS & EDC", "Media sosial"]}, {"name": "Kreatif", "color": "#BE78FF", "items": ["Photoshop, Illustrator, InDesign", "CapCut", "Fotografi & videografi", "OBS streaming (YouTube, Facebook, Instagram)", "Operator vidiotron", "Pilot drone"]}], "languages": "Bahasa: Indonesia (aktif), Inggris (dasar).", "education": [{"year": "2025 – kini", "title": "D4 Rekayasa Jaringan Komputer", "sub": "Politeknik Prestasi Prima · Semester III. Proyek: otomasi konfigurasi router MikroTik dengan Python (Paramiko/SSH); studi penempatan access point Wi-Fi kampus"}, {"year": "2015 – 2018", "title": "SMK Rekayasa Perangkat Lunak", "sub": "SMK Madya Depok"}], "certs": [{"year": "2024", "title": "Seminar Cyber Security", "sub": "BSSN"}, {"year": "2021", "title": "Lulus Ujian Negara Amatir Radio", "sub": "SDPPI Kominfo · izin YG1BBO sudah tidak aktif"}, {"year": "2018", "title": "Sertifikat Kompetensi RPL", "sub": "Nilai 81,29"}], "orgs": [{"year": "2017–2022", "title": "Tim Kominfo Pramuka Kota Depok", "sub": "Fotografer, videografer, operator streaming, pilot drone"}, {"year": "Depok", "title": "Dewan Kerja Cabang & Saka Dirgantara Kota Depok", "sub": "Anggota; panitia rekrutmen Saka Dirgantara angkatan I (2018)"}, {"year": "2020–2022", "title": "Pemateri kedirgantaraan", "sub": "Kemah Sako Nasional 2020, Jambore Nasional 2022; pemateri Peransaka Nasional 2022"}, {"year": "2021", "title": "Pramuka Penegak Garuda Kota Depok", "sub": "Peserta Peransaka Daerah Jawa Barat 2017, 2018, 2023"}, {"year": "2018–2021", "title": "Petugas upacara & Pengawal Panji", "sub": "Hari Pramuka Kota Depok 2018; Pengawal Panji Nasional 2019; Hari Pramuka Nasional, Jawa Barat & Kota Depok 2021"}, {"year": "Pramuka", "title": "Protokol & panitia", "sub": "Protokol Pramuka Kota Depok & Ka Kwarda Jabar; panitia Air Scout Meeting & Camp Nasional, Kemah Garuda, JOTA-JOTI Kota Depok"}, {"year": "Streaming", "title": "Konseptor streaming", "sub": "Masjid Agung Al Barokah, Pramuka Depok, ORARI Jawa Barat, Karang Taruna Cimatis, Remaja Masjid Kalimanggis"}, {"year": "Event", "title": "Event organizer & marshal", "sub": "Acara Kemnaker dan Bulog; Marshal Bekasi Marathon 2024; support Jatikarya Fest Vol. 1 & 2"}, {"year": "SMK", "title": "Jurnalis sekolah & OSIS SMK Madya Depok", "sub": "Siswa teraktif ekskul ke-2 (2018)"}], "contact": {"headline": "Punya lowongan atau proyek? ==Mari bicara.==", "text": "Saya terbuka untuk peran di IT support, operasional, administrasi, maupun produksi kreatif. Biasanya saya membalas dalam satu hari."}, "en": {"meta": {"title": "Aufst · Khaerul Mahruf · Technology, Operations & Creative", "description": "Portfolio of Khaerul Mahruf (Aufst): Fleet Control Staff at Graha Trans and Computer Network Engineering student, with experience in technology, operations, administration and creative work.", "url": "https://aufst.my.id/"}, "hero": {"hello": "Hi, I'm Khaerul Mahruf", "headline": "One profile for ==technology==, ++operations++ & creative.", "intro": "Fleet Control Staff at Graha Trans and a Computer Network Engineering (D4) student. Since 2017 I have worked in control rooms, at the admin desk, and behind the scenes at events.", "about": "Used to keeping systems running: monitoring fleets and CCTV, tidying data and reports, then preparing visuals for the stage.", "works": "The digital invitation site mapag.my.id, the Prime Medika website, a PHP academic portal and ESP32 IoT experiments."}, "about": {"headline": "The field changes, the job stays the same: ==keeping everything running.==", "lead": "I started in design and illustration, then moved into administration, sales, IT support and a command center. Today I monitor fleets at Graha Trans while studying computer networking, and I still work on video production and events.", "stats": [{"n": "11", "label": "roles at 10 different workplaces"}, {"n": "4", "label": "fields: technology, operations, administration, creative"}, {"n": "2017", "label": "my first year of work (design internship)"}, {"n": "7", "label": "featured projects: web, IoT, broadcast and content"}]}, "experience": [{"period": "Feb 2026 – present", "current": true, "role": "Fleet Control Staff", "company": "Graha Trans (PT Grahaprima) · Cikarang", "tags": [{"f": "ops", "label": "Operations"}], "desc": "Monitor the fleet, track SLA and lead time, prepare daily reports, and analyse fleet utilisation data.", "points": ["Monitored and controlled fleet movement and daily delivery status in real time across morning, afternoon and night shifts.", "Tracked deliveries for courier customers (J&T, SPX Express, Anteraja) and charters, including SLA and lead-time compliance.", "Coordinated with drivers, field teams and related parties when issues occurred on the road.", "Prepared daily reports and special Christmas–New Year period reports, including vehicle breakdown and accident data.", "Verified hundreds of delivery records (order number, destination, plate, DO date) in spreadsheets and built a search and filter tool to speed up checks.", "Initiative: built a Chrome extension that checks the company TMS sites every minute."]}, {"period": "Mar 2025 – Jan 2026", "current": false, "role": "IT Support & Command Center", "company": "PT Lentera Sinyal Nusantara", "tags": [{"f": "tek", "label": "Technology"}, {"f": "ops", "label": "Operations"}], "desc": "Operated CCTV and the video wall, monitored servers and backups, troubleshot PCs, handled incident tickets, recorded IT assets, and coordinated ISPs and network routes during the Christmas–New Year and Eid travel seasons.", "points": ["Served as the first point of contact for technical and operational complaints.", "Operated CCTV monitoring and managed the command center video wall, and prepared daily reports.", "Managed servers, monitored backups, and handled user PC troubleshooting and incident tickets.", "Recorded and updated IT asset data.", "Coordinated with internet service providers and managed network routes during Christmas–New Year and Eid traffic peaks."]}, {"period": "Jul 2024 – present", "current": true, "role": "Graphic Design, Editing & Videotron Operator", "company": "Kreatif Media (Karya 2 Bintang)", "tags": [{"f": "kre", "label": "Creative"}], "desc": "Graphic design, video editing, and LED screen (videotron) operation at events.", "points": ["Design and edit visual materials and promotional videos in Adobe Photoshop, Illustrator and CapCut, in portrait and landscape formats.", "Create animated content for LED videotron screens, for example for UI Ultra Marathon 2026.", "Operate the videotron screen to display content during events."]}, {"period": "Sep – Dec 2024", "current": false, "role": "Admin Intern", "company": "PT Berkah Usaha Service · PLN support", "tags": [{"f": "adm", "label": "Administration"}], "desc": "Administrative internship supporting PLN work: partner work documents, attendance recaps, database backups and filing.", "points": ["Prepared and printed partner work documents and checked completed partner reports.", "Compiled attendance for staff and field workers and backed up the system database.", "Filed documents (hard and soft copy) and drafted document dispatch letters to head office."]}, {"period": "Apr – Aug 2024", "current": false, "role": "Sales", "company": "BigAdventure Indonesia", "tags": [{"f": "adm", "label": "Sales"}], "desc": "Marketplace admin, POS and EDC cashier, product sales, and marketplace live host.", "points": ["Managed marketplace stores (Shopee, Tokopedia, Lazada, TikTok Shop) and hosted live-stream sales.", "Handled in-store sales and cashier transactions with POS and EDC terminals."]}, {"period": "Jan – Mar 2024", "current": false, "role": "Admin & Social Media Staff", "company": "LSP Kreatif Daya Indonesia", "tags": [{"f": "adm", "label": "Admin"}, {"f": "kre", "label": "Media"}], "desc": "Website admin, social media, event planning and equipment.", "points": ["Managed the institution's website and social media and produced photo and video documentation.", "Planned events, drafted timelines and prepared equipment."]}, {"period": "Apr – Dec 2023", "current": false, "role": "Admin & Social Media Staff", "company": "PT Duta Lintas Jejaring", "tags": [{"f": "adm", "label": "Admin"}, {"f": "kre", "label": "Media"}, {"f": "tek", "label": "IT"}], "desc": "Social media, event planning and timelines, photo and video, and IT support.", "points": ["Managed social media content and connected Instagram with the Facebook page.", "Planned events and timelines, set up equipment and produced photo and video documentation.", "Provided IT support for office needs."]}, {"period": "Jul 2021 – Jun 2022", "current": false, "role": "Owner", "company": "Kamaruf Store & Solution", "tags": [{"f": "adm", "label": "Business"}, {"f": "tek", "label": "IT"}], "desc": "Photocopy, scanning, printing and stationery shop, plus home IT support and procurement services.", "points": ["Ran a photocopy, scanning, printing and stationery business with procurement, plus home IT support services."]}, {"period": "Dec 2019 – May 2020", "current": false, "role": "Design, Illustration & Image Editing", "company": "Barbershot Film", "tags": [{"f": "kre", "label": "Creative"}], "desc": "Designed yearbooks, prepared illustration assets for the editing team, edited images in Photoshop and Illustrator, made BTS videos and helped with shooting scripts.", "points": ["Designed yearbooks.", "Prepared illustration assets and edited images in Photoshop and Illustrator for the editing team.", "Produced behind-the-scenes videos, prepared shooting equipment and helped write scripts."]}, {"period": "Jun – Aug 2018", "current": false, "role": "Part-time Admin", "company": "Parfi Film", "tags": [{"f": "adm", "label": "Administration"}], "desc": "Tidied the text of the Laksamana Malahayati comic and joined audiences with the Ministry of Social Affairs and Universitas Indonesia.", "points": ["Tidied the text of the Laksamana Malahayati comic and joined audiences with the Ministry of Social Affairs and Universitas Indonesia."]}, {"period": "Jan – May 2017", "current": false, "role": "Junior Designer & Illustrator", "company": "Hycom Communication · internship", "tags": [{"f": "kre", "label": "Creative"}], "desc": "Logo design, illustration, photo and video, website wireframes, and shooting scripts.", "points": ["Designed logos and illustrations, assisted photo and video production, wrote scripts and prepared shooting equipment.", "Drafted static and dynamic website schemes, analysed the digital market and built PowerPoint presentations."]}], "works": [{"cat": "Digital product", "title": "mapag.my.id", "desc": "A digital wedding invitation service with per-guest names, RSVP, gallery, music and QR tickets, under the time to .explore brand.", "role": "Builder", "link": "https://mapag.my.id", "status": "live", "icon": "phone", "image": "img/mapag.webp", "case_problem": "Most digital wedding invitations use one link for every guest, so hosts can't greet guests personally and don't know who actually came.", "case_solution": "I built mapag.my.id: each guest gets a link with their own name, plus RSVP, wishes, gallery, music and a QR ticket for check-in at the guest table. Couples can try it free without signing up, then change text, photos, layout and music with a live preview.", "case_result": "The site is live with layouts inspired by traditions and styles, including Minang, Dome, Classic Floral, Sundanese and Chinese. The flow has three steps: try free, activate a package, then share via WhatsApp.", "demo": ""}, {"cat": "Web design", "title": "Prime Medika Indonesia Website", "desc": "Website design for a medical equipment rental, sales and repair business: catalogue, quick WhatsApp enquiry form, repair flow and health guides.", "role": "Design & build", "link": "", "status": "", "icon": "web", "image": "img/karya/prime-medika.webp", "demo": "karya/prime-medika/", "case_problem": "", "case_solution": "", "case_result": ""}, {"cat": "Events & video", "title": "D2S running events", "desc": "Supported Bekasi Marathon, Ciputra Run The Rump and UI Ultra; Bekasi 10K 2027 video material for videotron and social media.", "role": "Event & video support", "link": "", "status": "", "icon": "run", "image": "", "case_problem": "", "case_solution": "", "case_result": "", "demo": ""}, {"cat": "Broadcast production", "title": "OBS Lower Third Dock", "desc": "Lower thirds, scoreboard and sponsor logos for the Jatikarya Fest broadcast.", "role": "Builder", "link": "", "status": "", "icon": "broadcast", "image": "", "case_problem": "", "case_solution": "", "case_result": "", "demo": ""}, {"cat": "Content planning", "title": "Jatikarya Fest 2026 Content Plan", "desc": "Image and video content calendar, 7 October–5 December, for Karang Taruna Jatikarya: five content pillars, production specs and the event-day posting flow.", "role": "Planner", "link": "", "status": "", "icon": "doc", "image": "img/karya/plan-konten-jatikarya-fest.webp", "demo": "karya/plan-konten-jatikarya-fest/", "case_problem": "", "case_solution": "", "case_result": ""}, {"cat": "Web · PHP & MySQL", "title": "Academic Portal", "desc": "Mid-term project with admin, lecturer and student dashboards plus new student registration.", "role": "Builder", "link": "", "status": "", "icon": "web", "image": "", "case_problem": "", "case_solution": "", "case_result": "", "demo": ""}, {"cat": "IoT · ESP32", "title": "ESP32 Arcade", "desc": "A mini game console (Snake and Space Shooter) on a 128×64 OLED, controlled from a phone over WebSocket. Includes a browser simulation, Arduino code and a Wokwi circuit.", "role": "Builder", "link": "", "status": "", "icon": "iot", "image": "img/karya/esp32-arcade.webp", "case_problem": "", "case_solution": "", "case_result": "", "demo": "karya/esp32-arcade/"}, {"cat": "Learning material", "title": "Basic Photography Material", "desc": "A beginner photography page: composition, the exposure triangle, lenses and light.", "role": "Material author", "link": "", "status": "", "icon": "design", "image": "img/karya/materi-dasar-fotografi.webp", "demo": "karya/materi-dasar-fotografi/", "case_problem": "", "case_solution": "", "case_result": "", "hidden": true}, {"cat": "Data & AI", "title": "FleetControlAI", "desc": "Fleet data analysis with a local AI.", "role": "Builder", "link": "", "status": "dev", "icon": "chart", "image": "", "case_problem": "", "case_solution": "", "case_result": "", "demo": "", "hidden": true}], "skills": [{"name": "Technology", "color": "#2F6BFF", "items": ["PC troubleshooting", "Software installation", "PC, laptop & printer assembly", "Server management & backup", "Basic MikroTik configuration", "Python network automation (Paramiko)", "Networking & IP addressing", "ESP32 & WebSocket", "PHP & MySQL", "Windows & macOS"]}, {"name": "Operations", "color": "#FF8A2B", "items": ["CCTV & video wall", "Fleet monitoring", "SLA & lead time", "Daily reporting", "Excel report automation"]}, {"name": "Admin & business", "color": "#D3D7DE", "items": ["Microsoft Office", "Google Forms", "Documents & filing", "Website admin", "Marketplace admin", "POS & EDC cashier", "Social media"]}, {"name": "Creative", "color": "#BE78FF", "items": ["Photoshop, Illustrator, InDesign", "CapCut", "Photography & videography", "OBS streaming (YouTube, Facebook, Instagram)", "Videotron operator", "Drone pilot"]}], "languages": "Languages: Indonesian (fluent), English (basic).", "education": [{"year": "2025 – present", "title": "D4 Computer Network Engineering", "sub": "Politeknik Prestasi Prima · Semester III. Projects: MikroTik router configuration automation with Python (Paramiko/SSH); campus Wi-Fi access point placement study"}, {"year": "2015 – 2018", "title": "Vocational High School, Software Engineering", "sub": "SMK Madya Depok"}], "certs": [{"year": "2024", "title": "Cyber Security Seminar", "sub": "BSSN (National Cyber and Crypto Agency)"}, {"year": "2021", "title": "Passed National Amateur Radio Exam", "sub": "SDPPI Kominfo · YG1BBO licence no longer active"}, {"year": "2018", "title": "Software Engineering Competency Certificate", "sub": "Score 81.29"}], "orgs": [{"year": "2017–2022", "title": "Scouts Media Team (Kominfo), Depok City", "sub": "Photographer, videographer, streaming operator, drone pilot"}, {"year": "Depok", "title": "Scout Council & Saka Dirgantara, Depok City", "sub": "Member; recruitment committee for Saka Dirgantara batch I (2018)"}, {"year": "2020–2022", "title": "Aerospace instructor", "sub": "National Sako Camp 2020, National Jamboree 2022; instructor at National Peransaka 2022"}, {"year": "2021", "title": "Pramuka Penegak Garuda, Depok City", "sub": "West Java Regional Peransaka participant 2017, 2018, 2023"}, {"year": "2018–2021", "title": "Ceremony officer & Flag Guard", "sub": "Scout Day Depok 2018; National Flag Guard 2019; Scout Day national, West Java & Depok 2021"}, {"year": "Scouts", "title": "Protocol & committee", "sub": "Protocol for Depok Scouts & West Java Scout chief; committee for National Air Scout Meeting & Camp, Kemah Garuda, JOTA-JOTI Depok"}, {"year": "Streaming", "title": "Streaming concept & operation", "sub": "Masjid Agung Al Barokah, Depok Scouts, ORARI West Java, Karang Taruna Cimatis, Kalimanggis Mosque Youth"}, {"year": "Events", "title": "Event organizer & marshal", "sub": "Events for the Ministry of Manpower and Bulog; Bekasi Marathon marshal 2024; Jatikarya Fest Vol. 1 & 2 support"}, {"year": "SMK", "title": "School journalist & student council, SMK Madya Depok", "sub": "Second most active extracurricular student (2018)"}], "contact": {"headline": "Have a vacancy or a project? ==Let's talk.==", "text": "I'm open to roles in IT support, operations, administration and creative production. I usually reply within a day."}}}</script>
+<script>(function(){
+'use strict';
+var ICONS={
+ phone:'<rect x="40" y="6" width="70" height="98" rx="10"/><path d="M66 14h18"/><rect class="a" x="52" y="30" width="46" height="30" rx="4"/><path class="a" d="M58 52l10-10 8 6 8-8 10 12"/><path d="M52 70h46M52 80h30"/><rect class="b" x="52" y="88" width="20" height="8" rx="2"/>',
+ run:'<path d="M10 92c30-4 50-30 70-30s40 20 60 16"/><circle class="a" cx="46" cy="30" r="8"/><path class="a" d="M46 38l-4 22 10 12M42 50l-12 6M46 46l14 4M42 60l-10 18"/><rect class="b" x="96" y="14" width="44" height="28" rx="3"/><path class="b" d="M112 22v12l10-6z"/>',
+ broadcast:'<rect x="10" y="10" width="130" height="80" rx="6"/><rect class="a" x="18" y="62" width="74" height="18" rx="3"/><path d="M24 71h44"/><rect class="b" x="104" y="18" width="28" height="16" rx="3"/><path class="b" d="M110 26h16"/><circle cx="75" cy="38" r="10"/><path d="M60 100h30"/>',
+ web:'<rect x="10" y="12" width="130" height="86" rx="6"/><path d="M10 28h130"/><circle cx="20" cy="20" r="2"/><circle cx="28" cy="20" r="2"/><rect class="b" x="18" y="36" width="30" height="54" rx="3"/><rect class="a" x="56" y="36" width="76" height="22" rx="3"/><path d="M56 68h76M56 78h50M56 88h62"/>',
+ iot:'<rect x="12" y="34" width="56" height="40" rx="4"/><path d="M20 34v-8M30 34v-8M40 34v-8M50 34v-8M60 34v-8M20 74v8M30 74v8M40 74v8M50 74v8M60 74v8"/><rect class="b" x="28" y="46" width="24" height="16" rx="2"/><path class="a" d="M78 54c8-8 8-20 0-28M86 62c14-14 14-36 0-50"/><rect x="104" y="30" width="34" height="56" rx="7"/><circle class="a" cx="121" cy="72" r="5"/><path class="b" d="M112 44h18M112 52h12"/>',
+ chart:'<path d="M14 92h122M14 92V16"/><path class="b" d="M24 76l24-18 22 10 26-30 30 12"/><circle class="a" cx="96" cy="38" r="5"/><rect x="88" y="62" width="42" height="22" rx="4"/><path class="a" d="M96 73h6M108 73h14"/>',
+ design:'<path d="M20 90l30-70 30 70M32 62h36"/><circle class="a" cx="110" cy="40" r="22"/><path class="b" d="M96 82h30v12H96z"/><path d="M110 18v-6M132 40h6"/>',
+ video:'<rect x="14" y="24" width="90" height="62" rx="6"/><path class="a" d="M104 46l32-16v50l-32-16"/><path class="b" d="M50 44v22l18-11z"/>',
+ doc:'<path d="M40 8h50l20 20v74H40z"/><path d="M90 8v20h20"/><path class="b" d="M52 46h46M52 58h46M52 70h30"/><circle class="a" cx="104" cy="88" r="12"/><path class="a" d="M98 88l4 4 8-8"/>',
+ network:'<circle cx="75" cy="55" r="12"/><circle class="a" cx="25" cy="20" r="9"/><circle class="b" cx="125" cy="20" r="9"/><circle class="b" cx="25" cy="92" r="9"/><circle class="a" cx="125" cy="92" r="9"/><path d="M33 26l32 20M117 26l-32 20M33 86l32-22M117 86l-32-22"/>'
+};
+var SOC={
+ linkedin:'<path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11.5H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.85h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75v5.29h-4z"/>',
+ wa:'<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .78.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.13-1.47-.73-1.7-.81-.23-.08-.4-.12-.56.12-.17.25-.64.81-.79.98-.14.17-.29.19-.54.06a6.7 6.7 0 0 1-3.3-2.9c-.25-.43.25-.4.71-1.33.08-.16.04-.3-.02-.43l-.76-1.83c-.2-.48-.4-.41-.56-.42h-.48a.92.92 0 0 0-.66.31 2.8 2.8 0 0 0-.87 2.08 4.85 4.85 0 0 0 1.02 2.58 11.1 11.1 0 0 0 4.25 3.76c1.58.68 2.2.74 2.99.62.48-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.1-.23-.17-.48-.29z"/>',
+ mail:'<path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.4V17h16V7.4l-8 5.6-8-5.6zM5.2 7 12 11.8 18.8 7H5.2z"/>',
+ cv:'<path d="M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16l-5.7-5.7 1.4-1.4L11 12.2zM4 18h16v2H4z"/>'
+};
+var UI={
+ id:{nav_tentang:'Tentang',nav_pengalaman:'Pengalaman',nav_karya:'Karya',nav_keahlian:'Keahlian',nav_kontak:'Kontak',cv:'Unduh CV',r_about:'Tentang saya',more:'Selengkapnya',r_works:'Karya saya',seeworks:'Lihat karya',r_find:'Temukan saya',sk1:'ruang kontrol',sk2:'armada di jalan',sk3:'panggung & kamera',l_about:'Tentang saya',l_exp:'Pengalaman',h_exp:'Perjalanan kerja sejak 2017',f_all:'Semua',f_tek:'Teknologi',f_ops:'Operasional',f_adm:'Administrasi',f_kre:'Kreatif',l_works:'Karya',h_works:'Hal yang pernah saya buat',p_works:'Proyek pribadi, kuliah, dan dukungan event. Status ditulis apa adanya.',l_skills:'Keahlian & latar',h_skills:'Yang saya kuasai dan pelajari',p_skills:'Dikelompokkan per bidang, tanpa skor yang dibuat-buat.',l_contact:'Kontak',fm_name:'Nama',fm_email:'Email',fm_msg:'Pesan',fm_send:'Kirim pesan',
+  live:'Live',dev:'Dalam pengembangan',visit:'Kunjungi ↗',case:'Studi kasus',edu:'Pendidikan',certs:'Sertifikasi',orgs:'Organisasi & kegiatan',cv_btn:'Unduh CV ↓',c_prob:'Masalah',c_sol:'Yang saya kerjakan',c_res:'Hasil',close:'Tutup',
+  f_wait:'Mengirim…',f_ok:'Terima kasih, pesan terkirim. Saya akan membalas lewat email.',f_bad:'Gagal mengirim. Silakan email langsung.',f_fill:'Lengkapi nama, email yang valid, dan pesan.',f_mail:'Aplikasi email Anda dibuka dengan pesan yang sudah terisi.',preview:'Mode pratinjau: draf dari dashboard, belum dipublikasikan',photo:'Foto ',th_label:'Tema',fc:'{n} pengalaman di bidang {f}',demo:'Lihat langsung ↗',th_dark:'Gelap',th_light:'Terang',th_paper:'Kertas'},
+ en:{nav_tentang:'About',nav_pengalaman:'Experience',nav_karya:'Work',nav_keahlian:'Skills',nav_kontak:'Contact',cv:'Download CV',r_about:'About me',more:'Read more',r_works:'My work',seeworks:'See work',r_find:'Find me',sk1:'control room',sk2:'fleet on the road',sk3:'stage & camera',l_about:'About me',l_exp:'Experience',h_exp:'My working journey since 2017',f_all:'All',f_tek:'Technology',f_ops:'Operations',f_adm:'Administration',f_kre:'Creative',l_works:'Work',h_works:'Things I have made',p_works:'Personal, campus and event projects. Statuses are stated as they are.',l_skills:'Skills & background',h_skills:'What I know and keep learning',p_skills:'Grouped by field, without made-up scores.',l_contact:'Contact',fm_name:'Name',fm_email:'Email',fm_msg:'Message',fm_send:'Send message',
+  live:'Live',dev:'In development',visit:'Visit ↗',case:'Case study',edu:'Education',certs:'Certifications',orgs:'Organisations & activities',cv_btn:'Download CV ↓',c_prob:'Problem',c_sol:'What I did',c_res:'Result',close:'Close',
+  f_wait:'Sending…',f_ok:'Thank you, your message was sent. I will reply by email.',f_bad:'Could not send. Please email me directly.',f_fill:'Please fill in your name, a valid email and a message.',f_mail:'Your email app has opened with the message filled in.',preview:'Preview mode: dashboard draft, not yet published',photo:'Photo of ',th_label:'Theme',fc:'{n} roles in {f}',demo:'Open live ↗',th_dark:'Dark',th_light:'Light',th_paper:'Paper'}
+};
+var LANG='id',RAW=null,VIEW=null;
+function t(k){return (UI[LANG]||UI.id)[k]||UI.id[k]||k}
+function pickLang(){var q=location.search.match(/[?&]lang=(id|en)/);if(q)return q[1];try{var s=localStorage.getItem('aufst_lang');if(s)return s}catch(e){}return 'id'}
+function view(d,l){if(l!=='en'||!d.en)return d;var o={};for(var k in d)if(k!=='en')o[k]=d[k];for(var k2 in d.en)o[k2]=d.en[k2];return o}
+var TAGC={tek:'t-tek',ops:'t-ops',adm:'t-adm',kre:'t-kre'};
+
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function safeUrl(u){u=String(u||'').trim();return /^(https?:|mailto:|tel:)/i.test(u)||/^[\w\-./]+$/.test(u)?u:''}
+// ==kata== kotak oranye, ++kata++ kotak biru
+function rich(t){
+  function w(c){return function(_,x,p){var bx='<span class="box '+c+'">'+x+'</span>'+p;return /\s/.test(x)?bx:'<span class="nw">'+bx+'</span>'}}
+  return esc(t).replace(/==(.+?)==([,.!?:;]*)/g,w('o')).replace(/\+\+(.+?)\+\+([,.!?:;]*)/g,w('b'));
+}
+function $(id){return document.getElementById(id)}
+function set(id,html){var e=$(id);if(e)e.innerHTML=html}
+function svg(p,box){return '<svg viewBox="'+(box||'0 0 24 24')+'" aria-hidden="true">'+p+'</svg>'}
+function row(it){return '<div class="er"><span>'+esc(it.year)+'</span><div><b>'+esc(it.title)+'</b><small>'+esc(it.sub)+'</small></div></div>'}
+
+function render(d){
+  var p=d.profile||{},h=d.hero||{},a=d.about||{},c=d.contact||{},m=d.meta||{};
+  document.documentElement.lang=LANG;
+  document.querySelectorAll('[data-i]').forEach(function(e){e.textContent=t(e.dataset.i)});
+  if(m.title)document.title=m.title;
+  var ld=$('ld');if(!ld){ld=document.createElement('script');ld.type='application/ld+json';ld.id='ld';document.head.appendChild(ld)}
+  ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Person',name:p.name,alternateName:p.nick,url:m.url,image:(m.url||'')+(p.photo||''),email:p.email?'mailto:'+p.email:undefined,jobTitle:(d.experience&&d.experience[0]||{}).role,sameAs:[p.linkedin].filter(Boolean),address:{'@type':'PostalAddress',addressLocality:p.location}});
+  var md=document.querySelector('meta[name=description]');if(md&&m.description)md.content=m.description;
+  var nick=esc(p.nick||'aufst');set('logoTxt',nick+'<b>.</b>');
+  var cv=p.hide_cv?'':safeUrl(LANG==='en'&&p.cv_en?p.cv_en:p.cv),wa='https://wa.me/'+String(p.whatsapp||'').replace(/\D/g,''),mail='mailto:'+(p.email||''),li=safeUrl(p.linkedin);
+  var nc=$('navCv');if(nc){nc.href=cv||'#';nc.parentNode.style.display=cv?'':'none'}
+  set('hHello',esc(h.hello));set('hHead',rich(h.headline));set('hIntro',esc(h.intro));
+  set('hAbout',esc(h.about));set('hWorks',esc(h.works));
+  var ph=$('hPhoto');if(ph){ph.src=safeUrl(p.photo)||'foto.webp';ph.alt=t('photo')+(p.name||'')}
+  var s='';
+  if(li)s+='<a href="'+esc(li)+'" target="_blank" rel="noopener" aria-label="LinkedIn">'+svg(SOC.linkedin)+'</a>';
+  if(p.whatsapp)s+='<a href="'+esc(wa)+'" target="_blank" rel="noopener" aria-label="WhatsApp">'+svg(SOC.wa)+'</a>';
+  if(p.email)s+='<a href="'+esc(mail)+'" aria-label="Email">'+svg(SOC.mail)+'</a>';
+  if(cv)s+='<a href="'+esc(cv)+'" download aria-label="'+t('cv')+'">'+svg(SOC.cv)+'</a>';
+  set('soc',s);
+  set('aHead',rich(a.headline));set('aLead',esc(a.lead));
+  set('stats',(a.stats||[]).map(function(x){var n=String(x.n);return '<div class="stat"><b'+(/^\d+$/.test(n)?' data-n="'+n+'"':'')+'>'+esc(n)+'</b><span>'+esc(x.label)+'</span></div>'}).join(''));
+  set('tl',(d.experience||[]).map(function(x){
+    var tags=(x.tags||[]),fs=tags.map(function(t){return t.f}).join(' ');
+    return '<div class="it'+(x.current?' now':'')+' rv" data-f="'+esc(fs)+'"><div class="d">'+esc(x.period)+'</div><div class="c"><div class="card"><div class="top"><div><h3>'+esc(x.role)+'</h3><div class="co">'+esc(x.company)+'</div></div><div class="tags">'+
+      tags.map(function(t){return '<span class="tag '+(TAGC[t.f]||'t-adm')+'">'+esc(t.label)+'</span>'}).join('')+'</div></div>'+(x.desc?'<p>'+esc(x.desc)+'</p>':'')+'</div></div></div>';
+  }).join(''));
+  var shown=(d.works||[]).filter(function(w){return !w.hidden});var wgEl=$('wg');if(wgEl){wgEl.classList.toggle('f1',shown.length%3===2);wgEl.classList.toggle('f2',shown.length%3===1&&shown.length>3)}
+  set('wg',shown.map(function(w,i){
+    var no=String(i+1).padStart(2,'0'),st=w.status==='live'?'<span class="tag st live">'+t('live')+'</span>':w.status==='dev'?'<span class="tag st dev">'+t('dev')+'</span>':'';
+    var vis=w.image?'<img src="'+esc(safeUrl(w.image))+'" alt="'+esc(w.title)+'" loading="lazy">':svg(ICONS[w.icon]||ICONS.web,'0 0 150 110');
+    var link=safeUrl(w.link),demo=safeUrl(w.demo),hasCase=!!(w.case_problem||w.case_solution||w.case_result);
+    return '<article class="wk rv"><div class="vis'+(w.image||hasCase||demo?' shot':'')+'" data-w="'+i+'"><span class="no">'+no+'</span>'+st+vis+'</div><div class="bd"><span class="cat">'+esc(w.cat)+'</span><h3>'+esc(w.title)+'</h3><p>'+esc(w.desc)+'</p><div class="ft"><span>'+esc(w.role)+'</span><span class="lk">'+(hasCase?'<button type="button" class="case" data-w="'+i+'">'+t('case')+'</button>':'')+(demo?'<a class="demo" href="'+esc(demo)+'" target="_blank" rel="noopener">'+t('demo')+'</a>':'')+(link?'<a href="'+esc(link)+'" target="_blank" rel="noopener">'+t('visit')+'</a>':'')+'</span></div></div></article>';
+  }).join(''));
+  set('sk',(d.skills||[]).map(function(g){return '<div class="sk-grp"><h3><i style="background:'+esc(g.color||'#D3D7DE')+'"></i>'+esc(g.name)+'</h3><div class="pills">'+(g.items||[]).map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div></div>'}).join('')+(d.languages?'<p class="langs">'+esc(d.languages)+'</p>':''));
+  var ed='';
+  if((d.education||[]).length)ed+='<h3 class="t">'+t('edu')+'</h3>'+d.education.map(row).join('');
+  if((d.certs||[]).length)ed+='<h3 class="t">'+t('certs')+'</h3>'+d.certs.map(row).join('');
+  if((d.orgs||[]).length)ed+='<h3 class="t">'+esc(t('orgs'))+'</h3>'+d.orgs.map(row).join('');
+  set('ed',ed);
+  set('cHead',rich(c.headline));set('cText',esc(c.text));
+  var b='';
+  if(p.email)b+='<a class="btn p" href="'+esc(mail)+'">'+svg(SOC.mail)+esc(p.email)+'</a>';
+  if(p.whatsapp)b+='<a class="btn" href="'+esc(wa)+'" target="_blank" rel="noopener">WhatsApp ↗</a>';
+  if(li)b+='<a class="btn" href="'+esc(li)+'" target="_blank" rel="noopener">LinkedIn ↗</a>';
+  if(cv)b+='<a class="btn" href="'+esc(cv)+'" download>'+t('cv_btn')+'</a>';
+  set('cBtns',b);
+  var host=(m.url||'').replace(/^https?:\/\//,'').replace(/\/$/,'');
+  set('foot','<span>© '+new Date().getFullYear()+' '+esc(p.name)+'</span><span>'+esc(host)+'</span><span>'+esc(p.location)+'</span>');
+}
+
+function init(){
+  var hd=$('hd'),bg=$('burger');
+  function sc(){hd.classList.toggle('sc',window.scrollY>30)}
+  sc();window.addEventListener('scroll',sc,{passive:true});
+  bg.addEventListener('click',function(){var o=hd.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+  document.querySelectorAll('.menu a').forEach(function(a){a.addEventListener('click',function(){hd.classList.remove('open');bg.setAttribute('aria-expanded','false')})});
+  var sk=$('sketch');
+  sk.querySelectorAll('.dr').forEach(function(p){try{p.style.setProperty('--L',Math.ceil(p.getTotalLength())+'')}catch(e){}});
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function count(el){var n=+el.dataset.n;if(reduce||n>=1000){el.textContent=n;return}
+    var t0=null,du=1200;function f(t){if(!t0)t0=t;var k=Math.min((t-t0)/du,1);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)}
+    el.textContent='0';requestAnimationFrame(f)}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;el.classList.add('in','on');
+      el.querySelectorAll('[data-n]').forEach(count);io.unobserve(el)})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.rv,#sketch').forEach(function(el){io.observe(el)});
+  }else{document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')});sk.classList.add('on')}
+}
+
+function extras(){
+  var lb=$('langBtn');if(lb)lb.onclick=function(){setLang(LANG==='id'?'en':'id')};
+  var md=$('modal'),last=null;
+  function close(){md.hidden=true;document.body.style.overflow='';if(last)last.focus()}
+  $('mClose').onclick=close;md.addEventListener('click',function(e){if(e.target===md)close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!md.hidden)close()});
+  $('wg').addEventListener('click',function(e){var b=e.target.closest('[data-w]');if(!b)return;var w=(VIEW.works||[]).filter(function(x){return !x.hidden})[+b.dataset.w];if(!w)return;
+    if(b.classList.contains('vis')&&!b.classList.contains('shot'))return;
+    last=b;$('mImg').innerHTML=w.image?'<img src="'+esc(safeUrl(w.image))+'" alt="'+esc(w.title)+'">':'';
+    $('mCat').textContent=w.cat||'';$('mTitle').textContent=w.title||'';
+    var h='';[['case_problem','c_prob'],['case_solution','c_sol'],['case_result','c_res']].forEach(function(x){if(w[x[0]])h+='<h4>'+t(x[1])+'</h4><p>'+esc(w[x[0]])+'</p>'});
+    if(!h)h='<p>'+esc(w.desc)+'</p>';$('mText').innerHTML=h;
+    var lk=safeUrl(w.link),dm=safeUrl(w.demo);$('mLink').innerHTML=(dm?'<a class="btn p" href="'+esc(dm)+'" target="_blank" rel="noopener">'+t('demo')+'</a> ':'')+(lk?'<a class="btn'+(dm?'':' p')+'" href="'+esc(lk)+'" target="_blank" rel="noopener">'+t('visit')+'</a>':'');
+    $('mClose').setAttribute('aria-label',t('close'));md.hidden=false;document.body.style.overflow='hidden';$('mClose').focus()});
+  var f=$('cform'),st=$('fstat');
+  f.addEventListener('submit',function(e){e.preventDefault();
+    var fd=new FormData(f),name=String(fd.get('name')||'').trim(),em=String(fd.get('email')||'').trim(),msg=String(fd.get('message')||'').trim();
+    if(fd.get('_gotcha'))return;
+    if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)||!msg){st.className='fstat bad';st.textContent=t('f_fill');return}
+    var p=VIEW.profile||{},ep=String(p.formspree||'').trim();
+    if(/^https:\/\/formspree\.io\/f\/[\w]+$/.test(ep)){
+      st.className='fstat';st.textContent=t('f_wait');
+      fetch(ep,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({name:name,email:em,message:msg,_subject:'Pesan dari aufst.my.id: '+name})})
+       .then(function(r){if(!r.ok)throw 0;st.className='fstat ok';st.textContent=t('f_ok');f.reset()}).catch(function(){st.className='fstat bad';st.textContent=t('f_bad')});
+    }else{
+      location.href='mailto:'+(p.email||'')+'?subject='+encodeURIComponent('Pesan dari aufst.my.id: '+name)+'&body='+encodeURIComponent(msg+'\n\n— '+name+' ('+em+')');
+      st.className='fstat ok';st.textContent=t('f_mail');
+    }});
+}
+var THEMES={dark:'#14171E',light:'#F5F6F8',paper:'#F3EEE3'};
+function curTheme(){return document.documentElement.getAttribute('data-theme')||'dark'}
+function applyTheme(th,save){if(!THEMES[th])th='dark';var h=document.documentElement;if(th==='dark')h.removeAttribute('data-theme');else h.setAttribute('data-theme',th);
+  var m=document.querySelector('meta[name=theme-color]');if(m)m.content=THEMES[th];
+  document.querySelectorAll('#thmMenu [data-t]').forEach(function(b){b.setAttribute('aria-checked',b.dataset.t===th)});
+  if(save){try{localStorage.setItem('aufst_theme',th)}catch(e){}}}
+function themeUI(def){
+  var saved=null;try{saved=localStorage.getItem('aufst_theme')}catch(e){}
+  var q=location.search.match(/[?&]theme=(dark|light|paper)/);
+  applyTheme(q?q[1]:saved||def||'dark',false);
+  var btn=$('thmBtn'),menu=$('thmMenu');if(!btn)return;
+  function close(){menu.hidden=true;btn.setAttribute('aria-expanded','false')}
+  btn.onclick=function(e){e.stopPropagation();var o=menu.hidden;menu.hidden=!o;btn.setAttribute('aria-expanded',o);if(o){var c=menu.querySelector('[aria-checked=true]');(c||menu.querySelector('button')).focus()}};
+  menu.addEventListener('click',function(e){var b=e.target.closest('[data-t]');if(!b)return;applyTheme(b.dataset.t,true);close();btn.focus()});
+  menu.addEventListener('keydown',function(e){var bs=[].slice.call(menu.querySelectorAll('button')),i=bs.indexOf(document.activeElement);
+    if(e.key==='ArrowDown'){e.preventDefault();bs[(i+1)%bs.length].focus()}else if(e.key==='ArrowUp'){e.preventDefault();bs[(i-1+bs.length)%bs.length].focus()}else if(e.key==='Escape'){close();btn.focus()}});
+  document.addEventListener('click',function(e){if(!menu.hidden&&!e.target.closest('.thm-wrap'))close()});
+}
+function analytics(p){var c=String(p.goatcounter||'').trim().toLowerCase();if(!/^[a-z0-9-]{2,40}$/.test(c)||/[?&]preview=1/.test(location.search))return;
+  var g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://'+c+'.goatcounter.com/count');document.body.appendChild(g)}
+function setLang(l){LANG=l;try{localStorage.setItem('aufst_lang',l)}catch(e){}VIEW=view(RAW,l);try{render(VIEW)}catch(e){console.error(e)}
+  document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')});document.querySelectorAll('[data-n]').forEach(function(el){el.textContent=el.dataset.n});
+  var chips=document.querySelectorAll('.chips button');chips.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.f==='all')});bindChips()}
+function bindChips(){var chips=document.querySelectorAll('.chips button'),items=[].slice.call(document.querySelectorAll('#tl .it')),fc=$('fcount');
+  function has(it,f){return f==='all'||it.dataset.f.split(' ').indexOf(f)>=0}
+  chips.forEach(function(c){var f=c.dataset.f,n=items.filter(function(it){return has(it,f)}).length,lb=c.querySelector('[data-i]');
+    if(!c.querySelector('.n')){var sp=document.createElement('span');sp.className='n';c.appendChild(sp)}c.querySelector('.n').textContent=n;
+    c.onclick=function(){chips.forEach(function(x){x.setAttribute('aria-pressed',x===c)});var k=0;
+      items.forEach(function(it){var on=has(it,f);it.classList.toggle('off',!on);it.classList.remove('pop');
+        if(on){it.classList.add('in');void it.offsetWidth;it.style.animationDelay=(k++*60)+'ms';it.classList.add('pop')}});
+      if(fc)fc.innerHTML=f==='all'?'':t('fc').replace('{n}','<b>'+k+'</b>').replace('{f}',esc(t('f_'+f)));
+      var tl=$('pengalaman');if(tl&&tl.getBoundingClientRect().top<-200)tl.scrollIntoView({behavior:'smooth'})}});
+  if(fc)fc.innerHTML=''}
+function go(d){RAW=d;LANG=pickLang();VIEW=view(d,LANG);try{render(VIEW)}catch(e){console.error(e)}init();bindChips();extras();themeUI((d.profile||{}).theme);analytics(d.profile||{})}
+var fb={};try{fb=JSON.parse($('fallback').textContent)}catch(e){}
+// Pratinjau dari dashboard: index.html?preview=1
+if(/[?&]preview=1/.test(location.search)){
+  try{var dr=JSON.parse(localStorage.getItem('aufst_draft')||'null');if(dr){var bar=document.createElement('div');bar.textContent=t('preview');bar.style.cssText='position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:99;background:#FF8A2B;color:#1A1206;font:600 13px Inter,sans-serif;padding:8px 16px;border-radius:999px';document.body.appendChild(bar);go(dr);return}}catch(e){}
+}
+if(location.protocol==='file:'){go(fb);return}
+fetch('data.json?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(go,function(){go(fb)});
+})();
+</script>
+</body>
+</html>

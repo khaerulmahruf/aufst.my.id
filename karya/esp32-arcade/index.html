@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESP32 Arcade: kode & simulasi · Khaerul Mahruf</title>
+<meta name="description" content="ESP32 Arcade: game Snake dan Space Shooter di OLED SSD1306, dikendalikan smartphone lewat WebSocket. Simulasi di browser, kode Arduino, dan rangkaian Wokwi.">
+<meta name="author" content="Khaerul Mahruf">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14171E;--bg2:#1B1F29;--bg3:#222734;--ink:#F3F1EC;--mut:#A3AAB8;--dim:#6E7686;--blue:#2F6BFF;--blue2:#5B8CFF;--org:#FF8A2B;--line:rgba(255,255,255,.09);
+--disp:"Space Grotesk","Segoe UI",system-ui,sans-serif;--body:"Inter","Segoe UI",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:15.5px/1.65 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(20,23,30,.9);backdrop-filter:blur(10px);z-index:20}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.back{text-decoration:none;font-weight:600;display:flex;gap:8px;align-items:center}
+.back b{color:var(--org)}
+.nav .dl{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;border:1.5px solid rgba(255,255,255,.2);background:none;color:var(--ink);font:600 .86rem var(--body);text-decoration:none;cursor:pointer;transition:.2s}
+.btn:hover{border-color:var(--ink)}
+.btn.p{background:var(--org);border-color:var(--org);color:#1A1206}
+.hero{padding:46px 0 26px}
+.k{font:700 .82rem var(--disp);letter-spacing:.12em;text-transform:uppercase;color:var(--org)}
+h1{font:700 clamp(2rem,4.4vw,3.2rem)/1.08 var(--disp);letter-spacing:-.02em;margin:10px 0 12px}
+.lead{color:var(--mut);max-width:760px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{font-size:.8rem;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:#D6DAE1}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;margin:20px 0 10px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card h2{font:600 .82rem var(--disp);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.board{background:linear-gradient(160deg,#1E5F3A,#123D26);border-radius:14px;padding:30px 18px 18px;position:relative;box-shadow:inset 0 0 0 2px rgba(255,255,255,.06)}
+.board .chip{position:absolute;right:18px;top:9px;font:600 .66rem var(--mono);color:rgba(255,255,255,.55);letter-spacing:.06em}
+.oled{background:#07090C;border-radius:8px;padding:10px;border:3px solid #0B0D11;box-shadow:0 0 0 2px #2B3140}
+.oled canvas{width:100%;height:auto;display:block;image-rendering:pixelated;aspect-ratio:2/1}
+.hw{display:flex;align-items:center;gap:18px;margin-top:14px;flex-wrap:wrap;color:rgba(255,255,255,.85);font-size:.82rem}
+.led{display:flex;align-items:center;gap:8px}
+.led i{width:14px;height:14px;border-radius:50%;background:#2a2f38;box-shadow:inset 0 -2px 3px rgba(0,0,0,.5);transition:.08s}
+.led.g.on i{background:#3BEA7E;box-shadow:0 0 12px #3BEA7E,0 0 2px #fff inset}
+.led.r.on i{background:#FF4D4D;box-shadow:0 0 12px #FF4D4D,0 0 2px #fff inset}
+.bz{margin-left:auto;display:flex;align-items:center;gap:8px}
+.bz button{border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:5px 11px;font:600 .78rem var(--body);cursor:pointer}
+.bz button.on{background:var(--org);border-color:var(--org);color:#1A1206}
+.serial{margin-top:14px;background:#0B0D11;border:1px solid var(--line);border-radius:10px;padding:10px 12px;height:118px;overflow:auto;font:12px/1.55 var(--mono);color:#9FE6B4}
+.serial div{white-space:pre-wrap}
+.phone{position:relative;background:#05070A;border-radius:34px;padding:14px 26px;border:2px solid #2B3140;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.phone:before{content:"";position:absolute;left:10px;top:50%;width:6px;height:46px;border-radius:4px;background:#1b2029;transform:translateY(-50%)}
+.screen{position:relative;width:100%;aspect-ratio:2.15/1;border-radius:14px;overflow:hidden;background:#0E1117}
+.screen iframe{position:absolute;left:0;top:0;width:640px;height:298px;border:0;transform-origin:0 0}
+.hint{color:var(--mut);font-size:.85rem;margin-top:12px}
+.hint kbd{font:600 .76rem var(--mono);background:var(--bg3);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 6px;color:var(--ink)}
+.status{margin-top:12px;font-size:.84rem;color:var(--mut);border-left:3px solid var(--org);padding:6px 12px;background:rgba(255,138,43,.06);border-radius:0 8px 8px 0}
+.tabs{display:flex;gap:6px;margin:34px 0 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tabs button{background:none;border:0;color:var(--mut);font:600 .95rem var(--body);padding:12px 16px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--org)}
+.panel{display:none;padding:22px 0 70px}.panel.on{display:block}
+.codebar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--bg3);border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;padding:10px 14px;font:600 .85rem var(--mono)}
+.codebar .acts{display:flex;gap:8px}
+pre.code{margin:0;background:#0F1218;border:1px solid var(--line);border-radius:0 0 12px 12px;max-height:620px;overflow:auto;font:12.5px/1.6 var(--mono);counter-reset:ln;padding:12px 0}
+pre.code span.l{display:block;padding:0 16px 0 58px;position:relative;white-space:pre;min-height:1.6em}
+pre.code span.l:before{counter-increment:ln;content:counter(ln);position:absolute;left:0;width:42px;text-align:right;color:#4A5262}
+.tc{color:#6E7A8C;font-style:italic}.ts{color:#A8E08F}.tp{color:#FF9DD0}.tk{color:#7FB1FF}.tn{color:#FFB673}
+table{width:100%;border-collapse:collapse;margin:8px 0 22px;font-size:.92rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+td code,p code,li code{font:500 .85em var(--mono);background:var(--bg3);padding:1px 6px;border-radius:5px}
+.panel h3{font:600 1.15rem var(--disp);margin:22px 0 10px}
+.panel ol,.panel ul{padding-left:22px;color:#D3D8E0}.panel li{margin:6px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.files{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 20px}
+@media (max-width:960px){.lab,.grid2{grid-template-columns:1fr}}
+@media (max-width:560px){.wrap{padding:0 16px}.nav .dl .btn:not(.p){display:none}.phone{padding:10px 16px;border-radius:24px}.bz{margin-left:0}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="back" href="/#karya">← <span><b>aufst</b>.my.id</span></a>
+  <div class="dl"><a class="btn" href="diagram.json" download>diagram.json</a><a class="btn p" href="ESP32_Arcade.ino" download>Unduh kode .ino</a></div>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="k">/ Karya · IoT · ESP32</p>
+    <h1>ESP32 Arcade</h1>
+    <p class="lead">Konsol game mini: Snake dan Space Shooter berjalan di ESP32 dan tampil di OLED SSD1306 128×64. Smartphone menjadi controller tanpa aplikasi, cukup membuka halaman yang disajikan ESP32 (port 80). Input dikirim lewat WebSocket (port 81) sebagai bitmask 7 bit.</p>
+    <div class="chips"><span>ESP32 DevKit</span><span>OLED SSD1306 I2C</span><span>WebSocket</span><span>HTTP server</span><span>mDNS</span><span>Preferences (NVS)</span><span>Buzzer & LED</span><span>Arduino C++</span></div>
+  </section>
+
+  <section class="lab">
+    <div class="card">
+      <h2>Perangkat (simulasi) <span style="text-transform:none;letter-spacing:0;font-weight:500;color:var(--dim)">logika sama dengan .ino</span></h2>
+      <div class="board"><span class="chip">ESP32-WROOM-32</span>
+        <div class="oled"><canvas id="oled" width="512" height="256" aria-label="Layar OLED 128x64"></canvas></div>
+        <div class="hw">
+          <span class="led g" id="ledG"><i></i>GPIO18 · HP terhubung</span>
+          <span class="led r" id="ledR"><i></i>GPIO19 · hit</span>
+          <span class="bz">GPIO25 · buzzer <button type="button" id="snd">Suara: mati</button></span>
+        </div>
+      </div>
+      <div class="serial" id="serial" aria-label="Serial Monitor 115200 baud"></div>
+    </div>
+    <div class="card">
+      <h2>Controller smartphone <button class="btn" type="button" id="reset" style="padding:5px 12px;font-size:.78rem">↻ Restart ESP32</button></h2>
+      <div class="phone"><div class="screen" id="screen"><iframe id="pad" name="sim" title="Halaman gamepad" srcdoc=""></iframe></div></div>
+      <p class="hint">Sentuh atau klik tombol di HP, atau pakai keyboard: <kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> arah, <kbd>Z</kbd> = A, <kbd>X</kbd> = B, <kbd>Enter</kbd> = START.</p>
+      <p class="status">Status pengujian (laporan UAS, 18 Des 2026): firmware berjalan di simulator Wokwi, WiFi tersambung, menu dan IP tampil di OLED. Uji kontrol smartphone dan alat fisik belum dilakukan.</p>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-p="pk">Kode ESP32_Arcade.ino</button>
+    <button role="tab" aria-selected="false" data-p="pr">Rangkaian & protokol</button>
+    <button role="tab" aria-selected="false" data-p="pc">Cara menjalankan</button>
+  </nav>
+
+  <section class="panel on" id="pk">
+    <div class="codebar"><span>ESP32_Arcade.ino · <span id="lines"></span> baris</span><span class="acts"><button class="btn" type="button" id="copy">Salin</button><a class="btn p" href="ESP32_Arcade.ino" download>Unduh</a></span></div>
+    <pre class="code" id="code"></pre>
+  </section>
+
+  <section class="panel" id="pr">
+    <div class="grid2">
+      <div>
+        <h3>Wiring</h3>
+        <table><thead><tr><th>Komponen</th><th>Pin komponen</th><th>Pin ESP32</th></tr></thead><tbody>
+          <tr><td>OLED SSD1306</td><td>VCC / GND</td><td>3V3 / GND</td></tr>
+          <tr><td>OLED SSD1306</td><td>SDA</td><td>GPIO21</td></tr>
+          <tr><td>OLED SSD1306</td><td>SCL</td><td>GPIO22</td></tr>
+          <tr><td>Buzzer</td><td>+ / −</td><td>GPIO25 / GND</td></tr>
+          <tr><td>LED hijau</td><td>anoda → 220 Ω</td><td>GPIO18</td></tr>
+          <tr><td>LED merah</td><td>anoda → 220 Ω</td><td>GPIO19</td></tr>
+        </tbody></table>
+        <h3>Komponen</h3>
+        <ul><li>ESP32 DevKit 30 pin (CP2102)</li><li>OLED 0,96" I2C SSD1306 (alamat 0x3C)</li><li>Buzzer, LED hijau, LED merah, 2 resistor 220 Ω</li><li>Breadboard dan kabel jumper</li></ul>
+      </div>
+      <div>
+        <h3>Protokol tombol (HP → ESP32)</h3>
+        <table><thead><tr><th>Tombol</th><th>Bit</th><th>Nilai</th></tr></thead><tbody>
+          <tr><td>UP</td><td>0</td><td>1</td></tr><tr><td>DOWN</td><td>1</td><td>2</td></tr><tr><td>LEFT</td><td>2</td><td>4</td></tr><tr><td>RIGHT</td><td>3</td><td>8</td></tr><tr><td>A</td><td>4</td><td>16</td></tr><tr><td>B</td><td>5</td><td>32</td></tr><tr><td>START</td><td>6</td><td>64</td></tr>
+        </tbody></table>
+        <p>Pesan dikirim sebagai <code>m:&lt;angka&gt;</code> hanya saat tombol berubah, plus heartbeat tiap 1 detik. Contoh <code>m:20</code> = LEFT + A. ESP32 menyimpan <code>held</code> dan <code>latch</code> (<code>latch |= baru &amp; ~held</code>) agar tekanan singkat di antara dua frame tetap terbaca.</p>
+        <p style="margin-top:10px">ESP32 → HP: status JSON bila berubah (cek tiap 150 ms), misalnya <code>{"g":"SNAKE","st":"play","s":12,"h":40,"l":1,"snd":1}</code>, dan event <code>{"ev":"hit"}</code>, <code>{"ev":"eat"}</code>, <code>{"ev":"over"}</code> untuk getar HP.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="pc">
+    <div class="grid2">
+      <div>
+        <h3>Di alat asli (Arduino IDE 2.x)</h3>
+        <ol>
+          <li>Rakit rangkaian sesuai tabel wiring.</li>
+          <li>Pasang board <b>ESP32 Dev Module</b> (esp32 core 3.x), lalu library <b>Adafruit SSD1306</b>, <b>Adafruit GFX</b>, dan <b>WebSockets</b> (Markus Sattler) lewat Library Manager.</li>
+          <li>Isi <code>WIFI_SSID</code> dan <code>WIFI_PASS</code> di <code>ESP32_Arcade.ino</code>, lalu upload.</li>
+          <li>Baca alamat IP di OLED atau Serial Monitor (115200 baud). Bila WiFi gagal 15 detik, ESP32 membuat hotspot <code>ESP32-ARCADE</code> (IP 192.168.4.1).</li>
+          <li>Buka IP itu di browser HP pada jaringan yang sama, tekan LAYAR PENUH, putar HP ke landscape.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Di simulator Wokwi</h3>
+        <ol>
+          <li>Buka <a href="https://wokwi.com/projects/new/esp32" target="_blank" rel="noopener">wokwi.com → proyek ESP32 baru</a>.</li>
+          <li>Ganti isi <code>sketch.ino</code> dengan kode di tab pertama, dan isi <code>diagram.json</code> dengan file rangkaian.</li>
+          <li>Tambahkan library dari <code>libraries.txt</code> lewat Library Manager Wokwi.</li>
+          <li>Ubah WiFi menjadi <code>WIFI_SSID = "Wokwi-GUEST"</code> dan <code>WIFI_PASS = ""</code>, lalu jalankan.</li>
+          <li>OLED menampilkan menu dan IP. Membuka halaman gamepad dari luar Wokwi butuh Wokwi IoT Gateway; simulasi di halaman ini menggantikan peran itu.</li>
+        </ol>
+        <div class="files"><a class="btn" href="ESP32_Arcade.ino" download>ESP32_Arcade.ino</a><a class="btn" href="diagram.json" download>diagram.json</a><a class="btn" href="libraries.txt" download>libraries.txt</a><a class="btn" href="gamepad.html" target="_blank" rel="noopener">gamepad.html</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script id="src" type="application/json">"/*\n  ESP32 Arcade: Snake & Space Shooter di OLED SSD1306 128x64,\n  dikendalikan smartphone lewat WiFi (HTTP port 80 + WebSocket port 81).\n\n  Khaerul Mahruf · UAS Internet of Things · Politeknik Prestasi Prima\n  Board  : ESP32 Dev Module (ESP32 DevKit 30 pin, CP2102), esp32 core 3.x\n  Library: Adafruit SSD1306, Adafruit GFX, WebSockets (Markus Sattler)\n\n  Wiring (lihat laporan subbab 3.2):\n    OLED SDA -> GPIO21, SCL -> GPIO22, VCC -> 3V3, GND -> GND\n    Buzzer + -> GPIO25\n    LED hijau (terhubung) -> 220 ohm -> GPIO18\n    LED merah (hit / game over) -> 220 ohm -> GPIO19\n\n  Protokol:\n    HP  -> ESP32 : \"m:\u003c0..127>\"  bit0 UP, bit1 DOWN, bit2 LEFT, bit3 RIGHT, bit4 A, bit5 B, bit6 START\n    ESP32 -> HP  : {\"g\":\"SNAKE\",\"st\":\"play\",\"s\":12,\"h\":40,\"l\":1,\"snd\":1}  dan  {\"ev\":\"hit|eat|over\"}\n*/\n#include \u003cWiFi.h>\n#include \u003cWebServer.h>\n#include \u003cWebSocketsServer.h>\n#include \u003cESPmDNS.h>\n#include \u003cPreferences.h>\n#include \u003cWire.h>\n#include \u003cAdafruit_GFX.h>\n#include \u003cAdafruit_SSD1306.h>\n\n// ---------- Pengaturan ----------\nconst char* WIFI_SSID = \"ISI_NAMA_WIFI\";      // Wokwi: \"Wokwi-GUEST\"\nconst char* WIFI_PASS = \"ISI_PASSWORD_WIFI\";  // Wokwi: \"\"\nconst char* AP_SSID   = \"ESP32-ARCADE\";       // hotspot cadangan\nconst char* AP_PASS   = \"arcade123\";          // minimal 8 karakter\n\n#define PIN_SDA    21\n#define PIN_SCL    22\n#define PIN_BUZZER 25\n#define PIN_LED_G  18\n#define PIN_LED_R  19\n\n#define W 128\n#define H 64\nconst uint32_t FRAME_MS = 33;   // ~30 fps\nconst uint32_t PUSH_MS  = 150;  // kirim status ke HP\n\nAdafruit_SSD1306 oled(W, H, &Wire, -1);\nWebServer server(80);\nWebSocketsServer ws(81);\nPreferences prefs;\n\n// ---------- Input ----------\nenum { B_UP = 1, B_DOWN = 2, B_LEFT = 4, B_RIGHT = 8, B_A = 16, B_B = 32, B_START = 64 };\nuint8_t clientMask[8] = {0};   // keadaan tombol per HP, digabung jadi satu controller\nuint8_t held = 0;              // tombol yang sedang ditekan\nuint8_t latch = 0;             // tombol yang baru ditekan sejak frame terakhir\nuint8_t clients = 0;\n\nvoid recomputeHeld() {\n  uint8_t m = 0;\n  for (uint8_t i = 0; i \u003c 8; i++) m |= clientMask[i];\n  latch |= m & ~held;          // penekanan singkat di antara dua frame tetap terbaca\n  held = m;\n}\nuint8_t takePressed() { uint8_t p = latch; latch = 0; return p; }\n\n// ---------- State ----------\nenum State { MENU, PLAY, PAUSE, OVER };\nState state = MENU;\nuint8_t game = 0, menuSel = 0;      // 0 = Snake, 1 = Space Shooter\nbool sound = true;\nuint16_t hiSnake = 0, hiShoot = 0;\nuint32_t score = 0;\nuint8_t lives = 0;\nuint32_t overAt = 0, redUntil = 0, lastFrame = 0, lastPush = 0;\nString ipStr = \"-\", lastJson = \"\";\n\nvoid beep(int freq, int ms) { if (sound) tone(PIN_BUZZER, freq, ms); }\nvoid sendEv(const char* e) { String j = String(\"{\\\"ev\\\":\\\"\") + e + \"\\\"}\"; ws.broadcastTXT(j); }\n\nvoid gameOver(uint32_t now) {\n  state = OVER; overAt = now;\n  if (game == 0 && score > hiSnake) { hiSnake = score; prefs.putUShort(\"hs\", hiSnake); }\n  if (game == 1 && score > hiShoot) { hiShoot = score; prefs.putUShort(\"hx\", hiShoot); }\n  beep(180, 400); sendEv(\"over\");\n}\n\n// ---------- Snake ----------\n#define SW 32        // 32 x 13 sel, 4x4 piksel, di bawah baris skor\n#define SH 13\n#define CELL 4\n#define TOP 12\nstruct Cell { int8_t x, y; };\nCell snake[SW * SH];\nint snakeLen;\nint8_t dx, dy, ndx, ndy;\nCell food;\nuint16_t stepMs;\nuint32_t lastStep;\n\nvoid placeFood() {\n  while (true) {\n    Cell f = { (int8_t)random(SW), (int8_t)random(SH) };\n    bool free = true;\n    for (int i = 0; i \u003c snakeLen; i++) if (snake[i].x == f.x && snake[i].y == f.y) { free = false; break; }\n    if (free) { food = f; return; }\n  }\n}\nvoid snakeStart(uint32_t now) {\n  snakeLen = 3;\n  for (int i = 0; i \u003c snakeLen; i++) snake[i] = { (int8_t)(10 - i), 6 };\n  dx = ndx = 1; dy = ndy = 0;\n  stepMs = 170; lastStep = now; score = 0; lives = 1;\n  placeFood();\n}\nvoid snakeUpdate(uint32_t now, uint8_t p) {\n  uint8_t in = held | p;                                   // tidak bisa berbalik 180 derajat\n  if ((in & B_UP) && dy == 0)         { ndx = 0;  ndy = -1; }\n  else if ((in & B_DOWN) && dy == 0)  { ndx = 0;  ndy = 1;  }\n  else if ((in & B_LEFT) && dx == 0)  { ndx = -1; ndy = 0;  }\n  else if ((in & B_RIGHT) && dx == 0) { ndx = 1;  ndy = 0;  }\n  if (now - lastStep \u003c stepMs) return;\n  lastStep = now; dx = ndx; dy = ndy;\n  Cell h = { (int8_t)(snake[0].x + dx), (int8_t)(snake[0].y + dy) };\n  if (h.x \u003c 0 || h.y \u003c 0 || h.x >= SW || h.y >= SH) { gameOver(now); return; }\n  bool eat = (h.x == food.x && h.y == food.y);\n  int check = eat ? snakeLen : snakeLen - 1;               // ekor ikut bergerak bila tidak makan\n  for (int i = 0; i \u003c check; i++) if (snake[i].x == h.x && snake[i].y == h.y) { gameOver(now); return; }\n  if (eat && snakeLen \u003c SW * SH) snakeLen++;\n  for (int i = snakeLen - 1; i > 0; i--) snake[i] = snake[i - 1];\n  snake[0] = h;\n  if (eat) {\n    score++;\n    stepMs = (stepMs > 75) ? stepMs - 5 : 70;              // 170 ms turun 5 ms per makan, minimal 70 ms\n    beep(1800, 30); sendEv(\"eat\"); placeFood();\n  }\n}\n\n// ---------- Space Shooter ----------\n#define MAXB 6\n#define MAXE 8\nstruct Obj { float x, y; bool on; };\nObj bullets[MAXB], enemies[MAXE];\nfloat shipX;\nuint32_t lastShot, lastSpawn, spawnMs, invUntil;\n\nvoid shootStart(uint32_t now) {\n  shipX = 60;\n  for (auto &b : bullets) b.on = false;\n  for (auto &e : enemies) e.on = false;\n  score = 0; lives = 3; spawnMs = 1100; lastSpawn = now; lastShot = 0; invUntil = 0;\n}\nvoid shootUpdate(uint32_t now, uint8_t p) {\n  uint8_t in = held | p;\n  if (in & B_LEFT)  shipX -= 2.5;\n  if (in & B_RIGHT) shipX += 2.5;\n  shipX = constrain(shipX, 0, W - 9);\n  if ((in & B_A) && now - lastShot >= 170) {               // tahan A = tembak otomatis tiap 170 ms\n    for (auto &b : bullets) if (!b.on) { b = { shipX + 4, 54, true }; lastShot = now; beep(2400, 8); break; }\n  }\n  for (auto &b : bullets) if (b.on) { b.y -= 4; if (b.y \u003c 10) b.on = false; }\n  float speed = 0.6 + score / 200.0; if (speed > 2.2) speed = 2.2;\n  if (now - lastSpawn >= spawnMs) {                        // interval muncul 1100 ms -> 350 ms\n    lastSpawn = now;\n    for (auto &e : enemies) if (!e.on) { e = { (float)random(0, W - 7), 10, true }; break; }\n    spawnMs = (spawnMs > 375) ? spawnMs - 25 : 350;\n  }\n  for (auto &e : enemies) {\n    if (!e.on) continue;\n    e.y += speed;\n    if (e.y > H) { e.on = false; continue; }\n    for (auto &b : bullets) {\n      if (b.on && b.x >= e.x - 1 && b.x \u003c= e.x + 7 && b.y >= e.y && b.y \u003c= e.y + 5) {\n        b.on = false; e.on = false; score += 10; beep(900, 25); break;\n      }\n    }\n    if (e.on && now >= invUntil && e.x + 7 >= shipX && e.x \u003c= shipX + 8 && e.y + 5 >= 56) {\n      e.on = false; lives--; invUntil = now + 1500; redUntil = now + 300;   // kebal 1,5 detik\n      beep(200, 120); sendEv(\"hit\");\n      if (lives == 0) { gameOver(now); return; }\n    }\n  }\n}\n\nvoid startGame(uint32_t now) {\n  state = PLAY;\n  if (game == 0) snakeStart(now); else shootStart(now);\n  beep(1400, 60);\n}\n\n// ---------- Logika frame ----------\nvoid updateFrame(uint32_t now) {\n  uint8_t p = takePressed();\n  switch (state) {\n    case MENU:\n      if (p & (B_UP | B_DOWN)) { menuSel ^= 1; beep(1200, 15); }\n      if (p & B_B) { sound = !sound; prefs.putBool(\"snd\", sound); beep(1500, 40); }\n      if (p & (B_A | B_START)) { game = menuSel; startGame(now); }\n      break;\n    case PLAY:\n      if (p & B_START) { state = PAUSE; beep(1000, 40); break; }\n      if (game == 0) snakeUpdate(now, p); else shootUpdate(now, p);\n      break;\n    case PAUSE:\n      if (p & B_START) { state = PLAY; lastStep = now; lastSpawn = now; }\n      else if (p & B_B) state = MENU;\n      break;\n    case OVER:\n      if (now - overAt \u003c 700) break;                       // jeda agar tidak langsung mulai ulang\n      if (p & (B_A | B_START)) startGame(now);\n      else if (p & B_B) state = MENU;\n      break;\n  }\n  digitalWrite(PIN_LED_R, (state == OVER || now \u003c redUntil) ? HIGH : LOW);\n}\n\n// ---------- Tampilan OLED ----------\nvoid textAt(int x, int y, const String &s, uint16_t c = SSD1306_WHITE) { oled.setTextColor(c); oled.setCursor(x, y); oled.print(s); }\n\nvoid render(uint32_t now) {\n  oled.clearDisplay();\n  oled.setTextSize(1);\n  if (state == MENU) {\n    textAt(28, 0, \"ESP32 ARCADE\");\n    oled.drawFastHLine(0, 10, W, SSD1306_WHITE);\n    const char* names[2] = { \"SNAKE\", \"SPACE SHOOTER\" };\n    for (int i = 0; i \u003c 2; i++) {\n      int y = 15 + i * 12;\n      uint16_t c = SSD1306_WHITE;\n      if (menuSel == i) { oled.fillRect(0, y - 2, W, 11, SSD1306_WHITE); c = SSD1306_BLACK; }\n      textAt(4, y, (menuSel == i ? \"> \" : \"  \") + String(names[i]), c);\n      textAt(104, y, String(i == 0 ? hiSnake : hiShoot), c);\n    }\n    textAt(0, 44, ipStr);\n    textAt(0, 55, clients ? \"HP TERHUBUNG\" : \"BUKA IP DI HP\");\n    textAt(110, 55, sound ? \"S+\" : \"S-\");\n  } else {\n    textAt(0, 0, game == 0 ? \"SNAKE\" : \"SHOOT\");\n    textAt(40, 0, \"S:\" + String(score));\n    if (game == 0) textAt(86, 0, \"H:\" + String(hiSnake));\n    else for (int i = 0; i \u003c lives; i++) oled.fillTriangle(104 + i * 8, 7, 107 + i * 8, 1, 110 + i * 8, 7, SSD1306_WHITE);\n    oled.drawFastHLine(0, 10, W, SSD1306_WHITE);\n    if (game == 0) {\n      for (int i = 0; i \u003c snakeLen; i++) {\n        int px = snake[i].x * CELL, py = TOP + snake[i].y * CELL;\n        if (i == 0) oled.fillRect(px, py, CELL, CELL, SSD1306_WHITE);\n        else oled.fillRect(px, py, CELL - 1, CELL - 1, SSD1306_WHITE);\n      }\n      oled.drawRect(food.x * CELL, TOP + food.y * CELL, CELL, CELL, SSD1306_WHITE);\n    } else {\n      bool blink = now \u003c invUntil && ((now / 100) % 2);\n      if (!blink) oled.fillTriangle((int)shipX, 63, (int)shipX + 4, 56, (int)shipX + 8, 63, SSD1306_WHITE);\n      for (auto &b : bullets) if (b.on) oled.drawFastVLine((int)b.x, (int)b.y, 3, SSD1306_WHITE);\n      for (auto &e : enemies) if (e.on) {\n        int x = e.x, y = e.y;\n        oled.fillRect(x + 1, y, 5, 3, SSD1306_WHITE);\n        oled.drawPixel(x, y + 3, SSD1306_WHITE); oled.drawPixel(x + 6, y + 3, SSD1306_WHITE);\n        oled.drawPixel(x + 2, y + 4, SSD1306_WHITE); oled.drawPixel(x + 4, y + 4, SSD1306_WHITE);\n      }\n    }\n    if (state == PAUSE) {\n      oled.fillRect(30, 26, 68, 16, SSD1306_BLACK); oled.drawRect(30, 26, 68, 16, SSD1306_WHITE);\n      textAt(49, 30, \"PAUSE\");\n    } else if (state == OVER) {\n      oled.fillRect(14, 18, 100, 34, SSD1306_BLACK); oled.drawRect(14, 18, 100, 34, SSD1306_WHITE);\n      textAt(37, 22, \"GAME OVER\");\n      textAt(34, 32, \"SKOR \" + String(score));\n      textAt(20, 42, \"A: ULANG B: MENU\");\n    }\n  }\n  oled.display();\n}\n\n// ---------- Status ke HP ----------\nvoid pushState() {\n  if (!clients) return;\n  const char* st = state == MENU ? \"menu\" : state == PLAY ? \"play\" : state == PAUSE ? \"pause\" : \"over\";\n  uint8_t g = (state == MENU) ? menuSel : game;\n  String j = String(\"{\\\"g\\\":\\\"\") + (g == 0 ? \"SNAKE\" : \"SHOOTER\") + \"\\\",\\\"st\\\":\\\"\" + st +\n             \"\\\",\\\"s\\\":\" + String(state == MENU ? 0 : score) + \",\\\"h\\\":\" + String(g == 0 ? hiSnake : hiShoot) +\n             \",\\\"l\\\":\" + String(lives) + \",\\\"snd\\\":\" + String(sound ? 1 : 0) + \"}\";\n  if (j != lastJson) { lastJson = j; ws.broadcastTXT(j); }   // kirim hanya bila berubah\n}\n\nvoid onWsEvent(uint8_t num, WStype_t type, uint8_t* payload, size_t length) {\n  switch (type) {\n    case WStype_CONNECTED:\n      clients++; lastJson = \"\"; digitalWrite(PIN_LED_G, HIGH); beep(2000, 30);\n      break;\n    case WStype_DISCONNECTED:\n      if (num \u003c 8) clientMask[num] = 0;\n      if (clients) clients--;\n      if (!clients) digitalWrite(PIN_LED_G, LOW);\n      recomputeHeld();\n      break;\n    case WStype_TEXT:\n      if (length > 2 && payload[0] == 'm' && payload[1] == ':' && num \u003c 8) {\n        char buf[8]; size_t n = min(length - 2, (size_t)7);\n        memcpy(buf, payload + 2, n); buf[n] = 0;\n        clientMask[num] = (uint8_t)(atoi(buf) & 0x7F);\n        recomputeHeld();\n      }\n      break;\n    default: break;\n  }\n}\n\n// ---------- Halaman gamepad (disajikan dari flash) ----------\nconst char PAGE[] PROGMEM = R\"rawhtml(\n\u003c!DOCTYPE html>\n\u003chtml lang=\"id\">\u003chead>\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no\">\n\u003cmeta name=\"theme-color\" content=\"#0E1117\">\u003ctitle>ESP32 Arcade Gamepad\u003c/title>\n\u003cstyle>\n*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}\nhtml,body{height:100%;background:#0E1117;color:#E8ECF2;font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;overflow:hidden;touch-action:none}\n.pad{height:100%;display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:center;gap:2vw;padding:4vh 4vw}\n.dpad{justify-self:center;width:min(52vh,30vw);aspect-ratio:1;border-radius:50%;background:#1A1F29;position:relative;box-shadow:inset 0 0 0 2px #262D3A,0 8px 24px rgba(0,0,0,.4)}\n.dpad i{position:absolute;width:34%;height:34%;border-radius:18%;background:#2A3242;display:grid;place-items:center;color:#8C96A8;font-style:normal;font-size:min(6vh,4vw);transition:background .06s,color .06s}\n.dpad .u{left:33%;top:4%}.dpad .d{left:33%;bottom:4%}.dpad .l{left:4%;top:33%}.dpad .r{right:4%;top:33%}\n.dpad i.on{background:#2F6BFF;color:#fff}\n.mid{display:flex;flex-direction:column;align-items:center;gap:2.4vh}\n.scr{width:100%;background:#151A22;border:1.5px solid #262D3A;border-radius:14px;padding:1.6vh 1.6vw;text-align:center}\n.st{font-size:min(4vh,2vw);color:#8C96A8;display:flex;align-items:center;justify-content:center;gap:6px}\n.st b{width:9px;height:9px;border-radius:50%;background:#FF5C5C;display:inline-block}.st b.ok{background:#2FBF71}\n.gn{font-weight:800;letter-spacing:.08em;font-size:min(6.6vh,3.2vw);margin:.6vh 0}\n.row{display:flex;justify-content:center;gap:3vw;font-size:min(4.6vh,2.3vw);color:#C9D1DD}\n.row span em{font-style:normal;color:#FF8A2B;font-weight:700}\n.start,.fs{border:0;border-radius:999px;font-weight:800;letter-spacing:.12em;cursor:pointer}\n.start{background:#2A3242;color:#E8ECF2;padding:2.2vh 6vw;font-size:min(4.4vh,2.2vw)}\n.start.on{background:#FF8A2B;color:#1A1206}\n.fs{background:none;color:#8C96A8;border:1px solid #2A3242;padding:1.2vh 2.6vw;font-size:min(3.4vh,1.7vw)}\n.ab{justify-self:center;position:relative;width:min(56vh,30vw);aspect-ratio:1.15}\n.ab button{position:absolute;width:46%;aspect-ratio:1;border-radius:50%;border:0;font-weight:900;font-size:min(8vh,4.4vw);color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.35);transition:transform .05s}\n.ab .a{right:0;top:4%;background:#E5484D}.ab .b{left:0;bottom:4%;background:#2F6BFF}\n.ab button.on{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.35);filter:brightness(1.15)}\n.rot{display:none;position:fixed;inset:0;background:#0E1117;align-items:center;justify-content:center;text-align:center;padding:30px;font-size:18px;color:#C9D1DD;z-index:9}\n@media (orientation:portrait) and (max-width:700px){.rot{display:flex}}\n\u003c/style>\u003c/head>\n\u003cbody>\n\u003cdiv class=\"pad\">\n  \u003cdiv class=\"dpad\" id=\"dpad\">\u003ci class=\"u\">▲\u003c/i>\u003ci class=\"l\">◀\u003c/i>\u003ci class=\"r\">▶\u003c/i>\u003ci class=\"d\">▼\u003c/i>\u003c/div>\n  \u003cdiv class=\"mid\">\n    \u003cdiv class=\"scr\">\n      \u003cdiv class=\"st\">\u003cb id=\"dot\">\u003c/b>\u003cspan id=\"st\">Menghubungkan…\u003c/span>\u003c/div>\n      \u003cdiv class=\"gn\" id=\"gn\">ESP32 ARCADE\u003c/div>\n      \u003cdiv class=\"row\">\u003cspan>Skor \u003cem id=\"sc\">0\u003c/em>\u003c/span>\u003cspan>Top \u003cem id=\"hi\">0\u003c/em>\u003c/span>\u003cspan id=\"lv\">\u003c/span>\u003cspan id=\"snd\">🔊\u003c/span>\u003c/div>\n    \u003c/div>\n    \u003cbutton class=\"start\" id=\"start\">START\u003c/button>\n    \u003cbutton class=\"fs\" id=\"fs\">LAYAR PENUH\u003c/button>\n  \u003c/div>\n  \u003cdiv class=\"ab\">\u003cbutton class=\"b\" id=\"bb\">B\u003c/button>\u003cbutton class=\"a\" id=\"ba\">A\u003c/button>\u003c/div>\n\u003c/div>\n\u003cdiv class=\"rot\">Putar HP ke posisi landscape ↻\u003c/div>\n\u003cscript>\n(function(){\nvar BIT={u:1,d:2,l:4,r:8,a:16,b:32,s:64},touch={},keys=0,sent=-1,link;\nfunction mask(){var m=keys;for(var k in touch)m|=touch[k];return m}\nfunction send(force){var m=mask();paint(m);if(m!==sent||force){sent=m;link.send('m:'+m)}}\nfunction paint(m){var q=function(s){return document.querySelector(s)};\n  q('.dpad .u').classList.toggle('on',!!(m&1));q('.dpad .d').classList.toggle('on',!!(m&2));q('.dpad .l').classList.toggle('on',!!(m&4));q('.dpad .r').classList.toggle('on',!!(m&8));\n  q('#ba').classList.toggle('on',!!(m&16));q('#bb').classList.toggle('on',!!(m&32));q('#start').classList.toggle('on',!!(m&64))}\nfunction buzz(p){if(navigator.vibrate)try{navigator.vibrate(p)}catch(e){}}\nfunction status(ok,t){document.getElementById('dot').className=ok?'ok':'';document.getElementById('st').textContent=t}\nfunction show(d){if(d.ev){buzz(d.ev==='hit'?[60,40,60]:d.ev==='over'?300:25);return}\n  var n={SNAKE:'SNAKE',SHOOTER:'SPACE SHOOTER'}[d.g]||d.g,s={menu:'MENU',pause:'PAUSE',over:'GAME OVER'}[d.st];\n  document.getElementById('gn').textContent=s?(d.st==='menu'?n:s):n;\n  document.getElementById('sc').textContent=d.s;document.getElementById('hi').textContent=d.h;\n  document.getElementById('lv').textContent=(d.g==='SHOOTER'&&d.st!=='menu')?'♥'.repeat(d.l||0):'';\n  document.getElementById('snd').textContent=d.snd?'🔊':'🔇'}\n// Transport: WebSocket ke ESP32, atau postMessage saat dijalankan di simulasi\nif(window.parent!==window&&window.name==='sim'){\n  link={send:function(t){parent.postMessage({arcade:t},'*')}};\n  addEventListener('message',function(e){if(e.data&&e.data.arcadeState)show(e.data.arcadeState)});\n  status(true,'Simulasi tersambung');setTimeout(function(){send(true)},50);\n}else{\n  var ws=null,q=[];\n  link={send:function(t){if(ws&&ws.readyState===1)ws.send(t)}};\n  (function connect(){ws=new WebSocket('ws://'+location.hostname+':81/');\n    ws.onopen=function(){status(true,'Terhubung ke ESP32');send(true)};\n    ws.onmessage=function(e){try{show(JSON.parse(e.data))}catch(x){}};\n    ws.onclose=function(){status(false,'Terputus, menyambung ulang…');setTimeout(connect,1000)};\n    ws.onerror=function(){try{ws.close()}catch(x){}}})();\n}\nsetInterval(function(){send(true)},1000);\n// D-pad: satu area sentuh, arah dari posisi jari terhadap titik tengah\nvar dp=document.getElementById('dpad');\nfunction dirAt(e){var r=dp.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;\n  if(Math.hypot(x,y)\u003cr.width*.12)return 0;return Math.abs(x)>Math.abs(y)?(x\u003c0?BIT.l:BIT.r):(y\u003c0?BIT.u:BIT.d)}\nfunction bindArea(el,fn){\n  el.addEventListener('pointerdown',function(e){e.preventDefault();el.setPointerCapture(e.pointerId);touch[e.pointerId]=fn(e);buzz(12);send()});\n  el.addEventListener('pointermove',function(e){if(e.pointerId in touch){var v=fn(e);if(v!==touch[e.pointerId]){touch[e.pointerId]=v;send()}}});\n  ['pointerup','pointercancel','lostpointercapture'].forEach(function(t){el.addEventListener(t,function(e){if(e.pointerId in touch){delete touch[e.pointerId];send()}})})}\nbindArea(dp,dirAt);\nbindArea(document.getElementById('ba'),function(){return BIT.a});\nbindArea(document.getElementById('bb'),function(){return BIT.b});\nbindArea(document.getElementById('start'),function(){return BIT.s});\n// Semua tombol dilepas saat halaman disembunyikan\nfunction release(){touch={};keys=0;send(true)}\ndocument.addEventListener('visibilitychange',function(){if(document.hidden)release()});addEventListener('blur',release);\n// Keyboard untuk pengujian dari laptop\nvar KM={ArrowUp:1,KeyW:1,ArrowDown:2,KeyS:2,ArrowLeft:4,KeyA:4,ArrowRight:8,KeyD:8,KeyZ:16,KeyX:32,Enter:64};\naddEventListener('keydown',function(e){var b=KM[e.code];if(b){e.preventDefault();keys|=b;send()}});\naddEventListener('keyup',function(e){var b=KM[e.code];if(b){keys&=~b;send()}});\ndocument.getElementById('fs').onclick=function(){var d=document.documentElement;\n  (d.requestFullscreen?d.requestFullscreen():Promise.reject()).then(function(){if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){})}).catch(function(){})};\n})();\n\u003c/script>\n\u003c/body>\u003c/html>\n)rawhtml\";\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(PIN_LED_G, OUTPUT); pinMode(PIN_LED_R, OUTPUT);\n  Wire.begin(PIN_SDA, PIN_SCL);\n  Wire.setClock(800000);                                   // frame I2C lebih cepat\n  if (!oled.begin(SSD1306_SWITCHCAPVCC, 0x3C)) Serial.println(\"OLED tidak terdeteksi di 0x3C\");\n  oled.clearDisplay(); oled.setTextSize(1);\n  textAt(28, 20, \"ESP32 ARCADE\"); textAt(10, 36, \"MENGHUBUNGKAN WIFI\"); oled.display();\n\n  prefs.begin(\"arcade\", false);                            // highscore & suara di NVS\n  hiSnake = prefs.getUShort(\"hs\", 0);\n  hiShoot = prefs.getUShort(\"hx\", 0);\n  sound   = prefs.getBool(\"snd\", true);\n  randomSeed(esp_random());\n\n  WiFi.mode(WIFI_STA);\n  WiFi.setSleep(false);                                    // matikan power-save: latensi lebih rendah\n  WiFi.begin(WIFI_SSID, WIFI_PASS);\n  uint32_t t0 = millis();\n  while (WiFi.status() != WL_CONNECTED && millis() - t0 \u003c 15000) { delay(250); Serial.print('.'); }\n  if (WiFi.status() == WL_CONNECTED) {\n    ipStr = WiFi.localIP().toString();\n  } else {                                                 // gagal 15 detik: buat hotspot sendiri\n    WiFi.mode(WIFI_AP);\n    WiFi.softAP(AP_SSID, AP_PASS);\n    ipStr = WiFi.softAPIP().toString();\n    Serial.printf(\"\\nHotspot %s aktif\\n\", AP_SSID);\n  }\n  Serial.printf(\"\\nBuka http://%s di browser HP\\n\", ipStr.c_str());\n  if (MDNS.begin(\"esp32game\")) MDNS.addService(\"http\", \"tcp\", 80);\n\n  server.on(\"/\", []() { server.send(200, \"text/html\", PAGE); });\n  server.onNotFound([]() { server.sendHeader(\"Location\", \"/\"); server.send(302, \"text/plain\", \"\"); });\n  server.begin();\n  ws.begin();\n  ws.onEvent(onWsEvent);\n}\n\nvoid loop() {                                              // tanpa delay()\n  server.handleClient();\n  ws.loop();\n  uint32_t now = millis();\n  if (now - lastFrame >= FRAME_MS) { lastFrame = now; updateFrame(now); render(now); }\n  if (now - lastPush >= PUSH_MS) { lastPush = now; pushState(); }\n}\n"</script>
+<script id="padsrc" type="application/json">"\u003c!DOCTYPE html>\n\u003chtml lang=\"id\">\u003chead>\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no\">\n\u003cmeta name=\"theme-color\" content=\"#0E1117\">\u003ctitle>ESP32 Arcade Gamepad\u003c/title>\n\u003cstyle>\n*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}\nhtml,body{height:100%;background:#0E1117;color:#E8ECF2;font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;overflow:hidden;touch-action:none}\n.pad{height:100%;display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:center;gap:2vw;padding:4vh 4vw}\n.dpad{justify-self:center;width:min(52vh,30vw);aspect-ratio:1;border-radius:50%;background:#1A1F29;position:relative;box-shadow:inset 0 0 0 2px #262D3A,0 8px 24px rgba(0,0,0,.4)}\n.dpad i{position:absolute;width:34%;height:34%;border-radius:18%;background:#2A3242;display:grid;place-items:center;color:#8C96A8;font-style:normal;font-size:min(6vh,4vw);transition:background .06s,color .06s}\n.dpad .u{left:33%;top:4%}.dpad .d{left:33%;bottom:4%}.dpad .l{left:4%;top:33%}.dpad .r{right:4%;top:33%}\n.dpad i.on{background:#2F6BFF;color:#fff}\n.mid{display:flex;flex-direction:column;align-items:center;gap:2.4vh}\n.scr{width:100%;background:#151A22;border:1.5px solid #262D3A;border-radius:14px;padding:1.6vh 1.6vw;text-align:center}\n.st{font-size:min(4vh,2vw);color:#8C96A8;display:flex;align-items:center;justify-content:center;gap:6px}\n.st b{width:9px;height:9px;border-radius:50%;background:#FF5C5C;display:inline-block}.st b.ok{background:#2FBF71}\n.gn{font-weight:800;letter-spacing:.08em;font-size:min(6.6vh,3.2vw);margin:.6vh 0}\n.row{display:flex;justify-content:center;gap:3vw;font-size:min(4.6vh,2.3vw);color:#C9D1DD}\n.row span em{font-style:normal;color:#FF8A2B;font-weight:700}\n.start,.fs{border:0;border-radius:999px;font-weight:800;letter-spacing:.12em;cursor:pointer}\n.start{background:#2A3242;color:#E8ECF2;padding:2.2vh 6vw;font-size:min(4.4vh,2.2vw)}\n.start.on{background:#FF8A2B;color:#1A1206}\n.fs{background:none;color:#8C96A8;border:1px solid #2A3242;padding:1.2vh 2.6vw;font-size:min(3.4vh,1.7vw)}\n.ab{justify-self:center;position:relative;width:min(56vh,30vw);aspect-ratio:1.15}\n.ab button{position:absolute;width:46%;aspect-ratio:1;border-radius:50%;border:0;font-weight:900;font-size:min(8vh,4.4vw);color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.35);transition:transform .05s}\n.ab .a{right:0;top:4%;background:#E5484D}.ab .b{left:0;bottom:4%;background:#2F6BFF}\n.ab button.on{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.35);filter:brightness(1.15)}\n.rot{display:none;position:fixed;inset:0;background:#0E1117;align-items:center;justify-content:center;text-align:center;padding:30px;font-size:18px;color:#C9D1DD;z-index:9}\n@media (orientation:portrait) and (max-width:700px){.rot{display:flex}}\n\u003c/style>\u003c/head>\n\u003cbody>\n\u003cdiv class=\"pad\">\n  \u003cdiv class=\"dpad\" id=\"dpad\">\u003ci class=\"u\">▲\u003c/i>\u003ci class=\"l\">◀\u003c/i>\u003ci class=\"r\">▶\u003c/i>\u003ci class=\"d\">▼\u003c/i>\u003c/div>\n  \u003cdiv class=\"mid\">\n    \u003cdiv class=\"scr\">\n      \u003cdiv class=\"st\">\u003cb id=\"dot\">\u003c/b>\u003cspan id=\"st\">Menghubungkan…\u003c/span>\u003c/div>\n      \u003cdiv class=\"gn\" id=\"gn\">ESP32 ARCADE\u003c/div>\n      \u003cdiv class=\"row\">\u003cspan>Skor \u003cem id=\"sc\">0\u003c/em>\u003c/span>\u003cspan>Top \u003cem id=\"hi\">0\u003c/em>\u003c/span>\u003cspan id=\"lv\">\u003c/span>\u003cspan id=\"snd\">🔊\u003c/span>\u003c/div>\n    \u003c/div>\n    \u003cbutton class=\"start\" id=\"start\">START\u003c/button>\n    \u003cbutton class=\"fs\" id=\"fs\">LAYAR PENUH\u003c/button>\n  \u003c/div>\n  \u003cdiv class=\"ab\">\u003cbutton class=\"b\" id=\"bb\">B\u003c/button>\u003cbutton class=\"a\" id=\"ba\">A\u003c/button>\u003c/div>\n\u003c/div>\n\u003cdiv class=\"rot\">Putar HP ke posisi landscape ↻\u003c/div>\n\u003cscript>\n(function(){\nvar BIT={u:1,d:2,l:4,r:8,a:16,b:32,s:64},touch={},keys=0,sent=-1,link;\nfunction mask(){var m=keys;for(var k in touch)m|=touch[k];return m}\nfunction send(force){var m=mask();paint(m);if(m!==sent||force){sent=m;link.send('m:'+m)}}\nfunction paint(m){var q=function(s){return document.querySelector(s)};\n  q('.dpad .u').classList.toggle('on',!!(m&1));q('.dpad .d').classList.toggle('on',!!(m&2));q('.dpad .l').classList.toggle('on',!!(m&4));q('.dpad .r').classList.toggle('on',!!(m&8));\n  q('#ba').classList.toggle('on',!!(m&16));q('#bb').classList.toggle('on',!!(m&32));q('#start').classList.toggle('on',!!(m&64))}\nfunction buzz(p){if(navigator.vibrate)try{navigator.vibrate(p)}catch(e){}}\nfunction status(ok,t){document.getElementById('dot').className=ok?'ok':'';document.getElementById('st').textContent=t}\nfunction show(d){if(d.ev){buzz(d.ev==='hit'?[60,40,60]:d.ev==='over'?300:25);return}\n  var n={SNAKE:'SNAKE',SHOOTER:'SPACE SHOOTER'}[d.g]||d.g,s={menu:'MENU',pause:'PAUSE',over:'GAME OVER'}[d.st];\n  document.getElementById('gn').textContent=s?(d.st==='menu'?n:s):n;\n  document.getElementById('sc').textContent=d.s;document.getElementById('hi').textContent=d.h;\n  document.getElementById('lv').textContent=(d.g==='SHOOTER'&&d.st!=='menu')?'♥'.repeat(d.l||0):'';\n  document.getElementById('snd').textContent=d.snd?'🔊':'🔇'}\n// Transport: WebSocket ke ESP32, atau postMessage saat dijalankan di simulasi\nif(window.parent!==window&&window.name==='sim'){\n  link={send:function(t){parent.postMessage({arcade:t},'*')}};\n  addEventListener('message',function(e){if(e.data&&e.data.arcadeState)show(e.data.arcadeState)});\n  status(true,'Simulasi tersambung');setTimeout(function(){send(true)},50);\n}else{\n  var ws=null,q=[];\n  link={send:function(t){if(ws&&ws.readyState===1)ws.send(t)}};\n  (function connect(){ws=new WebSocket('ws://'+location.hostname+':81/');\n    ws.onopen=function(){status(true,'Terhubung ke ESP32');send(true)};\n    ws.onmessage=function(e){try{show(JSON.parse(e.data))}catch(x){}};\n    ws.onclose=function(){status(false,'Terputus, menyambung ulang…');setTimeout(connect,1000)};\n    ws.onerror=function(){try{ws.close()}catch(x){}}})();\n}\nsetInterval(function(){send(true)},1000);\n// D-pad: satu area sentuh, arah dari posisi jari terhadap titik tengah\nvar dp=document.getElementById('dpad');\nfunction dirAt(e){var r=dp.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;\n  if(Math.hypot(x,y)\u003cr.width*.12)return 0;return Math.abs(x)>Math.abs(y)?(x\u003c0?BIT.l:BIT.r):(y\u003c0?BIT.u:BIT.d)}\nfunction bindArea(el,fn){\n  el.addEventListener('pointerdown',function(e){e.preventDefault();el.setPointerCapture(e.pointerId);touch[e.pointerId]=fn(e);buzz(12);send()});\n  el.addEventListener('pointermove',function(e){if(e.pointerId in touch){var v=fn(e);if(v!==touch[e.pointerId]){touch[e.pointerId]=v;send()}}});\n  ['pointerup','pointercancel','lostpointercapture'].forEach(function(t){el.addEventListener(t,function(e){if(e.pointerId in touch){delete touch[e.pointerId];send()}})})}\nbindArea(dp,dirAt);\nbindArea(document.getElementById('ba'),function(){return BIT.a});\nbindArea(document.getElementById('bb'),function(){return BIT.b});\nbindArea(document.getElementById('start'),function(){return BIT.s});\n// Semua tombol dilepas saat halaman disembunyikan\nfunction release(){touch={};keys=0;send(true)}\ndocument.addEventListener('visibilitychange',function(){if(document.hidden)release()});addEventListener('blur',release);\n// Keyboard untuk pengujian dari laptop\nvar KM={ArrowUp:1,KeyW:1,ArrowDown:2,KeyS:2,ArrowLeft:4,KeyA:4,ArrowRight:8,KeyD:8,KeyZ:16,KeyX:32,Enter:64};\naddEventListener('keydown',function(e){var b=KM[e.code];if(b){e.preventDefault();keys|=b;send()}});\naddEventListener('keyup',function(e){var b=KM[e.code];if(b){keys&=~b;send()}});\ndocument.getElementById('fs').onclick=function(){var d=document.documentElement;\n  (d.requestFullscreen?d.requestFullscreen():Promise.reject()).then(function(){if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){})}).catch(function(){})};\n})();\n\u003c/script>\n\u003c/body>\u003c/html>\n"</script>
+<script>
+(function(){
+'use strict';
+/* ===== Framebuffer OLED 128x64 ===== */
+var W=128,H=64,fb=new Uint8Array(W*H),WHITE=1,BLACK=0;
+function clear(){fb.fill(0)}
+function px(x,y,c){x=Math.floor(x);y=Math.floor(y);if(x<0||y<0||x>=W||y>=H)return;fb[y*W+x]=c}
+function fillRect(x,y,w,h,c){for(var j=0;j<h;j++)for(var i=0;i<w;i++)px(x+i,y+j,c)}
+function drawRect(x,y,w,h,c){for(var i=0;i<w;i++){px(x+i,y,c);px(x+i,y+h-1,c)}for(var j=0;j<h;j++){px(x,y+j,c);px(x+w-1,y+j,c)}}
+function hline(x,y,w,c){for(var i=0;i<w;i++)px(x+i,y,c)}
+function vline(x,y,h,c){for(var j=0;j<h;j++)px(x,y+j,c)}
+function fillTri(x0,y0,x1,y1,x2,y2,c){var a=Math.min(x0,x1,x2),b=Math.max(x0,x1,x2),d=Math.min(y0,y1,y2),e=Math.max(y0,y1,y2);
+  function E(ax,ay,bx,by,x,y){return (bx-ax)*(y-ay)-(by-ay)*(x-ax)}
+  for(var y=d;y<=e;y++)for(var x=a;x<=b;x++){var w0=E(x1,y1,x2,y2,x,y),w1=E(x2,y2,x0,y0,x,y),w2=E(x0,y0,x1,y1,x,y);
+    if((w0>=0&&w1>=0&&w2>=0)||(w0<=0&&w1<=0&&w2<=0))px(x,y,c)}}
+// Font 5x7 (sel 6x8, seperti font bawaan Adafruit GFX)
+var F={' ':[0,0,0,0,0,0,0],A:[14,17,17,31,17,17,17],B:[30,17,17,30,17,17,30],C:[14,17,16,16,16,17,14],D:[28,18,17,17,17,18,28],E:[31,16,16,30,16,16,31],F:[31,16,16,30,16,16,16],G:[14,17,16,23,17,17,15],H:[17,17,17,31,17,17,17],I:[14,4,4,4,4,4,14],J:[7,2,2,2,2,18,12],K:[17,18,20,24,20,18,17],L:[16,16,16,16,16,16,31],M:[17,27,21,21,17,17,17],N:[17,17,25,21,19,17,17],O:[14,17,17,17,17,17,14],P:[30,17,17,30,16,16,16],Q:[14,17,17,17,21,18,13],R:[30,17,17,30,20,18,17],S:[15,16,16,14,1,1,30],T:[31,4,4,4,4,4,4],U:[17,17,17,17,17,17,14],V:[17,17,17,17,17,10,4],W:[17,17,17,21,21,21,10],X:[17,17,10,4,10,17,17],Y:[17,17,10,4,4,4,4],Z:[31,1,2,4,8,16,31],
+'0':[14,17,19,21,25,17,14],'1':[4,12,4,4,4,4,14],'2':[14,17,1,2,4,8,31],'3':[31,2,4,2,1,17,14],'4':[2,6,10,18,31,2,2],'5':[31,16,30,1,1,17,14],'6':[6,8,16,30,17,17,14],'7':[31,1,2,4,8,8,8],'8':[14,17,17,14,17,17,14],'9':[14,17,17,15,1,2,12],
+':':[0,12,12,0,12,12,0],'.':[0,0,0,0,0,12,12],'+':[0,4,4,31,4,4,0],'-':[0,0,0,31,0,0,0],'/':[0,1,2,4,8,16,0],'>':[8,4,2,1,2,4,8]};
+function text(x,y,s,c){if(c===undefined)c=WHITE;s=String(s).toUpperCase();for(var k=0;k<s.length;k++){var g=F[s[k]]||F[' '];
+  for(var r=0;r<7;r++)for(var b=0;b<5;b++)if((g[r]>>(4-b))&1)px(x+b,y+r,c);x+=6}}
+
+/* ===== Perangkat keras ===== */
+var cv=document.getElementById('oled'),ctx=cv.getContext('2d'),S=4;
+function show(){ctx.fillStyle='#05070A';ctx.fillRect(0,0,cv.width,cv.height);ctx.fillStyle='#BFE6FF';
+  for(var y=0;y<H;y++)for(var x=0;x<W;x++)if(fb[y*W+x])ctx.fillRect(x*S,y*S,S-0.6,S-0.6)}
+var ledG=document.getElementById('ledG'),ledR=document.getElementById('ledR');
+function led(el,on){el.classList.toggle('on',!!on)}
+var ac=null,audioOn=false;
+document.getElementById('snd').onclick=function(){audioOn=!audioOn;this.textContent='Suara: '+(audioOn?'hidup':'mati');this.classList.toggle('on',audioOn);
+  if(audioOn&&!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==='suspended')ac.resume()};
+function tone(f,ms){if(!audioOn||!ac)return;try{var o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.value=.035;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+ms/1000)}catch(e){}}
+var ser=document.getElementById('serial');
+function log(s){var d=document.createElement('div');d.textContent=s;ser.appendChild(d);while(ser.childNodes.length>60)ser.removeChild(ser.firstChild);ser.scrollTop=ser.scrollHeight}
+function store(k,v){try{localStorage.setItem('esp32arcade_'+k,JSON.stringify(v))}catch(e){}}
+function load(k,d){try{var v=localStorage.getItem('esp32arcade_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+
+/* ===== Terjemahan logika ESP32_Arcade.ino ===== */
+var B_UP=1,B_DOWN=2,B_LEFT=4,B_RIGHT=8,B_A=16,B_B=32,B_START=64,FRAME_MS=33,PUSH_MS=150;
+var clientMask=[0,0],held=0,latch=0,clients=0;
+function recomputeHeld(){var m=clientMask[0]|clientMask[1];latch|=m&~held;held=m}
+function takePressed(){var p=latch;latch=0;return p}
+var MENU=0,PLAY=1,PAUSE=2,OVER=3,state,game,menuSel,sound,hiSnake,hiShoot,score,lives,overAt,redUntil,lastFrame,lastPush,ipStr,lastJson,booting;
+function beep(f,ms){if(sound)tone(f,ms)}
+function sendEv(e){padPost({ev:e})}
+function gameOver(now){state=OVER;overAt=now;
+  if(game===0&&score>hiSnake){hiSnake=score;store('hs',hiSnake);log('Highscore Snake baru: '+hiSnake)}
+  if(game===1&&score>hiShoot){hiShoot=score;store('hx',hiShoot);log('Highscore Shooter baru: '+hiShoot)}
+  beep(180,400);sendEv('over')}
+// Snake
+var SW=32,SH=13,CELL=4,TOP=12,snake=[],dx,dy,ndx,ndy,food,stepMs,lastStep;
+function rnd(n,m){return m===undefined?Math.floor(Math.random()*n):n+Math.floor(Math.random()*(m-n))}
+function placeFood(){for(;;){var f={x:rnd(SW),y:rnd(SH)},free=true;for(var i=0;i<snake.length;i++)if(snake[i].x===f.x&&snake[i].y===f.y){free=false;break}if(free){food=f;return}}}
+function snakeStart(now){snake=[];for(var i=0;i<3;i++)snake.push({x:10-i,y:6});dx=ndx=1;dy=ndy=0;stepMs=170;lastStep=now;score=0;lives=1;placeFood()}
+function snakeUpdate(now,p){var inp=held|p;
+  if((inp&B_UP)&&dy===0){ndx=0;ndy=-1}else if((inp&B_DOWN)&&dy===0){ndx=0;ndy=1}else if((inp&B_LEFT)&&dx===0){ndx=-1;ndy=0}else if((inp&B_RIGHT)&&dx===0){ndx=1;ndy=0}
+  if(now-lastStep<stepMs)return;lastStep=now;dx=ndx;dy=ndy;
+  var h={x:snake[0].x+dx,y:snake[0].y+dy};
+  if(h.x<0||h.y<0||h.x>=SW||h.y>=SH){gameOver(now);return}
+  var eat=h.x===food.x&&h.y===food.y,check=eat?snake.length:snake.length-1;
+  for(var i=0;i<check;i++)if(snake[i].x===h.x&&snake[i].y===h.y){gameOver(now);return}
+  snake.unshift(h);if(!eat)snake.pop();
+  if(eat){score++;stepMs=stepMs>75?stepMs-5:70;beep(1800,30);sendEv('eat');placeFood()}}
+// Space Shooter
+var MAXB=6,MAXE=8,bullets,enemies,shipX,lastShot,lastSpawn,spawnMs,invUntil;
+function shootStart(now){shipX=60;bullets=[];enemies=[];for(var i=0;i<MAXB;i++)bullets.push({on:false});for(var j=0;j<MAXE;j++)enemies.push({on:false});
+  score=0;lives=3;spawnMs=1100;lastSpawn=now;lastShot=-1e9;invUntil=0}
+function shootUpdate(now,p){var inp=held|p,i,b,e;
+  if(inp&B_LEFT)shipX-=2.5;if(inp&B_RIGHT)shipX+=2.5;shipX=Math.max(0,Math.min(W-9,shipX));
+  if((inp&B_A)&&now-lastShot>=170){for(i=0;i<MAXB;i++)if(!bullets[i].on){bullets[i]={x:shipX+4,y:54,on:true};lastShot=now;beep(2400,8);break}}
+  for(i=0;i<MAXB;i++){b=bullets[i];if(b.on){b.y-=4;if(b.y<10)b.on=false}}
+  var speed=Math.min(2.2,0.6+score/200);
+  if(now-lastSpawn>=spawnMs){lastSpawn=now;for(i=0;i<MAXE;i++)if(!enemies[i].on){enemies[i]={x:rnd(0,W-7),y:10,on:true};break}spawnMs=spawnMs>375?spawnMs-25:350}
+  for(i=0;i<MAXE;i++){e=enemies[i];if(!e.on)continue;e.y+=speed;if(e.y>H){e.on=false;continue}
+    for(var k=0;k<MAXB;k++){b=bullets[k];if(b.on&&b.x>=e.x-1&&b.x<=e.x+7&&b.y>=e.y&&b.y<=e.y+5){b.on=false;e.on=false;score+=10;beep(900,25);break}}
+    if(e.on&&now>=invUntil&&e.x+7>=shipX&&e.x<=shipX+8&&e.y+5>=56){e.on=false;lives--;invUntil=now+1500;redUntil=now+300;beep(200,120);sendEv('hit');
+      if(lives===0){gameOver(now);return}}}}
+function startGame(now){state=PLAY;if(game===0)snakeStart(now);else shootStart(now);beep(1400,60)}
+function updateFrame(now){var p=takePressed();
+  switch(state){
+    case MENU:if(p&(B_UP|B_DOWN)){menuSel^=1;beep(1200,15)}if(p&B_B){sound=!sound;store('snd',sound);beep(1500,40)}if(p&(B_A|B_START)){game=menuSel;startGame(now)}break;
+    case PLAY:if(p&B_START){state=PAUSE;beep(1000,40);break}if(game===0)snakeUpdate(now,p);else shootUpdate(now,p);break;
+    case PAUSE:if(p&B_START){state=PLAY;lastStep=now;lastSpawn=now}else if(p&B_B)state=MENU;break;
+    case OVER:if(now-overAt<700)break;if(p&(B_A|B_START))startGame(now);else if(p&B_B)state=MENU;break}
+  led(ledR,state===OVER||now<redUntil)}
+function render(now){clear();
+  if(booting){text(28,20,'ESP32 ARCADE');text(10,36,'MENGHUBUNGKAN WIFI');show();return}
+  if(state===MENU){text(28,0,'ESP32 ARCADE');hline(0,10,W,WHITE);var names=['SNAKE','SPACE SHOOTER'];
+    for(var i=0;i<2;i++){var y=15+i*12,c=WHITE;if(menuSel===i){fillRect(0,y-2,W,11,WHITE);c=BLACK}text(4,y,(menuSel===i?'> ':'  ')+names[i],c);text(104,y,String(i===0?hiSnake:hiShoot),c)}
+    text(0,44,ipStr);text(0,55,clients?'HP TERHUBUNG':'BUKA IP DI HP');text(110,55,sound?'S+':'S-')}
+  else{text(0,0,game===0?'SNAKE':'SHOOT');text(40,0,'S:'+score);
+    if(game===0)text(86,0,'H:'+hiSnake);else for(var l=0;l<lives;l++)fillTri(104+l*8,7,107+l*8,1,110+l*8,7,WHITE);
+    hline(0,10,W,WHITE);
+    if(game===0){for(var s=0;s<snake.length;s++){var q=snake[s],sx=q.x*CELL,sy=TOP+q.y*CELL;if(s===0)fillRect(sx,sy,CELL,CELL,WHITE);else fillRect(sx,sy,CELL-1,CELL-1,WHITE)}drawRect(food.x*CELL,TOP+food.y*CELL,CELL,CELL,WHITE)}
+    else{var blink=now<invUntil&&(Math.floor(now/100)%2);var sx2=Math.floor(shipX);if(!blink)fillTri(sx2,63,sx2+4,56,sx2+8,63,WHITE);
+      bullets.forEach(function(b){if(b.on)vline(Math.floor(b.x),Math.floor(b.y),3,WHITE)});
+      enemies.forEach(function(e){if(!e.on)return;var x=Math.floor(e.x),y=Math.floor(e.y);fillRect(x+1,y,5,3,WHITE);px(x,y+3,WHITE);px(x+6,y+3,WHITE);px(x+2,y+4,WHITE);px(x+4,y+4,WHITE)})}
+    if(state===PAUSE){fillRect(30,26,68,16,BLACK);drawRect(30,26,68,16,WHITE);text(49,30,'PAUSE')}
+    else if(state===OVER){fillRect(14,18,100,34,BLACK);drawRect(14,18,100,34,WHITE);text(37,22,'GAME OVER');text(34,32,'SKOR '+score);text(20,42,'A: ULANG B: MENU')}}
+  show()}
+function pushState(){if(!clients)return;var g=state===MENU?menuSel:game;
+  var j={g:g===0?'SNAKE':'SHOOTER',st:['menu','play','pause','over'][state],s:state===MENU?0:score,h:g===0?hiSnake:hiShoot,l:lives,snd:sound?1:0},js=JSON.stringify(j);
+  if(js!==lastJson){lastJson=js;padPost(j)}}
+
+/* ===== Jaringan simulasi: iframe gamepad <-> ESP32 ===== */
+var pad=document.getElementById('pad'),padReady=false;
+function padPost(o){if(padReady&&pad.contentWindow)pad.contentWindow.postMessage({arcadeState:o},'*')}
+addEventListener('message',function(e){if(e.source!==pad.contentWindow||!e.data||typeof e.data.arcade!=='string')return;var t=e.data.arcade;
+  if(t.slice(0,2)==='m:'){clientMask[0]=(parseInt(t.slice(2),10)||0)&127;recomputeHeld()}});
+var KM={ArrowUp:1,KeyW:1,ArrowDown:2,KeyS:2,ArrowLeft:4,KeyA:4,ArrowRight:8,KeyD:8,KeyZ:16,KeyX:32,Enter:64},kb=0;
+addEventListener('keydown',function(e){var b=KM[e.code];if(!b||e.target.closest&&e.target.closest('input,textarea,button'))return;e.preventDefault();kb|=b;clientMask[1]=kb;recomputeHeld()});
+addEventListener('keyup',function(e){var b=KM[e.code];if(!b)return;kb&=~b;clientMask[1]=kb;recomputeHeld()});
+function fit(){var s=document.getElementById('screen'),r=s.clientWidth/640;pad.style.transform='scale('+r+')';pad.style.height=(s.clientHeight/r)+'px'}
+addEventListener('resize',fit);
+
+/* ===== setup() & loop() ===== */
+function setup(){state=MENU;game=0;menuSel=0;hiSnake=load('hs',0);hiShoot=load('hx',0);sound=load('snd',true);score=0;lives=0;overAt=0;redUntil=0;lastFrame=0;lastPush=0;ipStr='10.10.0.2';lastJson='';
+  clients=0;clientMask=[0,0];held=0;latch=0;booting=true;led(ledG,false);led(ledR,false);ser.innerHTML='';
+  log('ESP32 Arcade (simulasi browser)');log('Menghubungkan WiFi...');render(performance.now());
+  setTimeout(function(){booting=false;log('WiFi tersambung, IP '+ipStr);log('Buka http://'+ipStr+' di browser HP');
+    padReady=false;pad.srcdoc=JSON.parse(document.getElementById('padsrc').textContent)},1100)}
+pad.addEventListener('load',function(){if(!pad.srcdoc)return;padReady=true;fit();clients=1;lastJson='';led(ledG,true);beep(2000,30);log('[WS] HP #0 terhubung')});
+function loop(){var now=performance.now();
+  if(!booting){if(now-lastFrame>=FRAME_MS){lastFrame=now;updateFrame(now);render(now)}if(now-lastPush>=PUSH_MS){lastPush=now;pushState()}}
+  requestAnimationFrame(loop)}
+document.getElementById('reset').onclick=setup;
+setup();requestAnimationFrame(loop);fit();
+
+/* ===== Penampil kode ===== */
+var src=JSON.parse(document.getElementById('src').textContent);
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+var RE=/(\/\*[\s\S]*?\*\/|\/\/[^\n]*)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(^[ \t]*#\w+)|\b(void|bool|int|uint8_t|uint16_t|uint32_t|int8_t|float|char|const|struct|enum|return|if|else|for|while|switch|case|break|default|true|false|auto|String|size_t|PROGMEM)\b|\b(\d+(?:\.\d+)?)\b/gm;
+var out='',last=0,m;
+var rawStart=src.indexOf('R"rawhtml('),rawEnd=src.indexOf(')rawhtml"');
+function hl(t){var o='',l=0,mm;RE.lastIndex=0;while((mm=RE.exec(t))){o+=esc(t.slice(l,mm.index));var c=mm[1]?'tc':mm[2]?'ts':mm[3]?'tp':mm[4]?'tk':'tn';o+='<span class="'+c+'">'+esc(mm[0])+'</span>';l=RE.lastIndex}return o+esc(t.slice(l))}
+var html=rawStart>0?hl(src.slice(0,rawStart+10))+'<span class="ts">'+esc(src.slice(rawStart+10,rawEnd))+'</span>'+hl(src.slice(rawEnd)):hl(src);
+var lines=html.split('\n');
+// tutup & buka ulang span yang melintasi baris
+var open=null,res=[];lines.forEach(function(ln){var pre=open?'<span class="'+open+'">':'';var tags=ln.match(/<span class="(\w+)">|<\/span>/g)||[];
+  tags.forEach(function(t){if(t==='</span>')open=null;else open=t.match(/"(\w+)"/)[1]});res.push('<span class="l">'+pre+ln+(open?'</span>':'')+'</span>')});
+document.getElementById('code').innerHTML=res.join('');document.getElementById('lines').textContent=lines.length;
+document.getElementById('copy').onclick=function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText(src):Promise.reject()).then(function(){b.textContent='Tersalin ✓';setTimeout(function(){b.textContent='Salin'},1600)}).catch(function(){b.textContent='Gagal menyalin'})};
+document.querySelectorAll('.tabs button').forEach(function(t){t.onclick=function(){document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-selected',x===t)});
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id===t.dataset.p)})}});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!doctype html><html><head><meta name="author" content="Khaerul Mahruf"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Plan Konten Jatikarya Fest</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: kalender editorial satu kolom. Header + hitung mundur, bar fase proporsional,
+   daftar posting per fase, tabel Hari H, lalu pilar, spesifikasi, checklist, catatan.
+   Palet dari poster (ungu, magenta, oranye) dengan netral berwarna ungu. */
+:root{
+  --bg:#F6F3FA; --surface:#FFFFFF; --fg:#1D1230; --muted:#65577B; --line:#DDD3EA;
+  --magenta:#C0105C; --violet:#5A2CB0; --orange:#C84F08; --amber:#8F6200;
+  --img:var(--violet); --vid:var(--magenta);
+  --f-display:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --f-body:"Figtree","Segoe UI",system-ui,sans-serif;
+  --f-mono:"DM Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#140A22; --surface:#1E1230; --fg:#F2EBFA; --muted:#B3A4CC; --line:#3A2956;
+    --magenta:#FF5C9F; --violet:#A98BFF; --orange:#FF9250; --amber:#F2B93B; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#140A22; --surface:#1E1230; --fg:#F2EBFA; --muted:#B3A4CC; --line:#3A2956;
+  --magenta:#FF5C9F; --violet:#A98BFF; --orange:#FF9250; --amber:#F2B93B; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55;
+  padding-inline:16px;padding-block:24px 56px}
+.wrap{max-width:880px;margin-inline:auto;display:flex;flex-direction:column;gap:36px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(30px,6vw,48px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+h3{font-size:17px;font-weight:600}
+p{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+header{display:flex;flex-direction:column;gap:16px}
+.hero-row{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between}
+.hero-row > div{min-width:0}
+.sub{color:var(--muted);max-width:60ch}
+.count{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.count b{font-family:var(--f-display);font-size:40px;line-height:1;color:var(--magenta);font-variant-numeric:tabular-nums}
+.stats{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--muted);font-size:14px}
+.stats b{color:var(--fg);font-variant-numeric:tabular-nums}
+
+.bar{display:flex;gap:3px;height:10px}
+.bar span{border-radius:3px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filters button{font:inherit;font-size:14px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--magenta);outline-offset:2px}
+
+.phase{display:flex;flex-direction:column;gap:12px}
+.phase-head{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding-bottom:10px;border-bottom:2px solid var(--pc)}
+.phase-head .tag{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--pc)}
+.phase-head p{color:var(--muted);font-size:14px;flex-basis:100%}
+.list{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:6px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.row.today{background:color-mix(in srgb,var(--magenta) 9%,transparent);margin-inline:-10px;padding-inline:10px;border-radius:8px}
+.date{display:flex;flex-direction:column}
+.date b{font-family:var(--f-mono);font-weight:500;font-size:15px}
+.date small{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.body{min-width:0;display:flex;flex-direction:column;gap:2px}
+.body .fmt{font-size:12.5px;color:var(--muted)}
+.body p{font-size:14.5px}
+.chips{display:flex;gap:6px;align-items:flex-start}
+.chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.chip.g{color:var(--img);background:color-mix(in srgb,var(--img) 14%,transparent)}
+.chip.v{color:var(--vid);background:color-mix(in srgb,var(--vid) 14%,transparent)}
+
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:560px;font-size:14px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td:first-child{font-family:var(--f-mono);white-space:nowrap}
+
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px 28px}
+.col{min-width:0;display:flex;flex-direction:column;gap:6px}
+.col p{color:var(--muted);font-size:14.5px}
+.share{font-family:var(--f-mono);font-size:13px;color:var(--magenta)}
+ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.check{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.check input{margin-top:4px;accent-color:var(--magenta);width:16px;height:16px;flex:none}
+.check span{min-width:0}
+.check input:checked + span{color:var(--muted);text-decoration:line-through}
+.note{display:flex;flex-direction:column;gap:6px}
+
+@media (max-width:560px){
+  .row{grid-template-columns:72px minmax(0,1fr)}
+  .chips{grid-column:2}
+}
+@media (prefers-reduced-motion:no-preference){
+  .filters button{transition:background .15s,color .15s}
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Karang Taruna Kelurahan Jatikarya · Tim Humas dan Dokumentasi</span>
+    <div class="hero-row">
+      <div>
+        <h1>Plan Konten Jatikarya Fest 2026</h1>
+        <p class="sub" style="margin-top:10px">Kalender gambar dan video dari 7 Oktober sampai hari H, Sabtu 5 Desember 2026, Lapangan Hankam Kalimanggis. Semua visual memakai aset yang sudah ada di proposal.</p>
+      </div>
+      <div class="count"><span class="eyebrow">Hari H</span><b id="cd">H-59</b><span class="mono" style="font-size:12px;color:var(--muted)">5 Des 2026 · 07:00 WIB</span></div>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div>
+      <div class="bar" id="bar" aria-hidden="true"></div>
+    </div>
+    <div class="legend" id="legend"></div>
+  </header>
+
+  <div class="filters" id="filters" role="group" aria-label="Filter jenis konten">
+    <button data-f="all" aria-pressed="true">Semua</button>
+    <button data-f="g" aria-pressed="false">Gambar</button>
+    <button data-f="v" aria-pressed="false">Video</button>
+  </div>
+
+  <main id="phases" style="display:flex;flex-direction:column;gap:36px"></main>
+
+  <section class="phase" style="--pc:var(--magenta)">
+    <div class="phase-head"><span class="tag">Fase 5 · 5 Des</span><h2>Hari H, sesuai rundown</h2><p>Satu orang dokumentasi memegang foto, satu memegang video. Humas mengunggah Story setiap 1 sampai 2 jam dan satu Reels per sesi besar.</p></div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Jam</th><th>Acara</th><th>Ambil</th><th>Unggah</th></tr></thead>
+        <tbody id="hday"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:16px">
+    <h2>Lima pilar konten</h2>
+    <div class="cols">
+      <div class="col"><h3>Kilas balik dan kebersamaan</h3><p>Footage 2025, momen warga, ucapan Sumpah Pemuda.</p><span class="share">±25%</span></div>
+      <div class="col"><h3>Panggung dan talenta</h3><p>Latihan peserta, sekolah, perform warga, guest star, mural.</p><span class="share">±30%</span></div>
+      <div class="col"><h3>Kepedulian</h3><p>Santunan yatim, cek kesehatan, donor darah.</p><span class="share">±10%</span></div>
+      <div class="col"><h3>UMKM, bazar, sponsor</h3><p>Sorotan pedagang, merchandise, paket dan logo sponsor.</p><span class="share">±20%</span></div>
+      <div class="col"><h3>Info praktis</h3><p>Rundown, peta, parkir, jam buka, narahubung.</p><span class="share">±15%</span></div>
+    </div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:16px">
+    <h2>Spesifikasi produksi</h2>
+    <div class="cols">
+      <div class="col"><h3>Ukuran</h3><ul class="plain"><li>Feed dan carousel 1080 × 1350 (4:5)</li><li>Story dan Reels 1080 × 1920 (9:16)</li><li>Reels 15 sampai 30 detik, video sponsor sampai 45 detik</li></ul></div>
+      <div class="col"><h3>Tampilan</h3><ul class="plain"><li>Logo Jatikarya Festival #Vol.2 di setiap visual</li><li>Ungu, magenta, oranye, sama dengan poster utama</li><li>Subtitle di semua video</li></ul></div>
+      <div class="col"><h3>Caption dan distribusi</h3><ul class="plain"><li>Selalu tulis tanggal, jam, lokasi</li><li>Tag @karangtaruna_jatikarya, hashtag #JatikaryaFestival #JatikaryaBerkreasi</li><li>Posting lewat Collab ke akun Karang Taruna RW dan Karang Taruna Kota Bekasi</li><li>Jam unggah yang disarankan 12:00 dan 19:00 WIB</li></ul></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Persiapan sebelum 10 Oktober</h2>
+    <div id="checks" style="display:flex;flex-direction:column;gap:10px"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Cek di proposal sebelum dibagikan</h2>
+    <div class="note">
+      <ul class="plain">
+        <li>Halaman Penutup masih menulis “Jatikarya Fest 2025” dua kali. Ganti ke 2026.</li>
+        <li>Halaman Contact Us memakai “Jatikarya Berbudaya”, halaman lain “Jatikarya Berkreasi”. Samakan.</li>
+        <li>Lomba karaoke antar RW dan seni kreasi PKK ada di deskripsi kegiatan tetapi tidak ada di rundown. Pastikan jadwalnya sebelum membuka pendaftaran.</li>
+        <li>Ejaan: “Kalimanngis” di halaman Layout, “Jatilkarya” di susunan panitia, “Peformance” di rundown.</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<script>
+var PH=[
+ {id:1,name:"Perkenalan",from:"2026-10-07",to:"2026-10-19",c:"var(--violet)",d:"Umumkan Vol.2, buat warga ingat acara tahun lalu."},
+ {id:2,name:"Ajakan dan pendaftaran",from:"2026-10-20",to:"2026-11-02",c:"var(--magenta)",d:"Buka pendaftaran peserta dan tampilkan siapa saja yang bekerja di balik acara. Sumpah Pemuda 28 Okt."},
+ {id:3,name:"Reveal dan dukungan",from:"2026-11-03",to:"2026-11-23",c:"var(--orange)",d:"Guest star, sponsor, UMKM, merchandise, dan kegiatan sosial."},
+ {id:4,name:"Hitung mundur",from:"2026-11-24",to:"2026-12-04",c:"var(--amber)",d:"Info praktis dan suasana persiapan. Tiap hari ada satu posting."}
+];
+var E=[
+["2026-10-07","g","Feed 4:5","Pengumuman resmi Vol.2","Poster utama dengan tanggal, lokasi, dan logo Vol.2. Caption memuat Sabtu 5 Des 2026 dan Lapangan Hankam Kalimanggis."],
+["2026-10-08","v","Reels 15 dtk","Teaser kilas balik 2025","Potongan cepat dari galeri 2025 (panggung malam, penonton, bazar), ditutup logo Vol.2 dan tanggal."],
+["2026-10-10","g","Carousel 6 slide","Apa itu Jatikarya Fest?","Latar belakang: hari jadi Karang Taruna ke-66, Sumpah Pemuda, Bulan Bakti. Slide terakhir berisi ajakan ikut serta."],
+["2026-10-12","g","Story","Hitung mundur dan polling","Stiker countdown ke 5 Des dan polling “Tahun lalu kamu datang?”. Simpan jawabannya untuk ide konten."],
+["2026-10-14","v","Reels 30 dtk","Momen terbaik 2025","Kompilasi pentas, doorprize, dan keramaian malam dari dokumentasi 2025 dengan teks pendek di layar."],
+["2026-10-16","g","Carousel 10 slide","Rangkaian kegiatan","Satu slide per kegiatan: senam sehat, mural, seni kreasi PKK, karaoke RW, santunan, seni sekolah, perform warga, bazar, cek kesehatan dan donor darah. Guest star jadi slide penutup misterius."],
+["2026-10-18","v","Video 30 dtk","Kenapa ada Vol.2","Ketua pelaksana bicara singkat tentang tujuan acara dan mengajak warga. Pakai subtitle."],
+["2026-10-20","g","Poster","Pendaftaran lomba karaoke antar RW","Syarat, batas daftar, dan narahubung. Pastikan jadwal lomba dulu, karena belum masuk rundown."],
+["2026-10-22","v","Reels 20 dtk","Ajakan untuk sekolah","Ajak sekolah di Jatikarya mengisi School Performance pukul 08:00. Pakai cuplikan penampil sekolah tahun lalu."],
+["2026-10-24","g","Carousel 4 slide","Perform warga dan seniman mural","Cara mendaftar tampil dan ikut Festival Mural, lengkap dengan kontak panitia."],
+["2026-10-26","v","Reels 20 dtk","Di balik rapat dan latihan","Rapat tim, latihan tari atau vokal. Gaya cepat dengan musik."],
+["2026-10-28","gv","Poster + video 30 dtk","Hari Sumpah Pemuda","Poster ucapan dan video pemuda Jatikarya menyebut karya mereka. Cocok dengan tema acara dan Bulan Bakti."],
+["2026-10-30","g","Carousel 6 slide","Kenalan dengan panitia","Satu slide per tim (Acara, Dekorasi, Sponsor dan Bazzar, Keamanan, Konsumsi, Humas, Dokumentasi, Logistik) beserta tugasnya."],
+["2026-11-01","v","Reels 20 dtk","Latihan peserta","Cuplikan latihan tari, paduan suara, atau band sekolah."],
+["2026-11-03","g","Story","Siluet misterius","Siluet guest star dengan teks “Siapa yang datang?”. Tanpa nama."],
+["2026-11-04","v","Reels 10 dtk","Teaser reveal","Kilatan visual dan potongan suara. Sebut bahwa reveal besok."],
+["2026-11-05","gv","Poster + Reels 20 dtk","Reveal guest star","Poster dengan foto guest star dari materi proposal dan video reveal. Unggah lewat Collab ke akun media partner. Minta persetujuan guest star lebih dulu."],
+["2026-11-07","g","Carousel 5 slide","Paket sponsorship","Ringkasan Gold Rp10 juta, Silver Rp5 juta, Bronze Rp3 juta beserta benefit. Slide akhir berisi narahubung."],
+["2026-11-09","v","Video 45 dtk","Pitch untuk sponsor","Target ±6.000 pengunjung, akun Karang Taruna se-Kelurahan sebagai media partner, dokumentasi 2025. Kirim lewat WhatsApp ke calon sponsor."],
+["2026-11-10","g","Poster","Buka booth bazar UMKM","Peta area bazar dari layout kegiatan, cara daftar, dan narahubung."],
+["2026-11-12","v","Reels 30 dtk","Sorotan UMKM #1","Profil satu pelaku UMKM warga: produk dan cerita singkatnya."],
+["2026-11-14","g","Carousel 4 slide","Merchandise","Kaos putih dan hitam dengan logo Vol.2, tampak depan dan belakang, plus cara mendapatkannya."],
+["2026-11-16","v","Reels 15 dtk","Kaos dipakai","Panitia dan warga memakai kaos. Gaya cepat dengan musik."],
+["2026-11-17","g","Carousel 5 slide","Santunan, cek kesehatan, donor darah","Info jam (cek kesehatan dan donor darah mulai 09:00) dan ajakan ikut. Pakai ilustrasi, hindari foto anak tanpa izin."],
+["2026-11-19","v","Reels 30 dtk","Sorotan UMKM #2","Pelaku UMKM kedua, dengan format sama seperti #1."],
+["2026-11-21","g","Poster","Terima kasih sponsor","Logo sponsor yang sudah konfirmasi. Paket Gold berhak atas promosi sosmed, jadi beri satu posting khusus."],
+["2026-11-23","v","Reels 20 dtk","Seniman mural","Sketsa atau persiapan seniman, hubungkan ke Festival Mural pukul 10:00."],
+["2026-11-24","g","Carousel 3 slide","H-11 dan rundown lengkap","Rundown 06:30 sampai 23:00 dalam satu slide yang mudah disimpan."],
+["2026-11-25","v","Reels 20 dtk","Pembuatan gate dan dekorasi","Proses pembuatan gate, backdrop, dan dekorasi panggung."],
+["2026-11-26","g","Poster","Peta lokasi dan parkir","Layout: parkir motor, mobil, VVIP, area bazar, panggung. Sertakan titik peta dan alamat."],
+["2026-11-27","v","Reels 15 dtk","Salam dari guest star","Video sapaan guest star untuk warga, jika bersedia."],
+["2026-11-28","g","Carousel 3 slide","Jadwal pentas","Sesi 1 pukul 14:30, sesi 2 pukul 20:30, guest star pukul 21:30."],
+["2026-11-29","v","Reels 20 dtk","Gladi bersih","Cuplikan gladi penampil dan tim teknis."],
+["2026-11-30","g","Poster","Hadiah doorprize","Tampilkan hanya hadiah yang sudah pasti. Undian pukul 09:00 dan 21:00."],
+["2026-12-01","v","Reels 20 dtk","Lima hal yang bisa dilakukan","Senam, mural, bazar, cek kesehatan, guest star. Satu detik per adegan."],
+["2026-12-02","g","Poster","Terima kasih sponsor dan media partner","Semua logo dalam satu poster."],
+["2026-12-03","v","Reels 20 dtk","Pemasangan panggung","Time-lapse truss, lighting, dan sound."],
+["2026-12-04","gv","Poster + Reels 15 dtk","Besok!","Ajakan terakhir, jam buka 06:30, titik lokasi. Malamnya kirim Story pengingat."]
+];
+var HD=[
+["06:30","Pembukaan","Foto panggung dan peserta awal","Story"],
+["07:00","Senam sehat","Video massal, foto dari atas","Reels"],
+["08:00","School performance","Foto penampil, video 15 dtk","Story"],
+["09:00","Cek kesehatan, donor darah, undian doorprize","Foto pos layanan, momen pemenang","Story"],
+["10:00","Festival mural","Time-lapse dinding mural","Reels"],
+["11:00","Isoma","Foto bazar dan pengunjung","Story"],
+["13:00","Santunan yatim","Foto momen penyerahan, dengan izin","Feed"],
+["14:30","Pentas seni kreasi sesi 1","Video penampil terbaik","Reels"],
+["17:00","Isoma","Foto bazar menjelang malam","Story"],
+["19:30","Opening ceremony","Foto panggung, gate, lampu","Story"],
+["20:00","Sambutan-sambutan","Foto tamu undangan","Story"],
+["20:30","Pentas seni kreasi sesi 2","Video penampil","Reels"],
+["21:00","Pengundian doorprize","Momen pemenang","Story"],
+["21:30","Guest star","Video panggung dan penonton","Reels"],
+["23:00","Penutup","Foto penonton dari panggung, ucapan terima kasih","Feed"]
+];
+var CK=[
+"Kumpulkan aset: logo Vol.2 (PNG transparan), foto guest star, mockup gate dan panggung, foto kaos, galeri 2025",
+"Buat template poster, carousel, dan Story dengan ukuran 4:5 dan 9:16",
+"Minta izin guest star untuk reveal dan izin foto untuk anak yatim dan peserta sekolah",
+"Pilih musik dari library Instagram atau musik bebas hak cipta",
+"Pasang link WhatsApp narahubung di bio @karangtaruna_jatikarya",
+"Buat satu halaman ringkas sponsor dari paket dan benefit",
+"Sepakati jam unggah tetap dan siapa yang mengunggah",
+"Perbaiki typo proposal (lihat bagian bawah)"
+];
+function utc(s){var p=s.split("-");return Date.UTC(+p[0],+p[1]-1,+p[2]);}
+var HDAY=utc("2026-12-05"),DAY=864e5;
+var jk=new Date(Date.now()+7*36e5),TODAY=Date.UTC(jk.getUTCFullYear(),jk.getUTCMonth(),jk.getUTCDate());
+var DN=["Min","Sen","Sel","Rab","Kam","Jum","Sab"],MN=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+function fmt(s){var t=utc(s),d=new Date(t);return {d:d.getUTCDate()+" "+MN[d.getUTCMonth()],w:DN[d.getUTCDay()],h:Math.round((HDAY-t)/DAY)};}
+function phaseOf(s){var t=utc(s);for(var i=0;i<PH.length;i++){if(t>=utc(PH[i].from)&&t<=utc(PH[i].to))return PH[i];}return PH[3];}
+
+var left=Math.round((HDAY-TODAY)/DAY);
+document.getElementById("cd").textContent=left>0?"H-"+left:(left===0?"Hari ini":"Selesai");
+
+var nG=0,nV=0;E.forEach(function(e){if(e[1].indexOf("g")>-1)nG++;if(e[1].indexOf("v")>-1)nV++;});
+document.getElementById("stats").innerHTML="<span><b>"+E.length+"</b> tanggal posting</span><span><b>"+nG+"</b> gambar</span><span><b>"+nV+"</b> video</span><span><b>"+HD.length+"</b> slot liputan Hari H</span>";
+
+var bar=document.getElementById("bar"),lg=document.getElementById("legend");
+PH.forEach(function(p){
+  var days=(utc(p.to)-utc(p.from))/DAY+1;
+  bar.insertAdjacentHTML("beforeend",'<span style="flex:'+days+';background:'+p.c+'"></span>');
+  lg.insertAdjacentHTML("beforeend",'<span><i style="background:'+p.c+'"></i>'+p.id+". "+p.name+"</span>");
+});
+bar.insertAdjacentHTML("beforeend",'<span style="flex:1;background:var(--fg)"></span>');
+lg.insertAdjacentHTML("beforeend",'<span><i style="background:var(--fg)"></i>5. Hari H</span>');
+
+var cur="all";
+function render(){
+  var root=document.getElementById("phases");root.innerHTML="";
+  PH.forEach(function(p){
+    var items=E.filter(function(e){return phaseOf(e[0])===p&&(cur==="all"||e[1].indexOf(cur)>-1);});
+    if(!items.length)return;
+    var a=fmt(p.from),b=fmt(p.to);
+    var h='<section class="phase" style="--pc:'+p.c+'"><div class="phase-head"><span class="tag">Fase '+p.id+" · "+a.d+" sampai "+b.d+'</span><h2>'+p.name+'</h2><p>'+p.d+'</p></div><div class="list">';
+    items.forEach(function(e){
+      var f=fmt(e[0]),chips="";
+      if(e[1].indexOf("g")>-1)chips+='<span class="chip g">Gambar</span>';
+      if(e[1].indexOf("v")>-1)chips+='<span class="chip v">Video</span>';
+      h+='<div class="row'+(utc(e[0])===TODAY?" today":"")+'"><div class="date"><b>'+f.d+'</b><small>'+f.w+" · H-"+f.h+'</small></div><div class="body"><h3>'+e[3]+'</h3><span class="fmt">'+e[2]+'</span><p>'+e[4]+'</p></div><div class="chips">'+chips+"</div></div>";
+    });
+    root.insertAdjacentHTML("beforeend",h+"</div></section>");
+  });
+}
+render();
+document.getElementById("filters").addEventListener("click",function(ev){
+  var b=ev.target.closest("button");if(!b)return;
+  cur=b.getAttribute("data-f");
+  this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
+  render();
+});
+
+document.getElementById("hday").innerHTML=HD.map(function(r){return "<tr><td>"+r[0]+"</td><td>"+r[1]+"</td><td>"+r[2]+"</td><td>"+r[3]+"</td></tr>";}).join("");
+
+var saved={};try{saved=JSON.parse(localStorage.getItem("jf-checks")||"{}");}catch(e){}
+var ck=document.getElementById("checks");
+CK.forEach(function(t,i){
+  ck.insertAdjacentHTML("beforeend",'<label class="check"><input type="checkbox" id="ck'+i+'"'+(saved[i]?" checked":"")+'><span>'+t+"</span></label>");
+});
+ck.addEventListener("change",function(ev){
+  var m=/^ck(\d+)$/.exec(ev.target.id);if(!m)return;
+  saved[m[1]]=ev.target.checked;
+  try{localStorage.setItem("jf-checks",JSON.stringify(saved));}catch(e){}
+});
+</script>
+
+<div id="aufst-bar" style="position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:2147483000;display:flex;align-items:center;gap:10px;max-width:calc(100% - 24px);background:#14171E;color:#F3F1EC;font:600 13px/1.35 Inter,Segoe UI,system-ui,sans-serif;padding:8px 8px 8px 14px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12)"><a href="/#karya" style="color:#F3F1EC;text-decoration:none;white-space:nowrap">← <b style="color:#FF8A2B">aufst</b>.my.id</a><span style="opacity:.75;font-weight:500;font-size:12px">Plan konten Jatikarya Fest 2026</span><button onclick="this.parentNode.remove()" aria-label="Tutup" style="border:0;background:rgba(255,255,255,.12);color:#fff;width:26px;height:26px;border-radius:50%;cursor:pointer;flex:none">✕</button></div></body></html>

@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Dashboard · aufst.my.id</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#101318;--pan:#171B23;--pan2:#1E232D;--ink:#EEF0F3;--mut:#9AA2B1;--dim:#687083;--line:rgba(255,255,255,.08);--blue:#2F6BFF;--org:#FF8A2B;--ok:#2FBF71;--bad:#FF5C5C;
+--disp:"Space Grotesk","Segoe UI",system-ui,sans-serif;--body:"Inter","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:14.5px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside{background:var(--pan);border-right:1px solid var(--line);padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px;overflow:auto}
+.brand{display:flex;align-items:center;gap:10px;font:700 1.2rem var(--disp);padding:0 10px 18px}
+.brand svg{width:30px;height:30px}
+.brand small{display:block;font:500 .72rem var(--body);color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+.nav button{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:none;border:0;padding:10px 12px;border-radius:9px;color:var(--mut);cursor:pointer;transition:.15s}
+.nav button:hover{background:var(--pan2);color:var(--ink)}
+.nav button.on{background:rgba(47,107,255,.14);color:#fff}
+.nav button.on i{background:var(--blue)}
+.nav i{width:7px;height:7px;border-radius:2px;background:var(--dim);flex:none}
+.nav .n{margin-left:auto;font-size:.75rem;color:var(--dim)}
+.aside-ft{margin-top:auto;padding:14px 10px 0;border-top:1px solid var(--line);font-size:.8rem;color:var(--dim)}
+.aside-ft a{color:var(--mut)}
+main{min-width:0}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 28px;background:rgba(16,19,24,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top h1{font:700 1.2rem var(--disp);margin-right:auto}
+.state{font-size:.82rem;color:var(--mut);display:flex;align-items:center;gap:7px;margin-right:6px}
+.state::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.state.dirty::before{background:var(--org)}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:9px;border:1px solid var(--line);background:var(--pan2);cursor:pointer;font-weight:600;font-size:.86rem;transition:.15s;white-space:nowrap;text-decoration:none}
+.btn:hover{border-color:rgba(255,255,255,.25)}
+.btn.p{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.p:hover{background:#4A80FF}
+.btn.o{background:var(--org);border-color:var(--org);color:#1A1206}
+.btn.d{color:#FF9C9C}
+.btn.sm{padding:6px 10px;font-size:.8rem}
+.btn:disabled{opacity:.5;cursor:wait}
+.content{padding:28px;max-width:980px}
+.sec-h{margin-bottom:20px}
+.sec-h h2{font:700 1.5rem var(--disp)}
+.sec-h p{color:var(--mut);margin-top:4px}
+.panel{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:18px}
+.panel>h3{font:600 1rem var(--disp);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f.full{grid-column:1/-1}
+.f label{font-size:.8rem;font-weight:600;color:var(--mut)}
+.f .hint{font-size:.76rem;color:var(--dim)}
+.f input[type=text],.f input[type=url],.f input[type=email],.f input[type=password],.f textarea,.f select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px 12px;outline:none;transition:border-color .15s}
+.f textarea{resize:vertical;min-height:84px}
+.f input:focus,.f textarea:focus,.f select:focus{border-color:var(--blue)}
+.f input[type=color]{width:48px;height:38px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:3px}
+.chk{display:flex;align-items:center;gap:9px;cursor:pointer;font-size:.9rem}
+.chk input{width:17px;height:17px;accent-color:var(--blue)}
+.fmt{display:flex;gap:6px;margin-top:2px}
+.fmt button{font-size:.74rem;font-weight:600;padding:3px 9px;border-radius:6px;border:0;cursor:pointer}
+.fmt .o{background:var(--org);color:#1A1206}.fmt .b{background:var(--blue);color:#fff}
+.prev-rich{font:600 1.05rem var(--disp);padding:10px 12px;background:var(--bg);border-radius:9px;border:1px dashed var(--line);line-height:1.5}
+.prev-rich .box{padding:0 .18em;border-radius:3px}.prev-rich .o{background:var(--org);color:#1A1206}.prev-rich .b{background:var(--blue);color:#fff}
+/* list */
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--pan);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .15s}
+.item.open{border-color:rgba(47,107,255,.5)}
+.item-h{display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;user-select:none}
+.item-h .no{font:700 .8rem var(--disp);color:var(--dim);width:22px}
+.item-h .tt{flex:1;min-width:0}
+.item-h .tt b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item-h .tt small{color:var(--mut);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item-h .acts{display:flex;gap:4px}
+.ib{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--pan2);cursor:pointer;display:grid;place-items:center;color:var(--mut);transition:.15s}
+.ib:hover{color:#fff;border-color:rgba(255,255,255,.25)}
+.ib.del:hover{color:var(--bad);border-color:var(--bad)}
+.ib:disabled{opacity:.3;cursor:default}
+.chev{transition:transform .2s;color:var(--dim)}
+.item.open .chev{transform:rotate(180deg)}
+.item-b{display:none;padding:4px 16px 18px;border-top:1px solid var(--line)}
+.item.open .item-b{display:block;padding-top:16px}
+.add{border:1.5px dashed rgba(255,255,255,.15);border-radius:12px;padding:13px;text-align:center;color:var(--mut);background:none;cursor:pointer;width:100%;font-weight:600;transition:.15s}
+.add:hover{border-color:var(--blue);color:#fff;background:rgba(47,107,255,.06)}
+.badge{font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:6px}
+.b-now{background:rgba(255,138,43,.18);color:#FFB273}
+.b-live{background:var(--org);color:#1A1206}
+.b-dev{background:rgba(255,255,255,.1);color:#ccc}
+.tagrow{display:flex;gap:8px;margin-bottom:8px;align-items:center}
+.tagrow select{width:150px!important;flex:none}
+.icons{display:flex;flex-wrap:wrap;gap:8px}
+.icons button{width:70px;height:54px;border-radius:9px;border:1px solid var(--line);background:var(--bg);cursor:pointer;display:grid;place-items:center;padding:6px}
+.icons button.on{border-color:var(--org);background:rgba(255,138,43,.08)}
+.icons svg{width:54px;height:40px;fill:none;stroke:#DDE1E8;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.icons .a{stroke:var(--org)}.icons .b{stroke:var(--blue)}
+.up{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.up .thumb{width:84px;height:84px;border-radius:10px;background:var(--bg) center/cover no-repeat;border:1px solid var(--line);flex:none}
+.up .thumb.tall{width:70px;height:98px;background-size:contain}
+.up .meta{font-size:.82rem;color:var(--mut)}
+.pend{color:var(--org);font-weight:600}
+.note{background:rgba(47,107,255,.08);border:1px solid rgba(47,107,255,.25);border-radius:12px;padding:14px 16px;color:#C8D6FF;font-size:.88rem;margin-bottom:18px}
+.note.warn{background:rgba(255,138,43,.08);border-color:rgba(255,138,43,.3);color:#FFD6B3}
+.note ol{margin:8px 0 0 18px}.note li{margin:3px 0}
+.note code{background:rgba(0,0,0,.3);padding:1px 6px;border-radius:5px}
+.toast{position:fixed;right:20px;bottom:20px;z-index:99;display:flex;flex-direction:column;gap:8px}
+.toast div{background:var(--pan2);border:1px solid var(--line);border-left:4px solid var(--ok);padding:11px 16px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:360px;animation:tin .25s}
+.toast div.bad{border-left-color:var(--bad)}
+.toast div.info{border-left-color:var(--blue)}
+@keyframes tin{from{opacity:0;transform:translateY(10px)}}
+.menu-btn{display:none}
+.lsw{display:flex;background:var(--pan2);border:1px solid var(--line);border-radius:9px;padding:3px;gap:2px}
+.lsw button{border:0;background:none;padding:6px 11px;border-radius:7px;font:700 .78rem var(--disp);color:var(--mut);cursor:pointer}
+.lsw button.on{background:var(--org);color:#1A1206}
+.langbar{font-size:.82rem;color:#FFD6B3;margin:-8px 0 18px}
+.overview{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.ov{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:16px;cursor:pointer;transition:.15s}
+.ov:hover{border-color:rgba(255,255,255,.2)}
+.ov b{font:700 1.8rem var(--disp);display:block}
+.ov span{color:var(--mut);font-size:.84rem}
+@media (max-width:860px){
+  .app{grid-template-columns:1fr}
+  aside{position:fixed;inset:0 auto 0 0;width:260px;z-index:40;transform:translateX(-100%);transition:transform .25s}
+  aside.show{transform:none;box-shadow:20px 0 60px rgba(0,0,0,.5)}
+  .menu-btn{display:inline-flex}
+  .top{padding:12px 16px}
+  .content{padding:18px 16px}
+  .grid{grid-template-columns:1fr}
+  .overview{grid-template-columns:1fr 1fr}
+  .top .lbl-hide{display:none}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside id="side">
+  <div class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="2" width="22" height="22" rx="6" fill="none" stroke="#FF8A2B" stroke-width="2.5"/><rect x="10" y="10" width="22" height="22" rx="6" fill="#2F6BFF"/><path d="M16.5 26 21 15.5 25.5 26M18.3 22.2h5.4" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div>aufst.<small>Dashboard</small></div></div>
+  <nav class="nav" id="nav"></nav>
+  <div class="aside-ft">Data tersimpan otomatis sebagai draf di browser ini.<br><a href="../" target="_blank" rel="noopener">Buka website ↗</a> · <a href="../cv/" target="_blank" rel="noopener">Halaman CV ↗</a></div>
+</aside>
+<main>
+  <div class="top">
+    <button class="btn menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+    <h1 id="title">Ringkasan</h1>
+    <div class="lsw" id="langSw" title="Bahasa isi yang sedang diedit"><button data-l="id" class="on">ID</button><button data-l="en">EN</button></div>
+    <span class="state" id="state">Tersimpan</span>
+    <button class="btn" id="btnPrev">👁 <span class="lbl-hide">Pratinjau</span></button>
+    <button class="btn" id="btnExport" title="Unduh data.json">⬇ <span class="lbl-hide">Unduh JSON</span></button>
+    <label class="btn" title="Impor data.json">⬆ <span class="lbl-hide">Impor</span><input type="file" id="imp" accept=".json,application/json" hidden></label>
+    <button class="btn p" id="btnSave">💾 Simpan &amp; publikasikan</button>
+  </div>
+  <div class="content" id="content"></div>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script id="defaults" type="application/json">{"meta": {"title": "Aufst · Khaerul Mahruf · Teknologi, Operasional & Kreatif", "description": "Portofolio Khaerul Mahruf (Aufst): Fleet Control Staff di Graha Trans, mahasiswa D4 Rekayasa Jaringan Komputer, berpengalaman di teknologi, operasional, administrasi, dan kreatif.", "url": "https://aufst.my.id/"}, "profile": {"name": "Khaerul Mahruf", "nick": "aufst", "photo": "foto.webp", "cv": "CV_Khaerul_Mahruf.pdf", "email": "auf.workmail@gmail.com", "whatsapp": "6285155422129", "linkedin": "https://linkedin.com/in/khaerul-mahruf", "location": "Bekasi, Jawa Barat", "cv_en": "CV_Khaerul_Mahruf_EN.pdf", "phone": "+62 851-5542-2129", "formspree": "", "goatcounter": "", "theme": "dark", "hide_cv": false}, "hero": {"hello": "Halo, saya Khaerul Mahruf", "headline": "Satu profil untuk ==teknologi==, ++operasional++ & kreatif.", "intro": "Fleet Control Staff di Graha Trans dan mahasiswa D4 Rekayasa Jaringan Komputer. Sejak 2017 saya bekerja di ruang kontrol, di meja administrasi, sampai di belakang layar acara.", "about": "Terbiasa menjaga sistem tetap berjalan: memantau armada dan CCTV, merapikan data dan laporan, lalu menyiapkan visual untuk panggung.", "works": "Situs undangan digital mapag.my.id, website Prime Medika, portal akademik PHP, dan eksperimen IoT ESP32."}, "about": {"headline": "Bidangnya berganti, tugasnya tetap sama: ==memastikan semuanya berjalan.==", "lead": "Saya mulai dari desain dan ilustrasi, lalu masuk ke administrasi, penjualan, IT support, dan command center. Sekarang saya memantau armada di Graha Trans sambil kuliah jaringan komputer, dan masih aktif di produksi video serta event.", "stats": [{"n": "11", "label": "peran kerja di 10 tempat berbeda"}, {"n": "4", "label": "bidang: teknologi, operasional, administrasi, kreatif"}, {"n": "2017", "label": "tahun pertama saya bekerja (magang desain)"}, {"n": "7", "label": "karya tampil: web, IoT, siaran, dan konten"}]}, "experience": [{"period": "Feb 2026 – kini", "current": true, "role": "Fleet Control Staff", "company": "Graha Trans (PT Grahaprima) · Cikarang", "tags": [{"f": "ops", "label": "Operasional"}], "desc": "Memantau armada, melacak SLA dan lead time, menyusun laporan harian, serta menganalisis data utilisasi armada.", "points": ["Memantau dan mengendalikan pergerakan armada serta status pengiriman harian secara real-time dalam sistem shift pagi, sore, dan malam.", "Memonitor pengiriman customer ekspedisi (J&T, SPX Express, Anteraja) dan charter, termasuk ketepatan SLA dan lead time.", "Berkoordinasi dengan pengemudi, tim lapangan, dan pihak terkait saat terjadi kendala di jalan.", "Menyusun laporan harian serta laporan khusus periode Nataru, termasuk data unit trouble dan kecelakaan.", "Memverifikasi ratusan data pengiriman (No Order, tujuan, nopol, tanggal DO) di spreadsheet dan membuat alat cari serta filter untuk mempercepat pengecekan.", "Inisiatif: membuat ekstensi Chrome yang memeriksa status situs TMS perusahaan setiap 1 menit."]}, {"period": "Mar 2025 – Jan 2026", "current": false, "role": "IT Support & Command Center", "company": "PT Lentera Sinyal Nusantara", "tags": [{"f": "tek", "label": "Teknologi"}, {"f": "ops", "label": "Operasional"}], "desc": "Mengoperasikan CCTV dan video wall, memantau server dan backup, troubleshooting PC, menangani tiket gangguan, mencatat aset IT, serta koordinasi ISP dan rute jaringan saat Nataru dan Mudik.", "points": ["Menjadi titik kontak pertama untuk keluhan teknis dan operasional.", "Mengoperasikan monitoring CCTV dan mengatur tampilan video wall di command center, lalu menyusun laporan harian.", "Mengelola server, memantau backup, dan menangani troubleshooting PC pengguna serta tiket gangguan.", "Mencatat dan memperbarui data aset IT.", "Berkoordinasi dengan penyedia layanan internet (ISP) dan mengatur rute jaringan selama lonjakan trafik Nataru dan Mudik."]}, {"period": "Jul 2024 – kini", "current": true, "role": "Desain Grafis, Editing & Operator Vidiotron", "company": "Kreatif Media (Karya 2 Bintang)", "tags": [{"f": "kre", "label": "Kreatif"}], "desc": "Desain grafis, editing video, dan operator vidiotron saat acara.", "points": ["Mendesain dan mengedit materi visual serta video promosi dengan Adobe Photoshop, Illustrator, dan CapCut, dalam format portrait dan landscape.", "Membuat animasi tayangan untuk layar vidiotron, misalnya untuk UI Ultra Marathon 2026.", "Mengoperasikan layar vidiotron untuk penayangan konten saat acara."]}, {"period": "Sep – Des 2024", "current": false, "role": "Admin Intern (Magang)", "company": "PT Berkah Usaha Service · dukungan PLN", "tags": [{"f": "adm", "label": "Administrasi"}], "desc": "Magang administrasi untuk pekerjaan dukungan PLN: dokumen pekerjaan mitra, rekap absen, backup database, dan pengarsipan.", "points": ["Membuat dan mencetak dokumen pekerjaan mitra, serta mengecek laporan mitra yang sudah selesai.", "Merekap absensi pegawai dan pekerja lapangan, serta mem-backup database dari sistem.", "Mengarsipkan berkas (hardcopy dan softcopy) dan membuat surat pengiriman dokumen ke kantor pusat."]}, {"period": "Apr – Agu 2024", "current": false, "role": "Sales", "company": "BigAdventure Indonesia", "tags": [{"f": "adm", "label": "Penjualan"}], "desc": "Admin marketplace, kasir POS dan EDC, penjualan produk, dan host live marketplace.", "points": ["Mengelola toko di marketplace (Shopee, Tokopedia, Lazada, TikTok Shop) dan menjadi host live streaming penjualan.", "Melayani penjualan di toko dan transaksi kasir dengan sistem POS dan mesin EDC."]}, {"period": "Jan – Mar 2024", "current": false, "role": "Staff Admin & Medsos", "company": "LSP Kreatif Daya Indonesia", "tags": [{"f": "adm", "label": "Admin"}, {"f": "kre", "label": "Media"}], "desc": "Admin website, media sosial, perencanaan dan peralatan event.", "points": ["Mengelola website dan media sosial lembaga, serta membuat dokumentasi foto dan video.", "Merencanakan acara, menyusun timeline, dan menyiapkan peralatannya."]}, {"period": "Apr – Des 2023", "current": false, "role": "Staff Admin & Social Media", "company": "PT Duta Lintas Jejaring", "tags": [{"f": "adm", "label": "Admin"}, {"f": "kre", "label": "Media"}, {"f": "tek", "label": "IT"}], "desc": "Media sosial, perencanaan dan timeline event, foto-video, dan IT support.", "points": ["Mengelola konten media sosial dan menghubungkan akun Instagram dengan fanspage.", "Menyusun rencana dan timeline acara, menyiapkan peralatan, serta membuat dokumentasi foto dan video.", "Memberikan IT support untuk kebutuhan kantor."]}, {"period": "Jul 2021 – Jun 2022", "current": false, "role": "Owner", "company": "Kamaruf Store & Solution", "tags": [{"f": "adm", "label": "Usaha"}, {"f": "tek", "label": "IT"}], "desc": "Usaha fotokopi, scan, print, dan ATK, plus layanan IT support ke rumah dan pengadaan barang.", "points": ["Menjalankan usaha fotokopi, scan, print, dan ATK beserta pengadaan barang, plus layanan IT support ke rumah pelanggan."]}, {"period": "Des 2019 – Mei 2020", "current": false, "role": "Desain, Ilustrasi & Edit Gambar", "company": "Barbershot Film", "tags": [{"f": "kre", "label": "Kreatif"}], "desc": "Mendesain buku tahunan, menyiapkan bahan ilustrasi untuk tim editing, edit gambar dengan Photoshop dan Illustrator, video BTS, dan membantu skrip syuting.", "points": ["Mendesain buku tahunan.", "Menyiapkan bahan ilustrasi dan mengedit gambar dengan Photoshop dan Illustrator untuk tim editing.", "Membuat video behind the scenes, menyiapkan alat syuting, dan membantu penyusunan skrip."]}, {"period": "Jun – Agu 2018", "current": false, "role": "Admin Paruh Waktu", "company": "Parfi Film", "tags": [{"f": "adm", "label": "Administrasi"}], "desc": "Merapikan teks komik Laksamana Malahayati dan ikut audiensi ke Kemensos dan Universitas Indonesia.", "points": ["Merapikan teks komik Laksamana Malahayati serta ikut audiensi ke Kementerian Sosial dan Universitas Indonesia."]}, {"period": "Jan – Mei 2017", "current": false, "role": "Junior Designer & Illustrator", "company": "Hycom Communication · magang", "tags": [{"f": "kre", "label": "Kreatif"}], "desc": "Desain logo, ilustrasi, foto-video, skema website, dan naskah syuting.", "points": ["Mendesain logo dan ilustrasi, membantu produksi foto dan video, serta menulis naskah dan menyiapkan alat syuting.", "Menyusun skema website statis dan dinamis, menganalisis pasar digital, dan membuat presentasi PowerPoint."]}], "works": [{"cat": "Produk digital", "title": "mapag.my.id", "desc": "Layanan undangan digital dengan nama tamu, RSVP, galeri, musik, dan tiket QR, di bawah brand time to .explore.", "role": "Pembuat", "link": "https://mapag.my.id", "status": "live", "icon": "phone", "image": "img/mapag.webp", "case_problem": "Undangan pernikahan digital umumnya satu tautan untuk semua tamu, sehingga tuan rumah sulit menyapa tamu secara personal dan tidak tahu siapa yang benar-benar datang.", "case_solution": "Saya membangun mapag.my.id: setiap tamu mendapat tautan dengan namanya sendiri, ada konfirmasi hadir, ucapan, galeri, musik, dan tiket QR untuk check-in di meja tamu. Calon pengantin bisa mencoba gratis tanpa daftar, lalu mengubah teks, foto, model, dan musik dengan pratinjau langsung.", "case_result": "Situs sudah live dengan pilihan model bernuansa adat dan gaya, antara lain Minang, Kubah, Klasik Bunga, Sunda, dan Tionghoa. Alurnya dibuat tiga langkah: coba gratis, aktifkan paket, lalu bagikan lewat WhatsApp.", "demo": ""}, {"cat": "Desain web", "title": "Website Prime Medika Indonesia", "desc": "Rancangan website usaha sewa, jual beli, dan perbaikan alat kesehatan: katalog, formulir tanya cepat ke WhatsApp, alur perbaikan, dan panduan kesehatan.", "role": "Desain & pembuatan", "link": "", "status": "", "icon": "web", "image": "img/karya/prime-medika.webp", "demo": "karya/prime-medika/", "case_problem": "", "case_solution": "", "case_result": ""}, {"cat": "Event & video", "title": "Event lari D2S", "desc": "Support Bekasi Marathon, Ciputra Run The Rump, dan UI Ultra; materi video Bekasi 10K 2027 untuk vidiotron dan media sosial.", "role": "Support event & video", "link": "", "status": "", "icon": "run", "image": "", "case_problem": "", "case_solution": "", "case_result": "", "demo": ""}, {"cat": "Produksi siaran", "title": "OBS Lower Third Dock", "desc": "Lower third, papan skor, dan logo sponsor untuk siaran Jatikarya Fest.", "role": "Pembuat", "link": "", "status": "", "icon": "broadcast", "image": "", "case_problem": "", "case_solution": "", "case_result": "", "demo": ""}, {"cat": "Perencanaan konten", "title": "Plan Konten Jatikarya Fest 2026", "desc": "Kalender konten gambar dan video 7 Oktober–5 Desember untuk Karang Taruna Jatikarya: lima pilar konten, spesifikasi produksi, dan alur unggah hari H.", "role": "Penyusun", "link": "", "status": "", "icon": "doc", "image": "img/karya/plan-konten-jatikarya-fest.webp", "demo": "karya/plan-konten-jatikarya-fest/", "case_problem": "", "case_solution": "", "case_result": ""}, {"cat": "Web · PHP & MySQL", "title": "Portal Akademik", "desc": "Proyek UTS dengan dashboard admin, dosen, mahasiswa, dan pendaftaran mahasiswa baru.", "role": "Pembuat", "link": "", "status": "", "icon": "web", "image": "", "case_problem": "", "case_solution": "", "case_result": "", "demo": ""}, {"cat": "IoT · ESP32", "title": "ESP32 Arcade", "desc": "Konsol game mini (Snake dan Space Shooter) di OLED 128×64 yang dikendalikan HP lewat WebSocket. Ada simulasi di browser, kode Arduino, dan rangkaian Wokwi.", "role": "Pembuat", "link": "", "status": "", "icon": "iot", "image": "img/karya/esp32-arcade.webp", "case_problem": "", "case_solution": "", "case_result": "", "demo": "karya/esp32-arcade/"}, {"cat": "Materi belajar", "title": "Materi Dasar-Dasar Fotografi", "desc": "Halaman materi fotografi pemula: komposisi, segitiga eksposur, lensa, dan cahaya.", "role": "Penyusun materi", "link": "", "status": "", "icon": "design", "image": "img/karya/materi-dasar-fotografi.webp", "demo": "karya/materi-dasar-fotografi/", "case_problem": "", "case_solution": "", "case_result": "", "hidden": true}, {"cat": "Data & AI", "title": "FleetControlAI", "desc": "Analisis data armada dengan AI lokal.", "role": "Pembuat", "link": "", "status": "dev", "icon": "chart", "image": "", "case_problem": "", "case_solution": "", "case_result": "", "demo": "", "hidden": true}], "skills": [{"name": "Teknologi", "color": "#2F6BFF", "items": ["Troubleshooting PC", "Instalasi software", "Bongkar pasang PC, laptop & printer", "Manajemen server & backup", "Konfigurasi dasar MikroTik", "Otomasi jaringan Python (Paramiko)", "Jaringan & alamat IP", "ESP32 & WebSocket", "PHP & MySQL", "Windows & macOS"]}, {"name": "Operasional", "color": "#FF8A2B", "items": ["CCTV & video wall", "Monitoring armada", "SLA & lead time", "Laporan harian", "Otomasi laporan Excel"]}, {"name": "Admin & bisnis", "color": "#D3D7DE", "items": ["Microsoft Office", "Google Form", "Dokumen & arsip", "Admin website", "Admin marketplace", "Kasir POS & EDC", "Media sosial"]}, {"name": "Kreatif", "color": "#BE78FF", "items": ["Photoshop, Illustrator, InDesign", "CapCut", "Fotografi & videografi", "OBS streaming (YouTube, Facebook, Instagram)", "Operator vidiotron", "Pilot drone"]}], "languages": "Bahasa: Indonesia (aktif), Inggris (dasar).", "education": [{"year": "2025 – kini", "title": "D4 Rekayasa Jaringan Komputer", "sub": "Politeknik Prestasi Prima · Semester III. Proyek: otomasi konfigurasi router MikroTik dengan Python (Paramiko/SSH); studi penempatan access point Wi-Fi kampus"}, {"year": "2015 – 2018", "title": "SMK Rekayasa Perangkat Lunak", "sub": "SMK Madya Depok"}], "certs": [{"year": "2024", "title": "Seminar Cyber Security", "sub": "BSSN"}, {"year": "2021", "title": "Lulus Ujian Negara Amatir Radio", "sub": "SDPPI Kominfo · izin YG1BBO sudah tidak aktif"}, {"year": "2018", "title": "Sertifikat Kompetensi RPL", "sub": "Nilai 81,29"}], "orgs": [{"year": "2017–2022", "title": "Tim Kominfo Pramuka Kota Depok", "sub": "Fotografer, videografer, operator streaming, pilot drone"}, {"year": "Depok", "title": "Dewan Kerja Cabang & Saka Dirgantara Kota Depok", "sub": "Anggota; panitia rekrutmen Saka Dirgantara angkatan I (2018)"}, {"year": "2020–2022", "title": "Pemateri kedirgantaraan", "sub": "Kemah Sako Nasional 2020, Jambore Nasional 2022; pemateri Peransaka Nasional 2022"}, {"year": "2021", "title": "Pramuka Penegak Garuda Kota Depok", "sub": "Peserta Peransaka Daerah Jawa Barat 2017, 2018, 2023"}, {"year": "2018–2021", "title": "Petugas upacara & Pengawal Panji", "sub": "Hari Pramuka Kota Depok 2018; Pengawal Panji Nasional 2019; Hari Pramuka Nasional, Jawa Barat & Kota Depok 2021"}, {"year": "Pramuka", "title": "Protokol & panitia", "sub": "Protokol Pramuka Kota Depok & Ka Kwarda Jabar; panitia Air Scout Meeting & Camp Nasional, Kemah Garuda, JOTA-JOTI Kota Depok"}, {"year": "Streaming", "title": "Konseptor streaming", "sub": "Masjid Agung Al Barokah, Pramuka Depok, ORARI Jawa Barat, Karang Taruna Cimatis, Remaja Masjid Kalimanggis"}, {"year": "Event", "title": "Event organizer & marshal", "sub": "Acara Kemnaker dan Bulog; Marshal Bekasi Marathon 2024; support Jatikarya Fest Vol. 1 & 2"}, {"year": "SMK", "title": "Jurnalis sekolah & OSIS SMK Madya Depok", "sub": "Siswa teraktif ekskul ke-2 (2018)"}], "contact": {"headline": "Punya lowongan atau proyek? ==Mari bicara.==", "text": "Saya terbuka untuk peran di IT support, operasional, administrasi, maupun produksi kreatif. Biasanya saya membalas dalam satu hari."}, "en": {"meta": {"title": "Aufst · Khaerul Mahruf · Technology, Operations & Creative", "description": "Portfolio of Khaerul Mahruf (Aufst): Fleet Control Staff at Graha Trans and Computer Network Engineering student, with experience in technology, operations, administration and creative work.", "url": "https://aufst.my.id/"}, "hero": {"hello": "Hi, I'm Khaerul Mahruf", "headline": "One profile for ==technology==, ++operations++ & creative.", "intro": "Fleet Control Staff at Graha Trans and a Computer Network Engineering (D4) student. Since 2017 I have worked in control rooms, at the admin desk, and behind the scenes at events.", "about": "Used to keeping systems running: monitoring fleets and CCTV, tidying data and reports, then preparing visuals for the stage.", "works": "The digital invitation site mapag.my.id, the Prime Medika website, a PHP academic portal and ESP32 IoT experiments."}, "about": {"headline": "The field changes, the job stays the same: ==keeping everything running.==", "lead": "I started in design and illustration, then moved into administration, sales, IT support and a command center. Today I monitor fleets at Graha Trans while studying computer networking, and I still work on video production and events.", "stats": [{"n": "11", "label": "roles at 10 different workplaces"}, {"n": "4", "label": "fields: technology, operations, administration, creative"}, {"n": "2017", "label": "my first year of work (design internship)"}, {"n": "7", "label": "featured projects: web, IoT, broadcast and content"}]}, "experience": [{"period": "Feb 2026 – present", "current": true, "role": "Fleet Control Staff", "company": "Graha Trans (PT Grahaprima) · Cikarang", "tags": [{"f": "ops", "label": "Operations"}], "desc": "Monitor the fleet, track SLA and lead time, prepare daily reports, and analyse fleet utilisation data.", "points": ["Monitored and controlled fleet movement and daily delivery status in real time across morning, afternoon and night shifts.", "Tracked deliveries for courier customers (J&T, SPX Express, Anteraja) and charters, including SLA and lead-time compliance.", "Coordinated with drivers, field teams and related parties when issues occurred on the road.", "Prepared daily reports and special Christmas–New Year period reports, including vehicle breakdown and accident data.", "Verified hundreds of delivery records (order number, destination, plate, DO date) in spreadsheets and built a search and filter tool to speed up checks.", "Initiative: built a Chrome extension that checks the company TMS sites every minute."]}, {"period": "Mar 2025 – Jan 2026", "current": false, "role": "IT Support & Command Center", "company": "PT Lentera Sinyal Nusantara", "tags": [{"f": "tek", "label": "Technology"}, {"f": "ops", "label": "Operations"}], "desc": "Operated CCTV and the video wall, monitored servers and backups, troubleshot PCs, handled incident tickets, recorded IT assets, and coordinated ISPs and network routes during the Christmas–New Year and Eid travel seasons.", "points": ["Served as the first point of contact for technical and operational complaints.", "Operated CCTV monitoring and managed the command center video wall, and prepared daily reports.", "Managed servers, monitored backups, and handled user PC troubleshooting and incident tickets.", "Recorded and updated IT asset data.", "Coordinated with internet service providers and managed network routes during Christmas–New Year and Eid traffic peaks."]}, {"period": "Jul 2024 – present", "current": true, "role": "Graphic Design, Editing & Videotron Operator", "company": "Kreatif Media (Karya 2 Bintang)", "tags": [{"f": "kre", "label": "Creative"}], "desc": "Graphic design, video editing, and LED screen (videotron) operation at events.", "points": ["Design and edit visual materials and promotional videos in Adobe Photoshop, Illustrator and CapCut, in portrait and landscape formats.", "Create animated content for LED videotron screens, for example for UI Ultra Marathon 2026.", "Operate the videotron screen to display content during events."]}, {"period": "Sep – Dec 2024", "current": false, "role": "Admin Intern", "company": "PT Berkah Usaha Service · PLN support", "tags": [{"f": "adm", "label": "Administration"}], "desc": "Administrative internship supporting PLN work: partner work documents, attendance recaps, database backups and filing.", "points": ["Prepared and printed partner work documents and checked completed partner reports.", "Compiled attendance for staff and field workers and backed up the system database.", "Filed documents (hard and soft copy) and drafted document dispatch letters to head office."]}, {"period": "Apr – Aug 2024", "current": false, "role": "Sales", "company": "BigAdventure Indonesia", "tags": [{"f": "adm", "label": "Sales"}], "desc": "Marketplace admin, POS and EDC cashier, product sales, and marketplace live host.", "points": ["Managed marketplace stores (Shopee, Tokopedia, Lazada, TikTok Shop) and hosted live-stream sales.", "Handled in-store sales and cashier transactions with POS and EDC terminals."]}, {"period": "Jan – Mar 2024", "current": false, "role": "Admin & Social Media Staff", "company": "LSP Kreatif Daya Indonesia", "tags": [{"f": "adm", "label": "Admin"}, {"f": "kre", "label": "Media"}], "desc": "Website admin, social media, event planning and equipment.", "points": ["Managed the institution's website and social media and produced photo and video documentation.", "Planned events, drafted timelines and prepared equipment."]}, {"period": "Apr – Dec 2023", "current": false, "role": "Admin & Social Media Staff", "company": "PT Duta Lintas Jejaring", "tags": [{"f": "adm", "label": "Admin"}, {"f": "kre", "label": "Media"}, {"f": "tek", "label": "IT"}], "desc": "Social media, event planning and timelines, photo and video, and IT support.", "points": ["Managed social media content and connected Instagram with the Facebook page.", "Planned events and timelines, set up equipment and produced photo and video documentation.", "Provided IT support for office needs."]}, {"period": "Jul 2021 – Jun 2022", "current": false, "role": "Owner", "company": "Kamaruf Store & Solution", "tags": [{"f": "adm", "label": "Business"}, {"f": "tek", "label": "IT"}], "desc": "Photocopy, scanning, printing and stationery shop, plus home IT support and procurement services.", "points": ["Ran a photocopy, scanning, printing and stationery business with procurement, plus home IT support services."]}, {"period": "Dec 2019 – May 2020", "current": false, "role": "Design, Illustration & Image Editing", "company": "Barbershot Film", "tags": [{"f": "kre", "label": "Creative"}], "desc": "Designed yearbooks, prepared illustration assets for the editing team, edited images in Photoshop and Illustrator, made BTS videos and helped with shooting scripts.", "points": ["Designed yearbooks.", "Prepared illustration assets and edited images in Photoshop and Illustrator for the editing team.", "Produced behind-the-scenes videos, prepared shooting equipment and helped write scripts."]}, {"period": "Jun – Aug 2018", "current": false, "role": "Part-time Admin", "company": "Parfi Film", "tags": [{"f": "adm", "label": "Administration"}], "desc": "Tidied the text of the Laksamana Malahayati comic and joined audiences with the Ministry of Social Affairs and Universitas Indonesia.", "points": ["Tidied the text of the Laksamana Malahayati comic and joined audiences with the Ministry of Social Affairs and Universitas Indonesia."]}, {"period": "Jan – May 2017", "current": false, "role": "Junior Designer & Illustrator", "company": "Hycom Communication · internship", "tags": [{"f": "kre", "label": "Creative"}], "desc": "Logo design, illustration, photo and video, website wireframes, and shooting scripts.", "points": ["Designed logos and illustrations, assisted photo and video production, wrote scripts and prepared shooting equipment.", "Drafted static and dynamic website schemes, analysed the digital market and built PowerPoint presentations."]}], "works": [{"cat": "Digital product", "title": "mapag.my.id", "desc": "A digital wedding invitation service with per-guest names, RSVP, gallery, music and QR tickets, under the time to .explore brand.", "role": "Builder", "link": "https://mapag.my.id", "status": "live", "icon": "phone", "image": "img/mapag.webp", "case_problem": "Most digital wedding invitations use one link for every guest, so hosts can't greet guests personally and don't know who actually came.", "case_solution": "I built mapag.my.id: each guest gets a link with their own name, plus RSVP, wishes, gallery, music and a QR ticket for check-in at the guest table. Couples can try it free without signing up, then change text, photos, layout and music with a live preview.", "case_result": "The site is live with layouts inspired by traditions and styles, including Minang, Dome, Classic Floral, Sundanese and Chinese. The flow has three steps: try free, activate a package, then share via WhatsApp.", "demo": ""}, {"cat": "Web design", "title": "Prime Medika Indonesia Website", "desc": "Website design for a medical equipment rental, sales and repair business: catalogue, quick WhatsApp enquiry form, repair flow and health guides.", "role": "Design & build", "link": "", "status": "", "icon": "web", "image": "img/karya/prime-medika.webp", "demo": "karya/prime-medika/", "case_problem": "", "case_solution": "", "case_result": ""}, {"cat": "Events & video", "title": "D2S running events", "desc": "Supported Bekasi Marathon, Ciputra Run The Rump and UI Ultra; Bekasi 10K 2027 video material for videotron and social media.", "role": "Event & video support", "link": "", "status": "", "icon": "run", "image": "", "case_problem": "", "case_solution": "", "case_result": "", "demo": ""}, {"cat": "Broadcast production", "title": "OBS Lower Third Dock", "desc": "Lower thirds, scoreboard and sponsor logos for the Jatikarya Fest broadcast.", "role": "Builder", "link": "", "status": "", "icon": "broadcast", "image": "", "case_problem": "", "case_solution": "", "case_result": "", "demo": ""}, {"cat": "Content planning", "title": "Jatikarya Fest 2026 Content Plan", "desc": "Image and video content calendar, 7 October–5 December, for Karang Taruna Jatikarya: five content pillars, production specs and the event-day posting flow.", "role": "Planner", "link": "", "status": "", "icon": "doc", "image": "img/karya/plan-konten-jatikarya-fest.webp", "demo": "karya/plan-konten-jatikarya-fest/", "case_problem": "", "case_solution": "", "case_result": ""}, {"cat": "Web · PHP & MySQL", "title": "Academic Portal", "desc": "Mid-term project with admin, lecturer and student dashboards plus new student registration.", "role": "Builder", "link": "", "status": "", "icon": "web", "image": "", "case_problem": "", "case_solution": "", "case_result": "", "demo": ""}, {"cat": "IoT · ESP32", "title": "ESP32 Arcade", "desc": "A mini game console (Snake and Space Shooter) on a 128×64 OLED, controlled from a phone over WebSocket. Includes a browser simulation, Arduino code and a Wokwi circuit.", "role": "Builder", "link": "", "status": "", "icon": "iot", "image": "img/karya/esp32-arcade.webp", "case_problem": "", "case_solution": "", "case_result": "", "demo": "karya/esp32-arcade/"}, {"cat": "Learning material", "title": "Basic Photography Material", "desc": "A beginner photography page: composition, the exposure triangle, lenses and light.", "role": "Material author", "link": "", "status": "", "icon": "design", "image": "img/karya/materi-dasar-fotografi.webp", "demo": "karya/materi-dasar-fotografi/", "case_problem": "", "case_solution": "", "case_result": "", "hidden": true}, {"cat": "Data & AI", "title": "FleetControlAI", "desc": "Fleet data analysis with a local AI.", "role": "Builder", "link": "", "status": "dev", "icon": "chart", "image": "", "case_problem": "", "case_solution": "", "case_result": "", "demo": "", "hidden": true}], "skills": [{"name": "Technology", "color": "#2F6BFF", "items": ["PC troubleshooting", "Software installation", "PC, laptop & printer assembly", "Server management & backup", "Basic MikroTik configuration", "Python network automation (Paramiko)", "Networking & IP addressing", "ESP32 & WebSocket", "PHP & MySQL", "Windows & macOS"]}, {"name": "Operations", "color": "#FF8A2B", "items": ["CCTV & video wall", "Fleet monitoring", "SLA & lead time", "Daily reporting", "Excel report automation"]}, {"name": "Admin & business", "color": "#D3D7DE", "items": ["Microsoft Office", "Google Forms", "Documents & filing", "Website admin", "Marketplace admin", "POS & EDC cashier", "Social media"]}, {"name": "Creative", "color": "#BE78FF", "items": ["Photoshop, Illustrator, InDesign", "CapCut", "Photography & videography", "OBS streaming (YouTube, Facebook, Instagram)", "Videotron operator", "Drone pilot"]}], "languages": "Languages: Indonesian (fluent), English (basic).", "education": [{"year": "2025 – present", "title": "D4 Computer Network Engineering", "sub": "Politeknik Prestasi Prima · Semester III. Projects: MikroTik router configuration automation with Python (Paramiko/SSH); campus Wi-Fi access point placement study"}, {"year": "2015 – 2018", "title": "Vocational High School, Software Engineering", "sub": "SMK Madya Depok"}], "certs": [{"year": "2024", "title": "Cyber Security Seminar", "sub": "BSSN (National Cyber and Crypto Agency)"}, {"year": "2021", "title": "Passed National Amateur Radio Exam", "sub": "SDPPI Kominfo · YG1BBO licence no longer active"}, {"year": "2018", "title": "Software Engineering Competency Certificate", "sub": "Score 81.29"}], "orgs": [{"year": "2017–2022", "title": "Scouts Media Team (Kominfo), Depok City", "sub": "Photographer, videographer, streaming operator, drone pilot"}, {"year": "Depok", "title": "Scout Council & Saka Dirgantara, Depok City", "sub": "Member; recruitment committee for Saka Dirgantara batch I (2018)"}, {"year": "2020–2022", "title": "Aerospace instructor", "sub": "National Sako Camp 2020, National Jamboree 2022; instructor at National Peransaka 2022"}, {"year": "2021", "title": "Pramuka Penegak Garuda, Depok City", "sub": "West Java Regional Peransaka participant 2017, 2018, 2023"}, {"year": "2018–2021", "title": "Ceremony officer & Flag Guard", "sub": "Scout Day Depok 2018; National Flag Guard 2019; Scout Day national, West Java & Depok 2021"}, {"year": "Scouts", "title": "Protocol & committee", "sub": "Protocol for Depok Scouts & West Java Scout chief; committee for National Air Scout Meeting & Camp, Kemah Garuda, JOTA-JOTI Depok"}, {"year": "Streaming", "title": "Streaming concept & operation", "sub": "Masjid Agung Al Barokah, Depok Scouts, ORARI West Java, Karang Taruna Cimatis, Kalimanggis Mosque Youth"}, {"year": "Events", "title": "Event organizer & marshal", "sub": "Events for the Ministry of Manpower and Bulog; Bekasi Marathon marshal 2024; Jatikarya Fest Vol. 1 & 2 support"}, {"year": "SMK", "title": "School journalist & student council, SMK Madya Depok", "sub": "Second most active extracurricular student (2018)"}], "contact": {"headline": "Have a vacancy or a project? ==Let's talk.==", "text": "I'm open to roles in IT support, operations, administration and creative production. I usually reply within a day."}}}</script>
+<script>
+(function(){
+'use strict';
+var DEF=JSON.parse(document.getElementById('defaults').textContent);
+var ROOT, D, GH, pending={}, dirty=false, cur='home', openIdx={}, LANG='id';
+var SHARED=['profile'];
+function useLang(l){LANG=l;if(l==='en'){if(!ROOT.en){ROOT.en={};}var e=ROOT.en;['meta','hero','about','experience','works','skills','languages','education','certs','orgs','contact'].forEach(function(k){if(e[k]==null&&ROOT[k]!=null)e[k]=clone(ROOT[k])});e.profile=ROOT.profile;D=e}else{if(ROOT.en)delete ROOT.en.profile;D=ROOT}document.querySelectorAll('#langSw button').forEach(function(b){b.className=b.dataset.l===l?'on':''});try{localStorage.setItem('aufst_admin_lang',l)}catch(x){}}
+function plain(){if(ROOT.en&&ROOT.en.profile)delete ROOT.en.profile;var o=clone(ROOT);if(LANG==='en')ROOT.en.profile=ROOT.profile;return o}
+var FIELDS={tek:'Teknologi',ops:'Operasional',adm:'Administrasi',kre:'Kreatif'};
+var ICONS={
+ phone:'<rect x="40" y="6" width="70" height="98" rx="10"/><rect class="a" x="52" y="30" width="46" height="30" rx="4"/><path d="M52 70h46M52 80h30"/>',
+ run:'<path d="M10 92c30-4 50-30 70-30s40 20 60 16"/><circle class="a" cx="46" cy="30" r="8"/><path class="a" d="M46 38l-4 22 10 12M42 50l-12 6M42 60l-10 18"/><rect class="b" x="96" y="14" width="44" height="28" rx="3"/>',
+ broadcast:'<rect x="10" y="10" width="130" height="80" rx="6"/><rect class="a" x="18" y="62" width="74" height="18" rx="3"/><rect class="b" x="104" y="18" width="28" height="16" rx="3"/><circle cx="75" cy="38" r="10"/>',
+ web:'<rect x="10" y="12" width="130" height="86" rx="6"/><path d="M10 28h130"/><rect class="b" x="18" y="36" width="30" height="54" rx="3"/><rect class="a" x="56" y="36" width="76" height="22" rx="3"/>',
+ iot:'<rect x="12" y="34" width="56" height="40" rx="4"/><rect class="b" x="28" y="46" width="24" height="16" rx="2"/><path class="a" d="M78 54c8-8 8-20 0-28M86 62c14-14 14-36 0-50"/><rect x="104" y="30" width="34" height="56" rx="7"/>',
+ chart:'<path d="M14 92h122M14 92V16"/><path class="b" d="M24 76l24-18 22 10 26-30 30 12"/><circle class="a" cx="96" cy="38" r="5"/>',
+ design:'<path d="M20 90l30-70 30 70M32 62h36"/><circle class="a" cx="110" cy="40" r="22"/><path class="b" d="M96 82h30v12H96z"/>',
+ video:'<rect x="14" y="24" width="90" height="62" rx="6"/><path class="a" d="M104 46l32-16v50l-32-16"/><path class="b" d="M50 44v22l18-11z"/>',
+ doc:'<path d="M40 8h50l20 20v74H40z"/><path class="b" d="M52 46h46M52 58h46M52 70h30"/><circle class="a" cx="104" cy="88" r="12"/>',
+ network:'<circle cx="75" cy="55" r="12"/><circle class="a" cx="25" cy="20" r="9"/><circle class="b" cx="125" cy="20" r="9"/><circle class="b" cx="25" cy="92" r="9"/><circle class="a" cx="125" cy="92" r="9"/><path d="M33 26l32 20M117 26l-32 20M33 86l32-22M117 86l-32-22"/>'
+};
+
+/* ---------- skema ---------- */
+var LISTS={
+ experience:{label:'Pengalaman',add:'Tambah pengalaman',
+  blank:function(){return{period:'',current:false,role:'Jabatan baru',company:'',tags:[{f:'tek',label:'Teknologi'}],desc:''}},
+  head:function(x){return{t:x.role,s:[x.period,x.company].filter(Boolean).join(' · '),b:x.current?'<span class="badge b-now">Masih berjalan</span>':''}},
+  fields:[{k:'role',l:'Jabatan'},{k:'company',l:'Perusahaan / tempat'},{k:'period',l:'Periode',ph:'Jan 2025 – kini'},{k:'current',l:'Masih berjalan (titik oranye)',t:'check'},{k:'tags',l:'Bidang & label',t:'tags',full:1,hint:'Bidang dipakai untuk tombol saring di website; label adalah teks yang tampil.'},{k:'desc',l:'Deskripsi singkat (tampil di website)',t:'area',full:1},{k:'points',l:'Poin detail untuk CV (satu poin per baris)',t:'lines',full:1,hint:'Awali dengan kata kerja: Memantau, Menyusun, Menangani… Tulis hanya yang benar-benar Anda kerjakan; angka asli membuat poin lebih kuat.'}]},
+ works:{label:'Karya',add:'Tambah karya',
+  blank:function(){return{cat:'',title:'Karya baru',desc:'',role:'Pembuat',link:'',demo:'',status:'',icon:'web',image:''}},
+  head:function(x){return{t:x.title,s:x.cat,b:(x.hidden?'<span class="badge b-dev">Disembunyikan</span> ':'')+(x.status==='live'?'<span class="badge b-live">Live</span>':x.status==='dev'?'<span class="badge b-dev">Dalam pengembangan</span>':'')}},
+  fields:[{k:'hidden',l:'Sembunyikan dari website',t:'check'},{k:'title',l:'Judul'},{k:'cat',l:'Kategori',ph:'Web · PHP & MySQL'},{k:'desc',l:'Deskripsi',t:'area',full:1},{k:'role',l:'Peran saya',ph:'Pembuat'},{k:'link',l:'Tautan (opsional)',ph:'https://…'},{k:'demo',l:'Sublink demo di website ini (opsional)',ph:'karya/nama-proyek/',hint:'Folder atau file di repo Anda, misalnya karya/prime-medika/. Muncul sebagai tombol "Lihat langsung".'},{k:'demo',l:'…atau unggah file demo (HTML / PDF)',t:'file',dir:'karya/',accept:'.html,.pdf,text/html,application/pdf',full:1},{k:'status',l:'Status',t:'select',opts:[['','Tanpa label'],['live','Live'],['dev','Dalam pengembangan']]},{k:'icon',l:'Ikon sketsa',t:'icon',full:1},{k:'image',l:'Gambar / screenshot (opsional, menggantikan ikon)',t:'file',dir:'img/',accept:'image/*',full:1},{k:'case_problem',l:'Studi kasus · Masalah (opsional)',t:'area',full:1,hint:'Isi minimal satu kolom studi kasus agar tombol "Studi kasus" muncul di kartu.'},{k:'case_solution',l:'Studi kasus · Yang saya kerjakan',t:'area',full:1},{k:'case_result',l:'Studi kasus · Hasil',t:'area',full:1,hint:'Tulis hanya hasil yang benar-benar terjadi. Angka asli lebih meyakinkan daripada klaim umum.'}]},
+ skills:{label:'Keahlian',add:'Tambah kelompok keahlian',
+  blank:function(){return{name:'Kelompok baru',color:'#2F6BFF',items:[]}},
+  head:function(x){return{t:x.name,s:(x.items||[]).join(', ')}},
+  fields:[{k:'name',l:'Nama kelompok'},{k:'color',l:'Warna penanda',t:'color'},{k:'items',l:'Daftar keahlian (satu per baris)',t:'lines',full:1}]},
+ education:{label:'Pendidikan',add:'Tambah pendidikan',blank:function(){return{year:'',title:'',sub:''}},head:hRow,fields:rowF()},
+ certs:{label:'Sertifikasi',add:'Tambah sertifikasi',blank:function(){return{year:'',title:'',sub:''}},head:hRow,fields:rowF()},
+ orgs:{label:'Organisasi & kegiatan',add:'Tambah kegiatan',blank:function(){return{year:'',title:'',sub:''}},head:hRow,fields:rowF()},
+ stats:{label:'Angka',add:'Tambah angka',path:['about','stats'],blank:function(){return{n:'0',label:''}},head:function(x){return{t:x.n,s:x.label}},fields:[{k:'n',l:'Angka'},{k:'label',l:'Keterangan'}]}
+};
+function hRow(x){return{t:x.title||'(tanpa judul)',s:[x.year,x.sub].filter(Boolean).join(' · ')}}
+function rowF(){return[{k:'title',l:'Judul'},{k:'year',l:'Tahun / waktu'},{k:'sub',l:'Keterangan',full:1}]}
+
+var PAGES=[
+ {id:'home',l:'Ringkasan'},
+ {id:'profile',l:'Profil & kontak'},
+ {id:'hero',l:'Bagian atas (hero)'},
+ {id:'about',l:'Tentang & angka'},
+ {id:'experience',l:'Pengalaman',list:1},
+ {id:'works',l:'Karya',list:1},
+ {id:'skills',l:'Keahlian',list:1},
+ {id:'edu',l:'Pendidikan & organisasi'},
+ {id:'seo',l:'SEO'},
+ {id:'github',l:'Koneksi GitHub'}
+];
+
+/* ---------- util ---------- */
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function rich(t){return esc(t).replace(/==(.+?)==/g,'<span class="box o">$1</span>').replace(/\+\+(.+?)\+\+/g,'<span class="box b">$1</span>')}
+function $(id){return document.getElementById(id)}
+function toast(msg,cls){var d=document.createElement('div');d.className=cls||'';d.textContent=msg;$('toast').appendChild(d);setTimeout(function(){d.remove()},cls==='bad'?7000:3500)}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function load(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+function getP(path){var o=D;path.forEach(function(k){if(o[k]==null)o[k]=typeof k==='number'?{}:{};o=o[k]});return o}
+function arr(name){var sc=LISTS[name];if(sc.path){var a=D;sc.path.forEach(function(k,i){if(a[k]==null)a[k]=i===sc.path.length-1?[]:{};a=a[k]});return a}if(!D[name])D[name]=[];return D[name]}
+function mark(){dirty=true;store('aufst_draft',plain());var s=$('state');s.textContent='Draf belum dipublikasikan';s.classList.add('dirty')}
+function clean(){dirty=false;var s=$('state');s.textContent='Tersimpan';s.classList.remove('dirty')}
+function slug(t){return String(t).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'file'}
+
+/* ---------- field renderer ---------- */
+function field(obj,f,onch){
+  var w=document.createElement('div');w.className='f'+(f.full?' full':'');
+  var id='f'+Math.random().toString(36).slice(2,8);
+  var v=obj[f.k];
+  function ch(val){obj[f.k]=val;if(!f.nomark)mark();onch&&onch()}
+  var t=f.t||'text',h='';
+  if(t==='check'){
+    w.innerHTML='<label class="chk" style="margin-top:22px"><input type="checkbox" id="'+id+'"'+(v?' checked':'')+'> '+esc(f.l)+'</label>';
+    w.querySelector('input').onchange=function(){ch(this.checked)};return w;
+  }
+  w.innerHTML='<label for="'+id+'">'+esc(f.l)+'</label>';
+  if(t==='text'||t==='url'||t==='email'||t==='password'){
+    var i=document.createElement('input');i.type=t;i.id=id;i.value=v||'';if(f.ph)i.placeholder=f.ph;i.oninput=function(){ch(i.value)};w.appendChild(i);
+  }else if(t==='area'||t==='rich'){
+    var a=document.createElement('textarea');a.id=id;a.value=v||'';if(f.ph)a.placeholder=f.ph;if(t==='rich')a.rows=2;w.appendChild(a);
+    if(t==='rich'){
+      var fm=document.createElement('div');fm.className='fmt';fm.innerHTML='<button type="button" class="o">Kotak oranye</button><button type="button" class="b">Kotak biru</button>';
+      var pv=document.createElement('div');pv.className='prev-rich';
+      var upd=function(){pv.innerHTML=rich(a.value)};upd();
+      fm.querySelectorAll('button').forEach(function(b){b.onclick=function(){var m=b.className==='o'?'==':'++',s=a.selectionStart,e=a.selectionEnd,sel=a.value.slice(s,e)||'kata';a.value=a.value.slice(0,s)+m+sel+m+a.value.slice(e);a.focus();ch(a.value);upd()}});
+      a.oninput=function(){ch(a.value);upd()};
+      w.appendChild(fm);w.appendChild(pv);
+      var hn=document.createElement('span');hn.className='hint';hn.textContent='Blok kata lalu klik tombol kotak. Tanda ==kata== = oranye, ++kata++ = biru.';w.appendChild(hn);
+    }else a.oninput=function(){ch(a.value)};
+  }else if(t==='lines'){
+    var l=document.createElement('textarea');l.id=id;l.rows=6;l.value=(v||[]).join('\n');l.oninput=function(){ch(l.value.split('\n').map(function(s){return s.trim()}).filter(Boolean))};w.appendChild(l);
+  }else if(t==='select'){
+    var s=document.createElement('select');s.id=id;s.innerHTML=f.opts.map(function(o){return '<option value="'+o[0]+'"'+((v||'')===o[0]?' selected':'')+'>'+esc(o[1])+'</option>'}).join('');s.onchange=function(){ch(s.value)};w.appendChild(s);
+  }else if(t==='color'){
+    var c=document.createElement('input');c.type='color';c.id=id;c.value=/^#[0-9a-f]{6}$/i.test(v)?v:'#2F6BFF';c.oninput=function(){ch(c.value)};w.appendChild(c);
+  }else if(t==='icon'){
+    var g=document.createElement('div');g.className='icons';
+    Object.keys(ICONS).forEach(function(k){var b=document.createElement('button');b.type='button';b.title=k;if(v===k)b.className='on';b.innerHTML='<svg viewBox="0 0 150 110">'+ICONS[k]+'</svg>';b.onclick=function(){g.querySelectorAll('button').forEach(function(x){x.className=''});b.className='on';ch(k)};g.appendChild(b)});
+    w.appendChild(g);
+  }else if(t==='tags'){
+    var box=document.createElement('div');
+    var draw=function(){box.innerHTML='';(obj.tags=obj.tags||[]).forEach(function(tg,ix){
+      var r=document.createElement('div');r.className='tagrow';
+      r.innerHTML='<select>'+Object.keys(FIELDS).map(function(k){return '<option value="'+k+'"'+(tg.f===k?' selected':'')+'>'+FIELDS[k]+'</option>'}).join('')+'</select><input type="text" value="'+esc(tg.label)+'" placeholder="Label yang tampil"><button type="button" class="ib del" title="Hapus">✕</button>';
+      var sel=r.querySelector('select'),inp=r.querySelector('input');
+      sel.onchange=function(){var old=FIELDS[tg.f];tg.f=sel.value;if(!tg.label||tg.label===old){tg.label=FIELDS[sel.value];inp.value=tg.label}mark();onch&&onch()};
+      inp.oninput=function(){tg.label=inp.value;mark();onch&&onch()};
+      r.querySelector('button').onclick=function(){obj.tags.splice(ix,1);mark();draw();onch&&onch()};
+      box.appendChild(r)});
+      if(obj.tags.length<4){var ad=document.createElement('button');ad.type='button';ad.className='btn sm';ad.textContent='+ Tambah bidang';ad.onclick=function(){obj.tags.push({f:'tek',label:'Teknologi'});mark();draw()};box.appendChild(ad)}};
+    draw();w.appendChild(box);
+  }else if(t==='file'){
+    var u=document.createElement('div');u.className='up';
+    var draw2=function(){var val=obj[f.k]||'',pd=pending[val],isImg=(f.accept||'').indexOf('image')===0;
+      var src=pd?pd.url:(val?'../'+val+'?v='+Date.now():'');
+      u.innerHTML=(isImg?'<div class="thumb'+(f.tall?' tall':'')+'" style="background-image:'+(src?'url(\''+src+'\')':'none')+'"></div>':'')+
+        '<div><div class="meta">'+(val?esc(val)+(pd?' <span class="pend">· menunggu diunggah</span>':''):'Belum ada file')+'</div><div style="display:flex;gap:8px;margin-top:8px"><label class="btn sm">Pilih file<input type="file" accept="'+(f.accept||'*/*')+'" hidden></label>'+(val&&!f.keep?'<button type="button" class="btn sm d">Hapus</button>':'')+'</div></div>';
+      u.querySelector('input').onchange=function(){var file=this.files[0];if(!file)return;
+        if(file.size>8*1024*1024){toast('File terlalu besar (maks 8 MB).','bad');return}
+        var ext=(file.name.split('.').pop()||'bin').toLowerCase();
+        var path=f.fixed||(f.dir+slug((obj.title||file.name.replace(/\.[^.]+$/,'')))+'-'+Date.now().toString(36)+'.'+ext);
+        var rd=new FileReader();rd.onload=function(){pending[path]={b64:rd.result.split(',')[1],url:rd.result,name:file.name};obj[f.k]=path;mark();draw2();onch&&onch();toast('File siap. Akan diunggah saat Simpan & publikasikan.','info')};rd.readAsDataURL(file)};
+      var del=u.querySelector('.d');if(del)del.onclick=function(){delete pending[obj[f.k]];obj[f.k]='';mark();draw2();onch&&onch()}};
+    draw2();w.appendChild(u);
+  }
+  if(f.hint&&t!=='rich'){var hh=document.createElement('span');hh.className='hint';hh.textContent=f.hint;w.appendChild(hh)}
+  return w;
+}
+function panel(title,obj,fields,extra){
+  var p=document.createElement('div');p.className='panel';
+  if(title)p.innerHTML='<h3>'+title+'</h3>';
+  var g=document.createElement('div');g.className='grid';
+  fields.forEach(function(f){g.appendChild(field(obj,f))});p.appendChild(g);
+  if(extra)p.appendChild(extra);return p;
+}
+
+/* ---------- list editor ---------- */
+function listEditor(name){
+  var sc=LISTS[name],wrap=document.createElement('div'),ls=document.createElement('div');ls.className='list';wrap.appendChild(ls);
+  function draw(){
+    var a=arr(name);ls.innerHTML='';
+    a.forEach(function(x,i){
+      var it=document.createElement('div');it.className='item'+(openIdx[name]===i?' open':'');
+      var hd=document.createElement('div');hd.className='item-h';
+      var hb=document.createElement('div');hb.className='item-b';
+      function head(){var h=sc.head(x);hd.innerHTML='<span class="no">'+(i+1)+'</span><div class="tt"><b>'+esc(h.t||'(kosong)')+'</b><small>'+esc(h.s||'')+'</small></div>'+(h.b||'')+
+        '<div class="acts"><button class="ib" data-a="up" title="Naikkan"'+(i===0?' disabled':'')+'>↑</button><button class="ib" data-a="dn" title="Turunkan"'+(i===a.length-1?' disabled':'')+'>↓</button><button class="ib" data-a="dup" title="Duplikat">⧉</button><button class="ib del" data-a="del" title="Hapus">✕</button></div><span class="chev">▾</span>'}
+      head();
+      hd.onclick=function(e){var b=e.target.closest('button');
+        if(b){e.stopPropagation();var act=b.dataset.a;
+          if(act==='up'&&i>0){a.splice(i-1,0,a.splice(i,1)[0]);openIdx[name]=openIdx[name]===i?i-1:openIdx[name]}
+          if(act==='dn'&&i<a.length-1){a.splice(i+1,0,a.splice(i,1)[0]);openIdx[name]=openIdx[name]===i?i+1:openIdx[name]}
+          if(act==='dup'){a.splice(i+1,0,clone(x));openIdx[name]=i+1}
+          if(act==='del'){if(!confirm('Hapus "'+(sc.head(x).t||'item ini')+'"?'))return;a.splice(i,1);openIdx[name]=-1;toast('Item dihapus.','info')}
+          mark();draw();nav();return}
+        openIdx[name]=openIdx[name]===i?-1:i;draw()};
+      var g=document.createElement('div');g.className='grid';
+      sc.fields.forEach(function(f){g.appendChild(field(x,f,head))});hb.appendChild(g);
+      it.appendChild(hd);it.appendChild(hb);ls.appendChild(it);
+    });
+    var ad=document.createElement('button');ad.className='add';ad.textContent='+ '+sc.add;
+    ad.onclick=function(){var top=name==='experience';if(top)a.unshift(sc.blank());else a.push(sc.blank());openIdx[name]=top?0:a.length-1;mark();draw();nav();
+      setTimeout(function(){var o=ls.querySelector('.item.open input,.item.open textarea');if(o){o.focus();o.select&&o.select();o.scrollIntoView({block:'center',behavior:'smooth'})}},30)};
+    ls.appendChild(ad);
+  }
+  draw();return wrap;
+}
+
+/* ---------- halaman ---------- */
+function secH(t,s){var d=document.createElement('div');d.className='sec-h';d.innerHTML='<h2>'+t+'</h2>'+(s?'<p>'+s+'</p>':'')+(LANG==='en'?'<p class="langbar">● Sedang mengedit versi bahasa Inggris</p>':'');return d}
+function note(html,cls){var d=document.createElement('div');d.className='note'+(cls?' '+cls:'');d.innerHTML=html;return d}
+function show(id){
+  cur=id;var c=$('content');c.innerHTML='';var pg=PAGES.filter(function(p){return p.id===id})[0];$('title').textContent=pg.l;nav();
+  $('side').classList.remove('show');window.scrollTo(0,0);
+  if(id==='home'){
+    c.appendChild(secH('Halo, '+esc((D.profile||{}).name||'')+' 👋','Pilih bagian untuk mengubah isi website. Perubahan disimpan sebagai draf, lalu tekan <b>Simpan &amp; publikasikan</b>.'));
+    var ov=document.createElement('div');ov.className='overview';
+    [['experience','Pengalaman'],['works','Karya'],['skills','Kelompok keahlian'],['orgs','Kegiatan']].forEach(function(o){var d=document.createElement('div');d.className='ov';d.innerHTML='<b>'+arr(o[0]).length+'</b><span>'+o[1]+'</span>';d.onclick=function(){show(o[0]==='orgs'?'edu':o[0])};ov.appendChild(d)});
+    c.appendChild(ov);
+    if(!GH.token)c.appendChild(note('<b>Belum terhubung ke GitHub.</b> Anda tetap bisa mengedit dan mengunduh <code>data.json</code>. Supaya tombol Simpan langsung memperbarui website, atur di <a href="#" id="goGh" style="color:#fff">Koneksi GitHub</a>.','warn'));
+    else c.appendChild(note('Terhubung ke <b>'+esc(GH.owner+'/'+GH.repo)+'</b> (cabang '+esc(GH.branch)+'). Setelah dipublikasikan, website biasanya diperbarui dalam 1–2 menit.'));
+    c.appendChild(note('<b>Cara pakai singkat</b><ol><li>Pilih bagian di menu kiri, ubah teks, atau klik <b>+ Tambah</b>.</li><li>Gunakan ↑ ↓ untuk mengatur urutan, ⧉ untuk menduplikat, ✕ untuk menghapus.</li><li>Klik <b>Pratinjau</b> untuk melihat hasil sebelum dipublikasikan.</li><li>Klik <b>Simpan &amp; publikasikan</b>.</li></ol>'));
+    var g=$('goGh');if(g)g.onclick=function(e){e.preventDefault();show('github')};
+  }
+  if(id==='profile'){
+    c.appendChild(secH('Profil & kontak','Data dasar yang dipakai di seluruh website.'));
+    D.profile=D.profile||{};D.contact=D.contact||{};
+    c.appendChild(panel('Identitas',D.profile,[{k:'name',l:'Nama lengkap'},{k:'nick',l:'Nama logo',ph:'aufst'},{k:'location',l:'Lokasi'},{k:'theme',l:'Tema bawaan website',t:'select',opts:[['dark','Gelap'],['light','Terang'],['paper','Kertas']],hint:'Dipakai saat pengunjung belum memilih tema sendiri.'},{k:'photo',l:'Foto utama (PNG/WebP tanpa latar paling bagus)',t:'file',fixed:null,dir:'img/',accept:'image/*',tall:1,keep:1,full:1}]));
+    if(LANG==='en')c.appendChild(note('Profil, kontak, dan file berlaku untuk <b>kedua bahasa</b>. Hanya bagian "Ajakan kontak" yang khusus bahasa Inggris.'));
+    c.appendChild(panel('Kontak',D.profile,[{k:'email',l:'Email',t:'email'},{k:'whatsapp',l:'WhatsApp',ph:'628…',hint:'Angka saja dengan kode negara, contoh 6285155422129. Kosongkan untuk menyembunyikan.'},{k:'phone',l:'Telepon (tampil di CV)',ph:'+62 …'},{k:'linkedin',l:'LinkedIn',t:'url'}]));
+    var cvx=document.createElement('div');cvx.className='note';cvx.style.margin='16px 0 0';cvx.innerHTML='CV dibuat otomatis dari isi dashboard ini. Buka <a href="../cv/" target="_blank" rel="noopener" style="color:#fff">halaman CV</a> (setelah dipublikasikan), klik <b>Cetak / Simpan PDF</b>, lalu unggah PDF-nya di sini supaya tombol Unduh CV ikut terbaru.';
+    c.appendChild(panel('File CV',D.profile,[{k:'hide_cv',l:'Sembunyikan tombol Unduh CV di website',t:'check',full:1,hint:'Tombol di menu, ikon unduh, dan tombol di bagian Kontak akan hilang. File CV tetap tersimpan.'},{k:'cv',l:'CV bahasa Indonesia (PDF)',t:'file',fixed:'CV_Khaerul_Mahruf.pdf',accept:'application/pdf'},{k:'cv_en',l:'CV bahasa Inggris (PDF)',t:'file',fixed:'CV_Khaerul_Mahruf_EN.pdf',accept:'application/pdf'}],cvx));
+    c.appendChild(panel('Formulir kontak & statistik',D.profile,[{k:'formspree',l:'Endpoint Formspree (opsional)',ph:'https://formspree.io/f/xxxxxxx',full:1,hint:'Daftar gratis di formspree.io, buat form, lalu tempel alamat endpoint-nya. Jika kosong, formulir membuka aplikasi email pengunjung.'},{k:'goatcounter',l:'Kode GoatCounter (opsional)',ph:'aufst',full:1,hint:'Daftar gratis di goatcounter.com, misalnya kode "aufst" untuk aufst.goatcounter.com. Statistiknya tanpa cookie dan ramah privasi.'}]));
+    c.appendChild(panel('Ajakan kontak (bagian bawah)',D.contact,[{k:'headline',l:'Judul',t:'rich',full:1},{k:'text',l:'Teks',t:'area',full:1}]));
+  }
+  if(id==='hero'){
+    c.appendChild(secH('Bagian atas (hero)','Bagian pertama yang dilihat pengunjung.'));
+    D.hero=D.hero||{};
+    c.appendChild(panel('Judul utama',D.hero,[{k:'hello',l:'Sapaan (tulisan tangan)'},{k:'headline',l:'Judul besar',t:'rich',full:1},{k:'intro',l:'Paragraf pembuka',t:'area',full:1}]));
+    c.appendChild(panel('Kolom kanan',D.hero,[{k:'about',l:'Teks "Tentang saya"',t:'area',full:1},{k:'works',l:'Teks "Karya saya"',t:'area',full:1}]));
+  }
+  if(id==='about'){
+    c.appendChild(secH('Tentang & angka'));
+    D.about=D.about||{};
+    c.appendChild(panel('Tentang saya',D.about,[{k:'headline',l:'Judul',t:'rich',full:1},{k:'lead',l:'Paragraf',t:'area',full:1}]));
+    var p=document.createElement('div');p.className='panel';p.innerHTML='<h3>Angka (idealnya 4)</h3>';p.appendChild(listEditor('stats'));c.appendChild(p);
+  }
+  if(LISTS[id]&&['experience','works','skills'].indexOf(id)>=0){
+    var sub={experience:'Urutan di sini = urutan di website. Pengalaman baru otomatis ditaruh paling atas.',works:'Tambahkan screenshot asli agar karya lebih meyakinkan bagi perekrut.',skills:'Setiap kelompok tampil sebagai deretan label.'}[id];
+    c.appendChild(secH(LISTS[id].label,sub));c.appendChild(listEditor(id));
+    if(id==='skills'){var pp=panel('Bahasa',D,[{k:'languages',l:'Baris bahasa',full:1}]);pp.style.marginTop='18px';c.appendChild(pp)}
+  }
+  if(id==='edu'){
+    c.appendChild(secH('Pendidikan & organisasi'));
+    ['education','certs','orgs'].forEach(function(n){var p=document.createElement('div');p.className='panel';p.innerHTML='<h3>'+LISTS[n].label+'</h3>';p.appendChild(listEditor(n));c.appendChild(p)});
+  }
+  if(id==='seo'){
+    c.appendChild(secH('SEO','Teks untuk Google dan pratinjau saat tautan dibagikan.'));D.meta=D.meta||{};
+    c.appendChild(panel('',D.meta,[{k:'title',l:'Judul halaman',full:1},{k:'description',l:'Deskripsi',t:'area',full:1,hint:'Idealnya 120–160 karakter.'},{k:'url',l:'Alamat website',t:'url'}]));
+  }
+  if(id==='github')ghPage(c);
+}
+function nav(){
+  var n=$('nav');n.innerHTML='';
+  PAGES.forEach(function(p){var b=document.createElement('button');b.className=cur===p.id?'on':'';
+    var cnt=p.list?'<span class="n">'+arr(p.id).length+'</span>':p.id==='github'?'<span class="n">'+(GH.token?'●':'○')+'</span>':'';
+    b.innerHTML='<i></i>'+esc(p.l)+cnt;b.onclick=function(){show(p.id)};n.appendChild(b)});
+}
+
+/* ---------- GitHub ---------- */
+function ghPage(c){
+  c.appendChild(secH('Koneksi GitHub','Supaya tombol Simpan langsung memperbarui repo GitHub Pages Anda.'));
+  c.appendChild(note('<b>Membuat token (sekali saja)</b><ol><li>Buka GitHub → Settings → Developer settings → <b>Fine-grained tokens</b> → Generate new token.</li><li>Repository access: <b>Only select repositories</b>, pilih repo website ini saja.</li><li>Permissions → Repository → <b>Contents: Read and write</b>. Selain itu biarkan.</li><li>Atur masa berlaku (misalnya 90 hari), lalu salin token dan tempel di bawah.</li></ol>'));
+  c.appendChild(note('Token hanya disimpan di browser ini dan dikirim langsung ke GitHub. Jangan pakai fitur "Ingat token" di komputer umum atau komputer kantor bersama.','warn'));
+  var o={owner:GH.owner,repo:GH.repo,branch:GH.branch||'main',token:GH.token,remember:GH.remember};
+  var p=panel('Pengaturan repo',o,[{k:'owner',l:'Username / organisasi GitHub',ph:'aufst',nomark:1},{k:'repo',l:'Nama repo',ph:'aufst.my.id',nomark:1},{k:'branch',l:'Cabang',ph:'main',nomark:1},{k:'token',l:'Token',t:'password',nomark:1,ph:'github_pat_…'},{k:'remember',l:'Ingat token di browser ini',t:'check',nomark:1}]);
+  var bt=document.createElement('div');bt.style.cssText='display:flex;gap:10px;margin-top:18px;flex-wrap:wrap';
+  bt.innerHTML='<button class="btn p" id="ghSave">Simpan pengaturan &amp; tes koneksi</button><button class="btn" id="ghLoad">Muat data terbaru dari GitHub</button><button class="btn d" id="ghOut">Putuskan</button>';
+  p.appendChild(bt);c.appendChild(p);
+  $('ghSave').onclick=function(){
+    GH={owner:(o.owner||'').trim(),repo:(o.repo||'').trim(),branch:(o.branch||'main').trim(),token:(o.token||'').trim(),remember:!!o.remember};saveGH();
+    if(!GH.token){toast('Token kosong.','bad');return}
+    api('GET','').then(function(r){toast('Terhubung ke '+r.full_name+(r.permissions&&r.permissions.push===false?' (tanpa izin tulis!)':'')+'.');nav()}).catch(function(e){toast('Gagal terhubung: '+e.message,'bad')});
+  };
+  $('ghLoad').onclick=function(){if(dirty&&!confirm('Draf yang belum dipublikasikan akan diganti. Lanjutkan?'))return;pullGH(true)};
+  $('ghOut').onclick=function(){GH.token='';GH.remember=false;saveGH();toast('Token dihapus dari browser ini.','info');show('github')};
+}
+function saveGH(){var meta={owner:GH.owner,repo:GH.repo,branch:GH.branch,remember:GH.remember};store('aufst_gh',meta);
+  try{if(GH.remember){localStorage.setItem('aufst_tk',GH.token);sessionStorage.removeItem('aufst_tk')}else{sessionStorage.setItem('aufst_tk',GH.token);localStorage.removeItem('aufst_tk')}}catch(e){}}
+function api(method,path,body){
+  if(!GH.owner||!GH.repo||!GH.token)return Promise.reject(new Error('Koneksi GitHub belum diatur'));
+  var url='https://api.github.com/repos/'+encodeURIComponent(GH.owner)+'/'+encodeURIComponent(GH.repo)+(path?'/contents/'+path.split('/').map(encodeURIComponent).join('/'):'');
+  if(method==='GET'&&path)url+='?ref='+encodeURIComponent(GH.branch)+'&t='+Date.now();
+  return fetch(url,{method:method,headers:{'Authorization':'Bearer '+GH.token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},body:body?JSON.stringify(body):undefined})
+   .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok){var m=j.message||('HTTP '+r.status);if(r.status===401)m='Token tidak valid atau kedaluwarsa';if(r.status===404)m='Repo/file tidak ditemukan atau token tidak punya akses';throw Object.assign(new Error(m),{status:r.status})}return j})});
+}
+function b64u(s){return btoa(unescape(encodeURIComponent(s)))}
+function ub64(s){return decodeURIComponent(escape(atob(s.replace(/\n/g,''))))}
+function putFile(path,b64,msg){
+  return api('GET',path).then(function(j){return j.sha},function(e){if(e.status===404)return null;throw e})
+   .then(function(sha){var body={message:msg,content:b64,branch:GH.branch};if(sha)body.sha=sha;return api('PUT',path,body)});
+}
+function pullGH(force){
+  return api('GET','data.json').then(function(j){ROOT=JSON.parse(ub64(j.content));useLang(LANG);store('aufst_draft',plain());clean();show(cur);if(force)toast('Data terbaru dimuat dari GitHub.')})
+   .catch(function(e){toast('Gagal memuat dari GitHub: '+e.message,'bad')});
+}
+
+/* ---------- aksi atas ---------- */
+$('btnPrev').onclick=function(){store('aufst_draft',plain());window.open('../index.html?preview=1&lang='+LANG,'aufst_preview')};
+document.querySelectorAll('#langSw button').forEach(function(b){b.onclick=function(){useLang(b.dataset.l);openIdx={};show(cur)}});
+$('btnExport').onclick=function(){var b=new Blob([JSON.stringify(plain(),null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='data.json';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)};
+$('imp').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var j=JSON.parse(r.result);if(!j.profile)throw 0;ROOT=j;useLang(LANG);mark();show(cur);toast('data.json diimpor.')}catch(e){toast('File bukan data.json yang valid.','bad')}};r.readAsText(f);this.value=''};
+$('btnSave').onclick=function(){
+  if(!GH.token){toast('Belum terhubung ke GitHub, jadi data.json diunduh. Unggah file itu ke repo secara manual.','info');$('btnExport').click();
+    if(Object.keys(pending).length)toast('Catatan: file gambar/CV baru hanya bisa diunggah otomatis lewat koneksi GitHub.','bad');return}
+  var btn=this;btn.disabled=true;btn.textContent='Menyimpan…';
+  var js=JSON.stringify(plain()),paths=Object.keys(pending).filter(function(p){return js.indexOf(JSON.stringify(p))>=0});
+  var chain=Promise.resolve();
+  paths.forEach(function(p){chain=chain.then(function(){return putFile(p,pending[p].b64,'Unggah '+p+' via dashboard')}).then(function(){delete pending[p]})});
+  chain.then(function(){return putFile('data.json',b64u(JSON.stringify(plain(),null,2)+'\n'),'Perbarui isi website via dashboard')})
+   .then(function(){clean();store('aufst_draft',plain());toast('Dipublikasikan! Website diperbarui dalam 1–2 menit.');show(cur)})
+   .catch(function(e){toast('Gagal menyimpan: '+e.message,'bad')})
+   .then(function(){btn.disabled=false;btn.innerHTML='💾 Simpan &amp; publikasikan'});
+};
+$('menuBtn').onclick=function(){$('side').classList.toggle('show')};
+window.addEventListener('beforeunload',function(e){if(dirty){e.preventDefault();e.returnValue=''}});
+document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();$('btnSave').click()}});
+
+/* ---------- mulai ---------- */
+var gm=load('aufst_gh')||{};
+var tk='';try{tk=sessionStorage.getItem('aufst_tk')||localStorage.getItem('aufst_tk')||''}catch(e){}
+GH={owner:gm.owner||'',repo:gm.repo||'',branch:gm.branch||'main',token:tk,remember:!!gm.remember};
+var draft=load('aufst_draft');
+function start(base){ROOT=draft||base;var al='id';try{al=localStorage.getItem('aufst_admin_lang')||'id'}catch(x){}useLang(al);if(draft&&JSON.stringify(draft)!==JSON.stringify(base)){mark();toast('Melanjutkan draf terakhir yang belum dipublikasikan.','info')}else clean();show('home')}
+if(GH.token)api('GET','data.json').then(function(j){start(JSON.parse(ub64(j.content)))},function(){fallback()});
+else fallback();
+function fallback(){if(location.protocol==='file:'){start(clone(DEF));return}
+  fetch('../data.json?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(start,function(){start(clone(DEF))})}
+})();
+</script>
+</body>
+</html>
