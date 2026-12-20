@@ -18,7 +18,9 @@
     "formspree": "",
     "goatcounter": "",
     "theme": "dark",
-    "hide_cv": false
+    "hide_cv": false,
+    "photo_light": "foto-navy.webp",
+    "photo_paper": "foto-brown.webp"
   },
   "hero": {
     "hello": "Halo, saya Khaerul Mahruf",
