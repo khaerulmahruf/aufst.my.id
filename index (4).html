@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta name="author" content="Khaerul Mahruf"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dasar-Dasar Fotografi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px 30px;
+        }
+        
+        .intro-box {
+            background: #f8f9fa;
+            padding: 25px;
+            border-left: 4px solid #667eea;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+        
+        .section {
+            margin-bottom: 35px;
+        }
+        
+        .section h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+        
+        .section h3 {
+            color: #764ba2;
+            font-size: 1.3em;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .content ul, .content ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .content li {
+            margin-bottom: 8px;
+        }
+        
+        .formula-box {
+            background: #f0f4ff;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 2px solid #667eea;
+            text-align: center;
+        }
+        
+        .formula-box h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .formula-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+        }
+        
+        .formula-item {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #667eea;
+            text-align: center;
+            font-weight: 600;
+            color: #764ba2;
+        }
+        
+        .tip-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .tip-box strong {
+            color: #856404;
+        }
+        
+        .highlight {
+            background: #ffeaa7;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+        
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        
+        table th {
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .composition-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .comp-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        
+        .comp-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .exposure-triangle {
+            background: #f0f4ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        footer {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #ddd;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            .content {
+                padding: 20px 15px;
+            }
+            
+            .formula-items {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📸 DASAR-DASAR FOTOGRAFI</h1>
+            <p>Panduan Lengkap Fotografi Pemula</p>
+        </header>
+        
+        <div class="content">
+            <div class="intro-box">
+                <h3>Apa itu Fotografi?</h3>
+                <p>Fotografi secara definisi adalah <span class="highlight">melukis dengan cahaya</span>. Tanpa cahaya, tidak ada aktivitas fotografi. Istilah lain untuk fotografi adalah <span class="highlight">"seni melihat"</span> - seni mengamati dan menangkap momen dengan perspektif visual yang unik.</p>
+            </div>
+            
+            <!-- Section 1: Basic Formula -->
+            <div class="section">
+                <h2>1. Rumus Dasar Fotografi</h2>
+                <p>Setiap foto yang baik dibangun atas 4 elemen fundamental:</p>
+                
+                <div class="formula-box">
+                    <h3>4 Pilar Fotografi</h3>
+                    <div class="formula-items">
+                        <div class="formula-item">Composition<br>(Komposisi)</div>
+                        <div class="formula-item">Exposure<br>(Pencahayaan)</div>
+                        <div class="formula-item">Lens<br>(Lensa)</div>
+                        <div class="formula-item">Light<br>(Cahaya)</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 2: 6 Hal Penting -->
+            <div class="section">
+                <h2>2. 6 Hal yang Harus Diperhatikan</h2>
+                <ol>
+                    <li><strong>Kenali Alat Fotografi</strong> - Pahami fitur dan fungsi kamera Anda</li>
+                    <li><strong>Cara Memegang Kamera</strong> - Posisi yang tepat untuk hasil foto stabil</li>
+                    <li><strong>Komposisi</strong> - Penempatan elemen dalam frame</li>
+                    <li><strong>Variasi Gambar</strong> - Eksperimen dengan sudut dan perspektif berbeda</li>
+                    <li><strong>Bercerita</strong> - Setiap foto harus menceritakan sesuatu</li>
+                    <li><strong>Mood Gambar</strong> - Emosi dan perasaan yang ingin dikomunikasikan</li>
+                </ol>
+            </div>
+            
+            <!-- Section 3: Composition -->
+            <div class="section">
+                <h2>3. Komposisi (Composition)</h2>
+                
+                <h3>Aturan 1/3 (Rule of Third)</h3>
+                <p>Menempatkan subjek foto tidak pada bagian tengah bidang, melainkan pada garis-garis pembagi imajiner yang membagi frame menjadi 9 bagian. Hal ini menciptakan ketegangan visual yang menarik.</p>
+                <div class="tip-box">
+                    <strong>💡 Catatan:</strong> Aturan 1/3 adalah pedoman, bukan hukum. Kadang melanggar aturan ini dapat menciptakan efek yang lebih menarik!
+                </div>
+                
+                <h3>Get Closer</h3>
+                <p>Mendekat kepada subjek foto adalah teknik penting. <span class="highlight">Foto yang baik terdiri dari subjek, konteks, dan tidak ada yang lainnya.</span></p>
+                <ul>
+                    <li>Zoom in pada elemen penting</li>
+                    <li>Crop secara ketat (tight crop)</li>
+                    <li>Eliminasi distraksi di background</li>
+                </ul>
+                
+                <h3>Perhatikan Garis, Diagonal, Ritme & Bingkai</h3>
+                <p>Gunakan elemen visual ini untuk memandu mata viewer:</p>
+                <div class="composition-grid">
+                    <div class="comp-card">
+                        <h4>Garis Horizontal</h4>
+                        <p>Menciptakan ketenangan dan stabilitas</p>
+                    </div>
+                    <div class="comp-card">
+                        <h4>Garis Vertikal</h4>
+                        <p>Memberikan kekuatan dan ketinggian</p>
+                    </div>
+                    <div class="comp-card">
+                        <h4>Garis Diagonal</h4>
+                        <p>Menciptakan gerakan dan dinamika</p>
+                    </div>
+                    <div class="comp-card">
+                        <h4>Frame dalam Frame</h4>
+                        <p>Mengarahkan perhatian ke subjek utama</p>
+                    </div>
+                </div>
+                
+                <h3>Angle Pemotretan Dramatis</h3>
+                <ul>
+                    <li>Low angle (sudut rendah) - Membuat subjek terlihat dominan</li>
+                    <li>High angle (sudut tinggi) - Memberikan perspektif berbeda</li>
+                    <li>Eye level (tingkat mata) - Natural dan relatable</li>
+                    <li>Dutch angle (sudut miring) - Dinamis dan energik</li>
+                </ul>
+            </div>
+            
+            <!-- Section 4: Exposure -->
+            <div class="section">
+                <h2>4. Pencahayaan & Eksposur (Exposure)</h2>
+                
+                <div class="exposure-triangle">
+                    <h3>Segitiga Eksposur</h3>
+                    <p>Exposure diatur melalui 3 elemen: Aperture, Shutter Speed, dan ISO</p>
+                </div>
+                
+                <h3>Aperture (Diafragma)</h3>
+                <p><span class="highlight">Aperture</span> mengontrol ukuran pembukaan lensa dan kedalaman bidang fokus (depth of field):</p>
+                <ul>
+                    <li><strong>F-stop kecil (f/1.8 - f/2.8)</strong> = Bukaan besar = Kedalaman bidang dangkal = Background blur (bokeh)</li>
+                    <li><strong>F-stop besar (f/16 - f/22)</strong> = Bukaan kecil = Kedalaman bidang dalam = Fokus merata</li>
+                </ul>
+                <p><strong>Ruang Tajam (Depth of Field):</strong> Area dalam foto yang fokus sharp</p>
+                
+                <h3>Shutter Speed (Kecepatan Rana)</h3>
+                <p>Mengontrol lamanya sensor menerima cahaya:</p>
+                <ul>
+                    <li><strong>Kecepatan Cepat (1/1000 - 1/250)</strong> = Membekukan gerakan, ideal untuk action</li>
+                    <li><strong>Kecepatan Sedang (1/125 - 1/30)</strong> = Penggunaan umum, handheld</li>
+                    <li><strong>Kecepatan Lambat (1/15 - 1 detik)</strong> = Menangkap gerakan blur, perlu tripod</li>
+                </ul>
+                
+                <h3>Panning Technique</h3>
+                <p>Teknik panning menggunakan kecepatan rendah sambil mengikuti gerak subjek, menciptakan efek subjek tajam dengan background blur.</p>
+                
+                <h3>ISO (Sensitivitas Cahaya)</h3>
+                <p>Mengontrol sensitivitas sensor terhadap cahaya. Nilai ISO: 25, 50, 100, 200, 400, 800, 1600, 3200, hingga 110.000+</p>
+                
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Kondisi Cahaya</th>
+                                <th>ISO yang Disarankan</th>
+                                <th>Keterangan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Luar ruangan, cerah</td>
+                                <td>100-200</td>
+                                <td>Cahaya melimpah, ISO rendah untuk kualitas terbaik</td>
+                            </tr>
+                            <tr>
+                                <td>Langit mendung, indoor</td>
+                                <td>400-800</td>
+                                <td>Cahaya sedang, ISO menengah</td>
+                            </tr>
+                            <tr>
+                                <td>Malam hari, indoor redup</td>
+                                <td>1600+</td>
+                                <td>Cahaya rendah, ISO tinggi diperlukan</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="tip-box">
+                    <strong>💡 Pro Tip:</strong> Gunakan tripod jika ingin menggunakan ISO rendah dalam kondisi cahaya redup. Ini akan menghasilkan foto dengan noise lebih sedikit dan kualitas lebih baik.
+                </div>
+            </div>
+            
+            <!-- Section 5: Lens -->
+            <div class="section">
+                <h2>5. Lensa (Lens)</h2>
+                <p>Setiap jenis lensa memiliki karakteristik dan kegunaan berbeda:</p>
+                
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Jenis Lensa</th>
+                                <th>Focal Length</th>
+                                <th>Karakteristik</th>
+                                <th>Kegunaan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Wide</strong></td>
+                                <td>16-35mm</td>
+                                <td>Sudut pandang luas, distorsi tepi</td>
+                                <td>Landscape, arsitektur, latar dalam/bidang luas</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Normal</strong></td>
+                                <td>50mm</td>
+                                <td>Sudut pandang sesuai mata manusia</td>
+                                <td>Street photography, portrait, general purpose</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tele</strong></td>
+                                <td>70-200mm</td>
+                                <td>Mendekatkan subjek jauh, background blur</td>
+                                <td>Portrait, wildlife, sports, kompresikan perspektif</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Zoom</strong></td>
+                                <td>24-70mm, dll</td>
+                                <td>Sudut pandang dapat diubah</td>
+                                <td>Versatile untuk berbagai situasi</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Section 6: Light -->
+            <div class="section">
+                <h2>6. Cahaya (Light)</h2>
+                <p>Pemahaman tentang karakteristik cahaya adalah kunci fotografi yang baik.</p>
+                
+                <h3>8 Jenis Cahaya</h3>
+                <ol>
+                    <li><strong>Side Light</strong> - Cahaya datang dari samping, menciptakan tekstur dan dimensi</li>
+                    <li><strong>Backlight</strong> - Cahaya datang dari belakang subjek, menciptakan siluet atau rim</li>
+                    <li><strong>Rim Light</strong> - Cahaya yang memberikan outline pada subjek, memisahkan dari background</li>
+                    <li><strong>Ambient Light</strong> - Cahaya sekitar yang tidak langsung menerangi subjek</li>
+                    <li><strong>Diffused Light</strong> - Cahaya yang tersaring melalui medium tertentu (awan, cahaya halus)</li>
+                    <li><strong>Bounce Light</strong> - Cahaya yang dipantulkan untuk melembutkan bayangan keras</li>
+                    <li><strong>Artificial Light</strong> - Cahaya buatan seperti flash, lampu studio, lampu street</li>
+                    <li><strong>Natural Light</strong> - Cahaya dari matahari, paling natural dan mudah digunakan</li>
+                </ol>
+                
+                <h3>Cahaya Menciptakan Mood</h3>
+                <p>Karakter cahaya mempengaruhi emosi dan suasana foto:</p>
+                <div class="composition-grid">
+                    <div class="comp-card">
+                        <h4>Cahaya Hangat</h4>
+                        <p>Golden hour - Nyaman, romantis, nostalgia</p>
+                    </div>
+                    <div class="comp-card">
+                        <h4>Cahaya Keras</h4>
+                        <p>Siang hari - Dramatis, kontras tinggi, energik</p>
+                    </div>
+                    <div class="comp-card">
+                        <h4>Cahaya Lembut</h4>
+                        <p>Awan, interior - Menenangkan, intimate, elegant</p>
+                    </div>
+                    <div class="comp-card">
+                        <h4>Cahaya Biru</h4>
+                        <p>Blue hour - Misterius, modern, melankolis</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 7: Practical Tips -->
+            <div class="section">
+                <h2>7. Tips Praktis</h2>
+                <ul>
+                    <li>✅ Pelajari cara memegang kamera dengan benar untuk hasil yang stabil</li>
+                    <li>✅ Eksperimen dengan berbagai komposisi di satu lokasi</li>
+                    <li>✅ Pelajari cahaya di sekitar Anda sebelum ambil foto</li>
+                    <li>✅ Manfaatkan golden hour (sunrise/sunset) untuk hasil terbaik</li>
+                    <li>✅ Mulai dengan aturan fotografi, kemudian pelajari kapan harus melanggarnya</li>
+                    <li>✅ Lihat karya fotografer lain untuk inspirasi dan belajar</li>
+                    <li>✅ Praktik, praktik, praktik - semakin banyak shooting, semakin baik</li>
+                    <li>✅ Pahami keterbatasan peralatan Anda sebelum menyalahkan kamera</li>
+                </ul>
+            </div>
+        </div>
+        
+        <footer>
+            <p>📚 Materi Dasar Fotografi | Berdasarkan Presentation Dasar Fotografi</p>
+            <p style="font-size: 0.9em; margin-top: 10px;">Dibuat untuk pembelajaran fotografi pemula</p>
+        </footer>
+    </div>
+<div id="aufst-bar" style="position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:2147483000;display:flex;align-items:center;gap:10px;max-width:calc(100% - 24px);background:#14171E;color:#F3F1EC;font:600 13px/1.35 Inter,Segoe UI,system-ui,sans-serif;padding:8px 8px 8px 14px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12)"><a href="/#karya" style="color:#F3F1EC;text-decoration:none;white-space:nowrap">← <b style="color:#FF8A2B">aufst</b>.my.id</a><span style="opacity:.75;font-weight:500;font-size:12px">Materi Dasar-Dasar Fotografi</span><button onclick="this.parentNode.remove()" aria-label="Tutup" style="border:0;background:rgba(255,255,255,.12);color:#fff;width:26px;height:26px;border-radius:50%;cursor:pointer;flex:none">✕</button></div></body>
+</html>

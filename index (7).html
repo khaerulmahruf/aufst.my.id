@@ -1,0 +1,557 @@
+<!doctype html><html><head><meta name="author" content="Khaerul Mahruf"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="robots" content="noindex"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Prime Medika Indonesia</title>
+<meta name="claude:search" content="Situs perusahaan Prime Medika Indonesia, penyedia sewa, jual beli, dan perbaikan alat kesehatan serta informasi kesehatan. Pengunjung melihat layanan dan katalog alat, memfilter sewa atau jual, lalu menanyakan ketersediaan lewat WhatsApp. Tampilan bersih bernuansa biru dan hijau sesuai logo. Mirip situs toko alat kesehatan dan penyewaan alat medis rumah.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Prime Medika Indonesia: sewa, jual beli, dan perbaikan alat kesehatan, serta informasi kesehatan.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: header sticky, hero dengan kartu "Tanya cepat", lalu layanan, katalog (filter), perbaikan, informasi, FAQ, kontak. */
+:root {
+  --bg: #F5F8FC;
+  --surface: #FFFFFF;
+  --surface-2: #EDF3FA;
+  --ink: #0E1D33;
+  --muted: #53647B;
+  --line: #D9E3EF;
+  --blue: #0B5CC4;
+  --blue-text: #0B5CC4;
+  --green-text: #1C7A2B;
+  --red: #D92D2D;
+  --tint-blue: #E5F0FC;
+  --tint-green: #E3F4E2;
+  --btn: #0B5CC4;
+  --btn-hover: #084A9E;
+  --on-btn: #FFFFFF;
+  --cross-blue: rgba(11, 92, 196, .10);
+  --cross-green: rgba(47, 158, 47, .13);
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0A1422; --surface: #111E32; --surface-2: #16263E; --ink: #E9F0FA; --muted: #9AAEC7;
+    --line: #243652; --blue-text: #6AAEFF; --green-text: #7BD36C; --red: #FF7373;
+    --tint-blue: #14284A; --tint-green: #14301F; --btn: #2B74D9; --btn-hover: #4388EC;
+    --cross-blue: rgba(106, 174, 255, .09); --cross-green: rgba(123, 211, 108, .10);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0A1422; --surface: #111E32; --surface-2: #16263E; --ink: #E9F0FA; --muted: #9AAEC7;
+  --line: #243652; --blue-text: #6AAEFF; --green-text: #7BD36C; --red: #FF7373;
+  --tint-blue: #14284A; --tint-green: #14301F; --btn: #2B74D9; --btn-hover: #4388EC;
+  --cross-blue: rgba(106, 174, 255, .09); --cross-green: rgba(123, 211, 108, .10);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: auto; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.12; letter-spacing: -.01em; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: inherit; }
+.wrap { max-width: 1120px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+:focus-visible { outline: 3px solid var(--blue-text); outline-offset: 3px; border-radius: 6px; }
+
+/* Header */
+.site-header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line); }
+.bar { display: flex; align-items: center; gap: 12px 24px; flex-wrap: wrap; padding-block: 10px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; min-width: 0; }
+.logo-chip { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 3px; display: grid; place-items: center; flex: none; }
+.logo-chip img { display: block; width: 42px; height: 42px; }
+.brand-name { font-family: var(--font-display); font-weight: 700; font-size: 1.08rem; line-height: 1.15; }
+.brand-sub { font-size: .75rem; color: var(--muted); }
+.nav { display: flex; gap: 4px; margin-left: auto; }
+.nav a { text-decoration: none; padding: 8px 12px; border-radius: 999px; font-weight: 600; font-size: .92rem; color: var(--muted); white-space: nowrap; }
+.nav a:hover { color: var(--ink); background: var(--surface-2); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 999px; border: 1px solid transparent; font: 700 .95rem/1.2 var(--font-body); text-decoration: none; cursor: pointer; background: var(--btn); color: var(--on-btn); }
+.btn:hover { background: var(--btn-hover); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn.ghost:hover { background: var(--surface-2); }
+.btn.small { padding: 9px 14px; font-size: .86rem; }
+@media (max-width: 860px) {
+  .nav { order: 3; width: 100%; margin-left: 0; overflow-x: auto; padding-bottom: 4px; }
+  .bar .btn { margin-left: auto; }
+}
+
+/* Hero */
+.hero { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--tint-blue), var(--bg)); border-bottom: 1px solid var(--line); }
+.hero .cross { position: absolute; right: -90px; top: -60px; width: 420px; height: 420px; pointer-events: none; }
+.hero .cross i { position: absolute; border-radius: 40px; }
+.hero .cross i:nth-child(1) { left: 140px; top: 0; width: 140px; height: 280px; background: var(--cross-blue); }
+.hero .cross i:nth-child(2) { left: 0; top: 140px; width: 280px; height: 140px; background: var(--cross-blue); }
+.hero .cross i:nth-child(3) { left: 140px; top: 200px; width: 140px; height: 220px; background: var(--cross-green); }
+.hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 40px; align-items: center; padding-block: 56px 64px; }
+.eyebrow { display: inline-flex; gap: 10px; align-items: center; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--blue-text); }
+.eyebrow b { display: inline-block; width: 22px; height: 3px; border-radius: 2px; background: var(--red); }
+.hero h1 { font-size: clamp(2.1rem, 5.2vw, 3.6rem); margin-top: 14px; }
+.hero h1 em { font-style: normal; color: var(--blue-text); }
+.lede { margin-top: 18px; max-width: 54ch; color: var(--muted); font-size: 1.06rem; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.pill { padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: .85rem; font-weight: 600; }
+@media (max-width: 860px) { .hero-grid { grid-template-columns: minmax(0, 1fr); padding-block: 36px 44px; } }
+
+/* Quick ask card */
+.ask { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px; box-shadow: 0 10px 30px rgba(11, 40, 90, .08); }
+.ask h2 { font-size: 1.3rem; }
+.ask > p { color: var(--muted); font-size: .92rem; margin-top: 6px; }
+.field { display: grid; gap: 6px; margin-top: 14px; min-width: 0; }
+.field label { font-size: .82rem; font-weight: 700; }
+.field input, .field select, .field textarea { width: 100%; min-width: 0; font: inherit; font-size: .95rem; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.field textarea { resize: vertical; min-height: 70px; }
+.row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 460px) { .row2 { grid-template-columns: minmax(0, 1fr); } }
+.ask .btn { width: 100%; margin-top: 18px; }
+.fine { font-size: .78rem; color: var(--muted); margin-top: 10px; }
+
+/* Sections */
+section { padding-block: 72px; scroll-margin-top: 110px; }
+.alt { background: var(--surface); border-block: 1px solid var(--line); }
+.sec-head { max-width: 62ch; }
+.sec-head h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); margin-top: 10px; }
+.sec-head p { color: var(--muted); margin-top: 12px; }
+@media (max-width: 600px) { section { padding-block: 52px; } }
+
+/* Layanan */
+.svc-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 36px; }
+.svc { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+.svc .ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--tint-blue); color: var(--blue-text); }
+.svc:nth-child(2) .ico { background: var(--tint-green); color: var(--green-text); }
+.svc:nth-child(4) .ico { background: var(--tint-green); color: var(--green-text); }
+.svc h3 { font-size: 1.15rem; }
+.svc p { color: var(--muted); font-size: .93rem; }
+.svc a { margin-top: auto; font-weight: 700; font-size: .9rem; color: var(--blue-text); text-decoration: none; }
+.svc a:hover { text-decoration: underline; }
+@media (max-width: 980px) { .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .svc-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Katalog */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.tab { font: 700 .88rem/1 var(--font-body); padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.tab[aria-pressed="true"] { background: var(--btn); color: var(--on-btn); border-color: var(--btn); }
+.cat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+.item { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.item h3 { font-size: 1.08rem; }
+.item p { color: var(--muted); font-size: .9rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: .74rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+.tag.sewa { background: var(--tint-green); color: var(--green-text); }
+.tag.jual { background: var(--tint-blue); color: var(--blue-text); }
+.item .btn { margin-top: auto; align-self: flex-start; }
+.note { margin-top: 20px; font-size: .88rem; color: var(--muted); }
+@media (max-width: 980px) { .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .cat-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Perbaikan */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+@media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.chip { padding: 6px 12px; border-radius: 8px; background: var(--tint-blue); color: var(--blue-text); font-size: .85rem; font-weight: 600; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+.steps li::before { content: counter(s); width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font: 700 1rem var(--font-display); background: var(--btn); color: var(--on-btn); }
+.steps h3 { font-size: 1.02rem; font-family: var(--font-body); font-weight: 700; letter-spacing: 0; }
+.steps p { color: var(--muted); font-size: .9rem; margin-top: 2px; }
+
+/* Informasi + FAQ */
+.acc { display: grid; gap: 12px; margin-top: 32px; }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 0 20px; }
+.alt details { background: var(--bg); }
+summary { cursor: pointer; list-style: none; padding: 18px 0; font-weight: 700; display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--tint-blue); color: var(--blue-text); font-size: 1.2rem; line-height: 1; }
+details[open] summary::after { content: "\2212"; }
+details .body { padding-bottom: 18px; color: var(--muted); font-size: .95rem; max-width: 70ch; }
+details .body ul { margin: 8px 0 0; padding-left: 20px; }
+details .body li + li { margin-top: 4px; }
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; align-items: start; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+.kicker { display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--green-text); margin-bottom: 2px; }
+
+/* Kontak */
+.contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+@media (max-width: 860px) { .contact { grid-template-columns: minmax(0, 1fr); } }
+.cinfo { display: grid; gap: 12px; margin-top: 24px; }
+.crow { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; font-size: .94rem; }
+.crow span:first-child { color: var(--muted); font-weight: 600; }
+.crow b { overflow-wrap: anywhere; user-select: all; }
+.cta-box { background: var(--btn); color: var(--on-btn); border-radius: 20px; padding: 32px; }
+.cta-box h3 { font-size: 1.6rem; }
+.cta-box p { margin-top: 10px; opacity: .92; }
+.cta-box .btn { background: #fff; color: #083F8A; margin-top: 22px; }
+.cta-box .btn:hover { background: #E5F0FC; }
+
+footer { border-top: 1px solid var(--line); padding-block: 28px; background: var(--surface); font-size: .88rem; color: var(--muted); }
+.foot { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; }
+.foot .brand-name { color: var(--ink); }
+</style>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#atas" aria-label="Prime Medika Indonesia, ke atas">
+      <span class="logo-chip"><img class="logo" src="data:image/webp;base64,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" alt="Logo Prime Medika Indonesia" width="42" height="42"></span>
+      <span><span class="brand-name">Prime Medika Indonesia</span><br><span class="brand-sub">Alat &amp; informasi kesehatan</span></span>
+    </a>
+    <nav class="nav" aria-label="Navigasi utama">
+      <a href="#layanan">Layanan</a>
+      <a href="#katalog">Katalog</a>
+      <a href="#perbaikan">Perbaikan</a>
+      <a href="#informasi">Informasi</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+    <a class="btn small" data-wa href="#kontak" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</header>
+
+<main id="atas">
+  <div class="hero">
+    <div class="cross" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><b></b>Sewa · Jual beli · Perbaikan</span>
+        <h1>Alat kesehatan yang <em>siap dipakai</em>, dari sewa sampai servis</h1>
+        <p class="lede">Prime Medika Indonesia melayani sewa, jual beli, dan perbaikan alat kesehatan, serta membagikan informasi kesehatan yang mudah dipahami untuk keluarga dan pendamping pasien.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#tanya">Tanya ketersediaan</a>
+          <a class="btn ghost" href="#katalog">Lihat katalog alat</a>
+        </div>
+        <div class="pills" aria-label="Layanan utama">
+          <span class="pill">Sewa alat</span><span class="pill">Jual beli</span><span class="pill">Perbaikan</span><span class="pill">Informasi kesehatan</span>
+        </div>
+      </div>
+
+      <form class="ask" id="tanya" autocomplete="off">
+        <h2>Tanya cepat</h2>
+        <p>Isi yang Anda butuhkan, lalu lanjutkan percakapan lewat WhatsApp.</p>
+        <div class="field">
+          <label for="f-layanan">Saya ingin</label>
+          <select id="f-layanan">
+            <option>menyewa alat</option>
+            <option>membeli alat</option>
+            <option>menjual alat saya</option>
+            <option>memperbaiki alat</option>
+            <option>bertanya soal informasi kesehatan</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-alat">Nama alat</label>
+          <input id="f-alat" type="text" list="daftar-alat" placeholder="Contoh: kursi roda">
+          <datalist id="daftar-alat"></datalist>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="f-nama">Nama Anda</label>
+            <input id="f-nama" type="text" placeholder="Nama lengkap">
+          </div>
+          <div class="field">
+            <label for="f-ket">Lama sewa / keluhan</label>
+            <input id="f-ket" type="text" placeholder="Contoh: 2 minggu">
+          </div>
+        </div>
+        <a class="btn" id="wa-send" data-wa href="#kontak" target="_blank" rel="noopener">Lanjut ke WhatsApp</a>
+        <p class="fine">Pesan belum terkirim sampai Anda menekan kirim di WhatsApp.</p>
+      </form>
+    </div>
+  </div>
+
+  <section id="layanan">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow"><b></b>Layanan</span>
+        <h2>Empat layanan untuk kebutuhan alat kesehatan Anda</h2>
+        <p>Butuh alat untuk beberapa minggu, ingin memilikinya, atau alat di rumah mulai bermasalah. Semuanya bisa dimulai dari satu percakapan.</p>
+      </div>
+      <div class="svc-grid">
+        <article class="svc">
+          <span class="ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M12 14v3l2 1"/></svg></span>
+          <h3>Sewa alat kesehatan</h3>
+          <p>Sewa harian atau mingguan untuk perawatan pasca rawat, pemulihan, atau kebutuhan sementara, tanpa harus membeli.</p>
+          <a href="#katalog" data-filter="sewa">Lihat alat sewa →</a>
+        </article>
+        <article class="svc">
+          <span class="ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></span>
+          <h3>Jual beli alat</h3>
+          <p>Beli alat kesehatan untuk dipakai sendiri, atau jual alat yang tidak lagi Anda butuhkan.</p>
+          <a href="#katalog" data-filter="jual">Lihat alat dijual →</a>
+        </article>
+        <article class="svc">
+          <span class="ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5 5L3 18l3 3 6.7-6.7a4 4 0 0 0 5-5l-2.4 2.4-2.6-.6-.6-2.6z"/></svg></span>
+          <h3>Perbaikan alat</h3>
+          <p>Periksa dan perbaiki alat yang hasilnya tidak konsisten, mati, atau bagian mekaniknya longgar.</p>
+          <a href="#perbaikan">Cara perbaikan →</a>
+        </article>
+        <article class="svc">
+          <span class="ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 8h6M9 12h4"/></svg></span>
+          <h3>Informasi kesehatan</h3>
+          <p>Panduan singkat memilih, memakai, dan merawat alat kesehatan di rumah.</p>
+          <a href="#informasi">Baca panduan →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="katalog" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow"><b></b>Katalog</span>
+        <h2>Alat yang bisa disewa dan dibeli</h2>
+        <p>Pilih kategori, lalu tanyakan ketersediaan dan harga. Daftar ini contoh alat yang umum dicari, kami bisa membantu mencari alat lain.</p>
+      </div>
+      <div class="tabs" role="group" aria-label="Filter katalog">
+        <button class="tab" type="button" data-f="semua" aria-pressed="true">Semua</button>
+        <button class="tab" type="button" data-f="sewa" aria-pressed="false">Bisa disewa</button>
+        <button class="tab" type="button" data-f="jual" aria-pressed="false">Dijual</button>
+      </div>
+      <div class="cat-grid" id="katalog-grid"></div>
+      <p class="note">Harga dan ketersediaan berbeda untuk tiap alat. Tanyakan lewat WhatsApp untuk informasi terbaru.</p>
+    </div>
+  </section>
+
+  <section id="perbaikan">
+    <div class="wrap split">
+      <div class="sec-head">
+        <span class="eyebrow"><b></b>Perbaikan</span>
+        <h2>Alat bermasalah? Kirim detailnya, kami periksa</h2>
+        <p>Ceritakan jenis alat, merek, dan keluhannya. Dari situ kami bisa menilai apakah alat dapat diperbaiki dan apa yang perlu dilakukan.</p>
+        <div class="chips" aria-label="Contoh alat yang bisa diperiksa">
+          <span class="chip">Tensimeter</span><span class="chip">Nebulizer</span><span class="chip">Oxygen concentrator</span><span class="chip">Kursi roda</span><span class="chip">Tempat tidur pasien</span><span class="chip">Glukometer</span>
+        </div>
+        <p style="margin-top:22px"><a class="btn" data-wa data-msg="memperbaiki alat" href="#kontak" target="_blank" rel="noopener">Ajukan perbaikan</a></p>
+      </div>
+      <ol class="steps">
+        <li><div><h3>Kirim detail alat</h3><p>Jenis, merek, tipe, dan keluhan. Foto atau video singkat sangat membantu.</p></div></li>
+        <li><div><h3>Pemeriksaan dan estimasi</h3><p>Kami cek kondisi alat dan menyampaikan estimasi biaya serta waktu pengerjaan.</p></div></li>
+        <li><div><h3>Perbaikan setelah Anda setuju</h3><p>Pengerjaan dimulai setelah Anda menyetujui estimasi.</p></div></li>
+        <li><div><h3>Uji fungsi dan serah terima</h3><p>Alat diuji sebelum dikembalikan, lengkap dengan penjelasan pemakaian bila perlu.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="informasi" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow"><b></b>Informasi kesehatan</span>
+        <h2>Panduan singkat untuk pemakaian di rumah</h2>
+        <p>Informasi umum untuk membantu Anda memakai alat dengan benar. Tidak menggantikan pemeriksaan atau saran dokter.</p>
+      </div>
+      <div class="acc cols">
+        <details>
+          <summary><span><span class="kicker">Tekanan darah</span><br>Mengukur tekanan darah dengan benar</span></summary>
+          <div class="body"><ul>
+            <li>Duduk tenang dan bersandar sekitar 5 menit sebelum mengukur.</li>
+            <li>Letakkan lengan sejajar dengan jantung, manset menempel di kulit lengan atas.</li>
+            <li>Pilih ukuran manset yang sesuai lingkar lengan.</li>
+            <li>Catat hasil pada jam yang sama setiap hari dan tunjukkan catatannya ke dokter.</li>
+          </ul></div>
+        </details>
+        <details>
+          <summary><span><span class="kicker">Oksigen</span><br>Membaca hasil pulse oximeter</span></summary>
+          <div class="body"><ul>
+            <li>Gunakan pada jari yang hangat, diam, dan tanpa cat kuku.</li>
+            <li>Tunggu angka stabil sebelum dibaca.</li>
+            <li>Kadar oksigen (SpO2) yang sehat umumnya 95% atau lebih.</li>
+            <li>Bila angka rendah disertai sesak, segera hubungi tenaga kesehatan.</li>
+          </ul></div>
+        </details>
+        <details>
+          <summary><span><span class="kicker">Perawatan alat</span><br>Merawat kursi roda dan tempat tidur pasien</span></summary>
+          <div class="body"><ul>
+            <li>Periksa rem, ban, dan baut secara berkala, kencangkan bila longgar.</li>
+            <li>Jangan melebihi batas beban yang tertera pada alat.</li>
+            <li>Bersihkan dengan lap lembap, lalu keringkan agar bagian logam tidak berkarat.</li>
+            <li>Kunci rem setiap kali pasien naik atau turun.</li>
+          </ul></div>
+        </details>
+        <details>
+          <summary><span><span class="kicker">Servis</span><br>Tanda alat perlu diperiksa</span></summary>
+          <div class="body"><ul>
+            <li>Tensimeter atau glukometer memberi angka yang berubah-ubah pada pengukuran berurutan.</li>
+            <li>Nebulizer menghasilkan uap yang jauh lebih lemah dari biasanya.</li>
+            <li>Oxygen concentrator berbunyi alarm, panas berlebih, atau suaranya tidak biasa.</li>
+            <li>Ada retakan, bagian longgar, atau kabel yang rusak. Hentikan pemakaian dan hubungi kami.</li>
+          </ul></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow"><b></b>Pertanyaan umum</span>
+        <h2>Yang sering ditanyakan</h2>
+      </div>
+      <div class="acc">
+        <details>
+          <summary>Bagaimana cara menyewa alat?</summary>
+          <div class="body">Pilih alat di katalog atau isi formulir Tanya cepat. Sebutkan perkiraan lama sewa, lalu kami konfirmasi ketersediaan, biaya, dan cara serah terima lewat WhatsApp.</div>
+        </details>
+        <details>
+          <summary>Apakah oxygen concentrator perlu anjuran dokter?</summary>
+          <div class="body">Pemakaian oksigen sebaiknya sesuai anjuran dokter, termasuk jumlah aliran dan lama pemakaian. Konsultasikan kebutuhan Anda ke dokter sebelum menyewa atau membeli.</div>
+        </details>
+        <details>
+          <summary>Apakah semua merek alat bisa diperbaiki?</summary>
+          <div class="body">Kirim merek dan tipe alat beserta keluhannya. Kami periksa dulu apakah alat tersebut dapat diperbaiki dan menyampaikan hasilnya kepada Anda.</div>
+        </details>
+        <details>
+          <summary>Apakah tersedia pengantaran?</summary>
+          <div class="body">Tanyakan jangkauan dan biaya pengantaran saat menghubungi kami lewat WhatsApp, sebutkan juga alamat atau kecamatan Anda.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontak" class="alt">
+    <div class="wrap contact">
+      <div class="sec-head">
+        <span class="eyebrow"><b></b>Kontak</span>
+        <h2>Hubungi Prime Medika Indonesia</h2>
+        <p>Cara tercepat adalah WhatsApp. Sebutkan alat dan kebutuhan Anda, kami balas secepatnya.</p>
+        <div class="cinfo">
+          <div class="crow"><span>WhatsApp</span><b id="c-wa"></b></div>
+          <div class="crow"><span>Email</span><b id="c-mail"></b></div>
+          <div class="crow"><span>Alamat</span><b id="c-addr"></b></div>
+          <div class="crow"><span>Situs</span><b>primemedikaindonesia.my.id</b></div>
+        </div>
+      </div>
+      <div class="cta-box">
+        <h3>Butuh alat sekarang?</h3>
+        <p>Kirim nama alat dan lama pemakaian. Kami bantu cek ketersediaan dan langkah selanjutnya.</p>
+        <a class="btn" data-wa href="#kontak" target="_blank" rel="noopener">Chat lewat WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#atas">
+      <span class="logo-chip"><img class="logo" alt="" width="42" height="42"></span>
+      <span class="brand-name">Prime Medika Indonesia</span>
+    </a>
+    <span>© <span id="yr">2026</span> Prime Medika Indonesia · primemedikaindonesia.my.id</span>
+  </div>
+</footer>
+
+<script>
+/* Ganti nilai di bawah dengan data kontak asli perusahaan. */
+var CONFIG = {
+  wa: "6281200000000",              // format internasional tanpa + dan spasi
+  waDisplay: "0812-0000-0000",
+  email: "halo@primemedikaindonesia.my.id",
+  address: "Alamat kantor akan ditambahkan"
+};
+
+var ITEMS = [
+  { n: "Kursi roda", d: "Lipat dan ringan untuk mobilitas pasien pasca rawat atau lansia.", t: ["sewa", "jual"] },
+  { n: "Tempat tidur pasien", d: "Sandaran dapat diatur dan dilengkapi pagar pengaman, manual atau elektrik.", t: ["sewa", "jual"] },
+  { n: "Oxygen concentrator", d: "Pasokan oksigen di rumah, dipakai sesuai anjuran dokter.", t: ["sewa", "jual"] },
+  { n: "Tabung oksigen dan regulator", d: "Cadangan oksigen portabel lengkap dengan regulator.", t: ["sewa", "jual"] },
+  { n: "Kasur anti dekubitus", d: "Membantu mengurangi tekanan pada pasien yang banyak berbaring.", t: ["sewa", "jual"] },
+  { n: "Walker dan tongkat", d: "Alat bantu jalan untuk latihan dan pemulihan.", t: ["sewa", "jual"] },
+  { n: "Suction pump", d: "Penyedot lendir untuk perawatan pasien di rumah.", t: ["sewa"] },
+  { n: "Nebulizer", d: "Terapi uap untuk keluhan pernapasan sesuai anjuran dokter.", t: ["jual", "sewa"] },
+  { n: "Tensimeter digital", d: "Ukur tekanan darah di rumah dengan manset lengan atas.", t: ["jual"] },
+  { n: "Pulse oximeter", d: "Memantau kadar oksigen dan denyut nadi lewat ujung jari.", t: ["jual"] },
+  { n: "Glukometer", d: "Cek gula darah mandiri, lengkap dengan strip dan lancet.", t: ["jual"] },
+  { n: "Termometer inframerah", d: "Ukur suhu tubuh cepat tanpa menyentuh kulit.", t: ["jual"] }
+];
+
+function waLink(text) {
+  return "https://wa.me/" + CONFIG.wa + (text ? "?text=" + encodeURIComponent(text) : "");
+}
+
+/* Logo di footer memakai gambar yang sama dengan header */
+(function () {
+  var logos = document.querySelectorAll("img.logo");
+  for (var i = 1; i < logos.length; i++) logos[i].src = logos[0].src;
+  document.getElementById("yr").textContent = new Date().getFullYear();
+})();
+
+/* Kontak */
+document.getElementById("c-wa").textContent = CONFIG.waDisplay;
+document.getElementById("c-mail").textContent = CONFIG.email;
+document.getElementById("c-addr").textContent = CONFIG.address;
+
+/* Tombol WhatsApp umum */
+var waButtons = document.querySelectorAll("[data-wa]");
+function setGeneralLinks() {
+  waButtons.forEach(function (a) {
+    if (a.id === "wa-send") return;
+    var m = a.getAttribute("data-msg");
+    a.href = waLink("Halo Prime Medika Indonesia, saya ingin " + (m || "bertanya tentang layanan Anda") + ".");
+  });
+}
+setGeneralLinks();
+
+/* Formulir Tanya cepat */
+var fLayanan = document.getElementById("f-layanan");
+var fAlat = document.getElementById("f-alat");
+var fNama = document.getElementById("f-nama");
+var fKet = document.getElementById("f-ket");
+var send = document.getElementById("wa-send");
+function buildMessage() {
+  var t = "Halo Prime Medika Indonesia, saya ingin " + fLayanan.value;
+  if (fAlat.value.trim()) t += ": " + fAlat.value.trim();
+  t += ".";
+  if (fKet.value.trim()) t += "\nKeterangan: " + fKet.value.trim();
+  if (fNama.value.trim()) t += "\nNama: " + fNama.value.trim();
+  send.href = waLink(t);
+}
+[fLayanan, fAlat, fNama, fKet].forEach(function (el) {
+  el.addEventListener("input", buildMessage);
+  el.addEventListener("change", buildMessage);
+});
+document.getElementById("tanya").addEventListener("submit", function (e) { e.preventDefault(); });
+buildMessage();
+
+/* Katalog */
+var grid = document.getElementById("katalog-grid");
+var list = document.getElementById("daftar-alat");
+ITEMS.forEach(function (it) {
+  var o = document.createElement("option");
+  o.value = it.n;
+  list.appendChild(o);
+});
+function label(t) { return t === "sewa" ? "Sewa" : "Jual"; }
+function renderCatalog(filter) {
+  grid.innerHTML = "";
+  ITEMS.filter(function (it) { return filter === "semua" || it.t.indexOf(filter) > -1; }).forEach(function (it) {
+    var card = document.createElement("article");
+    card.className = "item";
+    var tags = it.t.map(function (t) { return '<span class="tag ' + t + '">' + label(t) + "</span>"; }).join("");
+    card.innerHTML = '<div class="tags">' + tags + "</div><h3></h3><p></p>";
+    card.querySelector("h3").textContent = it.n;
+    card.querySelector("p").textContent = it.d;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn ghost small";
+    b.textContent = "Tanya alat ini";
+    b.addEventListener("click", function () {
+      fAlat.value = it.n;
+      fLayanan.selectedIndex = (filter === "jual" || (filter === "semua" && it.t[0] === "jual")) ? 1 : 0;
+      buildMessage();
+      document.getElementById("tanya").scrollIntoView({ block: "center" });
+      fKet.focus({ preventScroll: true });
+    });
+    card.appendChild(b);
+    grid.appendChild(card);
+  });
+}
+var tabs = document.querySelectorAll(".tab");
+function setFilter(f) {
+  tabs.forEach(function (t) { t.setAttribute("aria-pressed", String(t.getAttribute("data-f") === f)); });
+  renderCatalog(f);
+}
+tabs.forEach(function (t) { t.addEventListener("click", function () { setFilter(t.getAttribute("data-f")); }); });
+document.querySelectorAll("[data-filter]").forEach(function (a) {
+  a.addEventListener("click", function () { setFilter(a.getAttribute("data-filter")); });
+});
+setFilter("semua");
+</script>
+
+<div id="aufst-bar" style="position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:2147483000;display:flex;align-items:center;gap:10px;max-width:calc(100% - 24px);background:#14171E;color:#F3F1EC;font:600 13px/1.35 Inter,Segoe UI,system-ui,sans-serif;padding:8px 8px 8px 14px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12)"><a href="/#karya" style="color:#F3F1EC;text-decoration:none;white-space:nowrap">← <b style="color:#FF8A2B">aufst</b>.my.id</a><span style="opacity:.75;font-weight:500;font-size:12px">Contoh karya desain web · bukan situs resmi · kontak di halaman ini hanya contoh</span><button onclick="this.parentNode.remove()" aria-label="Tutup" style="border:0;background:rgba(255,255,255,.12);color:#fff;width:26px;height:26px;border-radius:50%;cursor:pointer;flex:none">✕</button></div></body></html>

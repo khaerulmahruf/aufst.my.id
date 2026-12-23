@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0E1117"><title>ESP32 Arcade Gamepad</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{height:100%;background:#0E1117;color:#E8ECF2;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;touch-action:none}
+.pad{height:100%;display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:center;gap:2vw;padding:4vh 4vw}
+.dpad{justify-self:center;width:min(52vh,30vw);aspect-ratio:1;border-radius:50%;background:#1A1F29;position:relative;box-shadow:inset 0 0 0 2px #262D3A,0 8px 24px rgba(0,0,0,.4)}
+.dpad i{position:absolute;width:34%;height:34%;border-radius:18%;background:#2A3242;display:grid;place-items:center;color:#8C96A8;font-style:normal;font-size:min(6vh,4vw);transition:background .06s,color .06s}
+.dpad .u{left:33%;top:4%}.dpad .d{left:33%;bottom:4%}.dpad .l{left:4%;top:33%}.dpad .r{right:4%;top:33%}
+.dpad i.on{background:#2F6BFF;color:#fff}
+.mid{display:flex;flex-direction:column;align-items:center;gap:2.4vh}
+.scr{width:100%;background:#151A22;border:1.5px solid #262D3A;border-radius:14px;padding:1.6vh 1.6vw;text-align:center}
+.st{font-size:min(4vh,2vw);color:#8C96A8;display:flex;align-items:center;justify-content:center;gap:6px}
+.st b{width:9px;height:9px;border-radius:50%;background:#FF5C5C;display:inline-block}.st b.ok{background:#2FBF71}
+.gn{font-weight:800;letter-spacing:.08em;font-size:min(6.6vh,3.2vw);margin:.6vh 0}
+.row{display:flex;justify-content:center;gap:3vw;font-size:min(4.6vh,2.3vw);color:#C9D1DD}
+.row span em{font-style:normal;color:#FF8A2B;font-weight:700}
+.start,.fs{border:0;border-radius:999px;font-weight:800;letter-spacing:.12em;cursor:pointer}
+.start{background:#2A3242;color:#E8ECF2;padding:2.2vh 6vw;font-size:min(4.4vh,2.2vw)}
+.start.on{background:#FF8A2B;color:#1A1206}
+.fs{background:none;color:#8C96A8;border:1px solid #2A3242;padding:1.2vh 2.6vw;font-size:min(3.4vh,1.7vw)}
+.ab{justify-self:center;position:relative;width:min(56vh,30vw);aspect-ratio:1.15}
+.ab button{position:absolute;width:46%;aspect-ratio:1;border-radius:50%;border:0;font-weight:900;font-size:min(8vh,4.4vw);color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.35);transition:transform .05s}
+.ab .a{right:0;top:4%;background:#E5484D}.ab .b{left:0;bottom:4%;background:#2F6BFF}
+.ab button.on{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.35);filter:brightness(1.15)}
+.rot{display:none;position:fixed;inset:0;background:#0E1117;align-items:center;justify-content:center;text-align:center;padding:30px;font-size:18px;color:#C9D1DD;z-index:9}
+@media (orientation:portrait) and (max-width:700px){.rot{display:flex}}
+</style></head>
+<body>
+<div class="pad">
+  <div class="dpad" id="dpad"><i class="u">▲</i><i class="l">◀</i><i class="r">▶</i><i class="d">▼</i></div>
+  <div class="mid">
+    <div class="scr">
+      <div class="st"><b id="dot"></b><span id="st">Menghubungkan…</span></div>
+      <div class="gn" id="gn">ESP32 ARCADE</div>
+      <div class="row"><span>Skor <em id="sc">0</em></span><span>Top <em id="hi">0</em></span><span id="lv"></span><span id="snd">🔊</span></div>
+    </div>
+    <button class="start" id="start">START</button>
+    <button class="fs" id="fs">LAYAR PENUH</button>
+  </div>
+  <div class="ab"><button class="b" id="bb">B</button><button class="a" id="ba">A</button></div>
+</div>
+<div class="rot">Putar HP ke posisi landscape ↻</div>
+<script>
+(function(){
+var BIT={u:1,d:2,l:4,r:8,a:16,b:32,s:64},touch={},keys=0,sent=-1,link;
+function mask(){var m=keys;for(var k in touch)m|=touch[k];return m}
+function send(force){var m=mask();paint(m);if(m!==sent||force){sent=m;link.send('m:'+m)}}
+function paint(m){var q=function(s){return document.querySelector(s)};
+  q('.dpad .u').classList.toggle('on',!!(m&1));q('.dpad .d').classList.toggle('on',!!(m&2));q('.dpad .l').classList.toggle('on',!!(m&4));q('.dpad .r').classList.toggle('on',!!(m&8));
+  q('#ba').classList.toggle('on',!!(m&16));q('#bb').classList.toggle('on',!!(m&32));q('#start').classList.toggle('on',!!(m&64))}
+function buzz(p){if(navigator.vibrate)try{navigator.vibrate(p)}catch(e){}}
+function status(ok,t){document.getElementById('dot').className=ok?'ok':'';document.getElementById('st').textContent=t}
+function show(d){if(d.ev){buzz(d.ev==='hit'?[60,40,60]:d.ev==='over'?300:25);return}
+  var n={SNAKE:'SNAKE',SHOOTER:'SPACE SHOOTER'}[d.g]||d.g,s={menu:'MENU',pause:'PAUSE',over:'GAME OVER'}[d.st];
+  document.getElementById('gn').textContent=s?(d.st==='menu'?n:s):n;
+  document.getElementById('sc').textContent=d.s;document.getElementById('hi').textContent=d.h;
+  document.getElementById('lv').textContent=(d.g==='SHOOTER'&&d.st!=='menu')?'♥'.repeat(d.l||0):'';
+  document.getElementById('snd').textContent=d.snd?'🔊':'🔇'}
+// Transport: WebSocket ke ESP32, atau postMessage saat dijalankan di simulasi
+if(window.parent!==window&&window.name==='sim'){
+  link={send:function(t){parent.postMessage({arcade:t},'*')}};
+  addEventListener('message',function(e){if(e.data&&e.data.arcadeState)show(e.data.arcadeState)});
+  status(true,'Simulasi tersambung');setTimeout(function(){send(true)},50);
+}else{
+  var ws=null,q=[];
+  link={send:function(t){if(ws&&ws.readyState===1)ws.send(t)}};
+  (function connect(){ws=new WebSocket('ws://'+location.hostname+':81/');
+    ws.onopen=function(){status(true,'Terhubung ke ESP32');send(true)};
+    ws.onmessage=function(e){try{show(JSON.parse(e.data))}catch(x){}};
+    ws.onclose=function(){status(false,'Terputus, menyambung ulang…');setTimeout(connect,1000)};
+    ws.onerror=function(){try{ws.close()}catch(x){}}})();
+}
+setInterval(function(){send(true)},1000);
+// D-pad: satu area sentuh, arah dari posisi jari terhadap titik tengah
+var dp=document.getElementById('dpad');
+function dirAt(e){var r=dp.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
+  if(Math.hypot(x,y)<r.width*.12)return 0;return Math.abs(x)>Math.abs(y)?(x<0?BIT.l:BIT.r):(y<0?BIT.u:BIT.d)}
+function bindArea(el,fn){
+  el.addEventListener('pointerdown',function(e){e.preventDefault();el.setPointerCapture(e.pointerId);touch[e.pointerId]=fn(e);buzz(12);send()});
+  el.addEventListener('pointermove',function(e){if(e.pointerId in touch){var v=fn(e);if(v!==touch[e.pointerId]){touch[e.pointerId]=v;send()}}});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(function(t){el.addEventListener(t,function(e){if(e.pointerId in touch){delete touch[e.pointerId];send()}})})}
+bindArea(dp,dirAt);
+bindArea(document.getElementById('ba'),function(){return BIT.a});
+bindArea(document.getElementById('bb'),function(){return BIT.b});
+bindArea(document.getElementById('start'),function(){return BIT.s});
+// Semua tombol dilepas saat halaman disembunyikan
+function release(){touch={};keys=0;send(true)}
+document.addEventListener('visibilitychange',function(){if(document.hidden)release()});addEventListener('blur',release);
+// Keyboard untuk pengujian dari laptop
+var KM={ArrowUp:1,KeyW:1,ArrowDown:2,KeyS:2,ArrowLeft:4,KeyA:4,ArrowRight:8,KeyD:8,KeyZ:16,KeyX:32,Enter:64};
+addEventListener('keydown',function(e){var b=KM[e.code];if(b){e.preventDefault();keys|=b;send()}});
+addEventListener('keyup',function(e){var b=KM[e.code];if(b){keys&=~b;send()}});
+document.getElementById('fs').onclick=function(){var d=document.documentElement;
+  (d.requestFullscreen?d.requestFullscreen():Promise.reject()).then(function(){if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){})}).catch(function(){})};
+})();
+</script>
+</body></html>
