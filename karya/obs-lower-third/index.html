@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="author" content="Khaerul Mahruf">
+<title>OBS Lower Third Dock · simulasi · Khaerul Mahruf</title>
+<meta name="description" content="Simulasi interaktif OBS Lower Third Dock: lower third, ticker, jam, papan skor dengan timer, sponsor, dan dua output landscape + portrait dari satu overlay.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@600;700&display=swap">
+<style>
+:root{--bg:#0E1322;--card:#1A2238;--card2:#232B45;--ink:#F2F0EA;--mut:#9AA3B8;--blue:#2F6BFF;--acc:#FF8A2B;--lime:#D7F36B;--line:rgba(255,255,255,.1);--head:"Space Grotesk",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;padding:24px 16px 64px}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+.back{font:600 14px var(--mono);color:var(--mut);text-decoration:none}.back:hover{color:var(--ink)}
+.eyebrow{font:600 13px var(--mono);color:var(--acc);letter-spacing:.06em;text-transform:uppercase}
+h1{font:700 clamp(32px,6vw,54px)/1.02 var(--head);letter-spacing:-.04em;margin-top:8px}
+h1 em{font-style:normal;background:var(--acc);color:#1A1206;padding:0 .12em;border-radius:.12em}
+h2{font:700 24px var(--head);letter-spacing:-.02em}
+.lead{color:var(--mut);max-width:70ch;margin-top:12px}
+.note{font-size:13px;color:var(--mut)}
+/* panggung */
+.studio{display:grid;gap:16px;grid-template-columns:1fr}
+@media (min-width:900px){.studio{grid-template-columns:minmax(0,1fr) 300px}}
+.outs{display:flex;gap:14px;align-items:flex-start}
+.scr{position:relative;flex:1;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(40% 55% at 22% 0%,rgba(255,200,120,.55),transparent 70%),radial-gradient(40% 55% at 78% 0%,rgba(120,160,255,.5),transparent 70%),linear-gradient(#1b1430,#120c1c 60%,#0a0710);container-type:inline-size}
+.scr.v{flex:0 0 auto;width:min(210px,30%);aspect-ratio:9/16}
+.stage{position:absolute;left:0;right:0;bottom:0;height:28%;background:linear-gradient(#2a1d36,#140d1c)}
+.ppl{position:absolute;bottom:22%;width:7%;height:28%;border-radius:40% 40% 8% 8%;background:#06040a}
+.ppl::before{content:'';position:absolute;left:18%;top:-30%;width:64%;aspect-ratio:1;border-radius:50%;background:#06040a}
+.v .ppl{width:16%;height:22%}
+.live{position:absolute;left:3%;top:4%;font:700 clamp(8px,1.8cqi,15px) var(--mono);background:#E5352B;color:#fff;padding:.35em .7em;border-radius:.45em;display:flex;gap:.5em;align-items:center}.live i{width:.55em;height:.55em;border-radius:50%;background:#fff;animation:bl 1.2s infinite}
+@keyframes bl{50%{opacity:.3}}
+.clk{position:absolute;right:3%;top:4%;font:700 clamp(8px,2cqi,17px) var(--mono);background:rgba(0,0,0,.55);padding:.35em .7em;border-radius:.45em;transition:opacity .3s}
+.bug{position:absolute;right:3%;top:13%;font:700 clamp(7px,1.6cqi,13px)/1.1 var(--head);color:rgba(255,255,255,.8);text-align:right}
+.v .bug{top:9%}
+.lt{position:absolute;left:4%;bottom:19%;display:flex;max-width:92%;clip-path:inset(0 100% 0 0);transition:clip-path .55s cubic-bezier(.2,.8,.2,1)}
+.lt.on{clip-path:inset(0 0 0 0)}
+.lt .ac{width:clamp(4px,1.1cqi,10px);background:var(--acc);flex:none}
+.lt .bx{background:rgba(14,19,34,.94);padding:.6em 1.1em .7em;min-width:0}
+.lt b{display:block;font:700 clamp(12px,3.6cqi,30px)/1.1 var(--head);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lt span{display:block;font:600 clamp(8px,1.8cqi,15px) var(--mono);color:var(--acc);margin-top:.3em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v .lt{}.v .lt b{font-size:clamp(10px,7.5cqi,22px)}.v .lt span{font-size:clamp(7px,4cqi,12px)}
+.tick{position:absolute;left:0;right:0;bottom:0;height:8%;min-height:16px;background:var(--acc);color:#1A1206;font:700 clamp(8px,2cqi,17px) var(--head);display:flex;align-items:center;overflow:hidden;white-space:nowrap;transform:translateY(105%);transition:transform .4s}
+.tick.on{transform:none}
+.tick .lb{background:#1A1206;color:var(--acc);height:100%;display:flex;align-items:center;padding:0 1em;font:700 .85em var(--mono);flex:none;position:relative;z-index:2}
+.tick .tx{display:inline-block;padding-left:100%;animation:run 22s linear infinite}
+@keyframes run{to{transform:translateX(-100%)}}
+
+.sb{position:absolute;left:3%;top:13%;display:flex;font:700 clamp(9px,2.2cqi,19px) var(--head);border-radius:.5em;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.4);opacity:0;transform:translateX(-12%);transition:opacity .35s,transform .35s}
+.sb.on{opacity:1;transform:none}
+.sb span{padding:.4em .7em;background:rgba(14,19,34,.95);white-space:nowrap}.sb .sc{background:var(--blue);min-width:4.2em;text-align:center;transition:background .5s,color .5s}.sb .sc.flash{background:var(--lime);color:#1d2408}.sb .tm{background:#111;font-family:var(--mono);color:var(--lime)}
+.v .sb{left:3%;font-size:clamp(8px,4.6cqi,13px)}
+.sp{position:absolute;left:50%;bottom:11%;transform:translateX(-50%) scale(.85);opacity:0;display:flex;gap:.6em;align-items:center;background:rgba(255,255,255,.93);color:#14161C;padding:.55em .9em;border-radius:.7em;font:700 clamp(6px,1.3cqi,11px) var(--mono);transition:opacity .35s,transform .45s cubic-bezier(.3,1.5,.5,1)}
+.sp.on{opacity:1;transform:translateX(-50%) scale(1)}
+.sp i{font-style:normal;width:5.5em;height:2.3em;border-radius:.4em;background:#E3E6EC;display:grid;place-items:center;color:#5C5F68;font-family:var(--head)}
+.v .sp{flex-wrap:wrap;justify-content:center;width:80%;font-size:clamp(6px,3.4cqi,9px)}
+.id{position:absolute;inset:0;display:grid;place-items:center;background:rgba(14,19,34,.0);pointer-events:none}
+.id div{font:700 clamp(18px,7cqi,60px) var(--head);letter-spacing:-.04em;opacity:0;transform:scale(.7)}
+.id.go{animation:idbg 2.2s ease forwards}.id.go div{animation:idtx 2.2s cubic-bezier(.2,.9,.3,1) forwards}
+@keyframes idbg{0%{background:rgba(14,19,34,0)}15%,75%{background:rgba(14,19,34,.85)}100%{background:rgba(14,19,34,0)}}
+@keyframes idtx{0%{opacity:0;transform:scale(.7)}20%,75%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.15)}}
+.id em{font-style:normal;color:var(--acc)}
+.outlbl{display:flex;justify-content:space-between;font:600 12px var(--mono);color:var(--mut);margin-top:8px}
+.v .live,.v .clk{top:11%}.v .bug{top:16.5%}.v .sb{top:17%}
+.v .sp{top:24%;bottom:auto}.v .lt{bottom:36%}.v .tick{bottom:27%;height:4.5%}
+.v .ppl:nth-child(1){left:14%!important}.v .ppl:nth-child(2){left:42%!important}.v .ppl:nth-child(3){left:70%!important}
+.v::after{content:'';position:absolute;left:0;right:0;top:0;height:9%;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.06) 0 6px,transparent 6px 12px);pointer-events:none}
+.v::before{content:'';position:absolute;left:0;right:0;bottom:0;height:25%;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.06) 0 6px,transparent 6px 12px);pointer-events:none;z-index:3}
+/* dock */
+.dock{background:#1E2235;border:1px solid var(--line);border-radius:18px;overflow:hidden;align-self:start}
+.dock .hd{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#171a2a;font:700 14px var(--mono);color:var(--mut)}.dock .hd b{color:var(--ink)}
+.grp{padding:14px 16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.grp h3{font:700 13px var(--mono);color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button{font:700 14px var(--head);color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:10px 12px;cursor:pointer;flex:1;min-width:0}
+button:hover{border-color:rgba(255,255,255,.3)}
+button.on{background:var(--acc);color:#1A1206;border-color:transparent}
+input{width:100%;font:600 14px Inter,sans-serif;color:var(--ink);background:#141828;border:1px solid var(--line);border-radius:10px;padding:9px 11px;outline:none}input:focus{border-color:var(--acc)}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}.chk input{width:auto;accent-color:var(--acc)}
+/* info */
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.c b{display:block;font:700 18px var(--head);margin-bottom:6px}.c p{color:var(--mut);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}.tags span{font:600 13px var(--mono);border:1px solid var(--line);border-radius:30px;padding:6px 12px;color:var(--mut)}
+footer{font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="/#karya">← kembali ke portofolio</a>
+  <header>
+    <div class="eyebrow">Produksi siaran · Project LT</div>
+    <h1>OBS Lower Third <em>Dock</em></h1>
+    <p class="lead">Overlay siaran buatan saya untuk live Jatikarya Fest 2026 di YouTube dan TikTok: lower third, ticker, jam, papan skor, dan sponsor, dikendalikan dari satu dock di OBS. Halaman ini simulasinya. Coba klik tombol di panel kontrol.</p>
+  </header>
+
+  <section class="studio">
+    <div>
+      <div class="outs">
+        <div class="scr" id="h"></div>
+        <div class="scr v" id="v"></div>
+      </div>
+      <div class="outlbl"><span>Output 1 · landscape 16:9 (YouTube)</span><span>Output 2 · 9:16 (TikTok) · arsir = UI TikTok</span></div>
+    </div>
+
+    <aside class="dock">
+      <div class="hd"><span><b>OBS LT Dock</b> · simulasi</span><span id="auto">▶ demo</span></div>
+      <div class="grp"><h3>Lower third</h3>
+        <input id="iT" value="Penampilan Band" maxlength="40" aria-label="Judul lower third">
+        <input id="iS" value="SESI MALAM · LIVE DI YOUTUBE & TIKTOK" maxlength="60" aria-label="Subjudul lower third">
+        <div class="row"><button id="bLT">Tampilkan</button><button id="bID">Ident logo</button></div>
+      </div>
+      <div class="grp"><h3>Papan skor</h3>
+        <div class="row"><button id="bSB">Papan skor</button><button id="bTM">Timer ▶</button></div>
+        <div class="row"><button id="bL">+1 RT 01</button><button id="bR">+1 RT 03</button><button id="b0">Reset</button></div>
+      </div>
+      <div class="grp"><h3>Lainnya</h3>
+        <div class="row"><button id="bTK" class="on">Ticker</button><button id="bSP">Sponsor</button><button id="bCK" class="on">Jam</button></div>
+        <label class="chk"><input type="checkbox" id="cV" checked> Tampilkan output portrait</label>
+      </div>
+    </aside>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:14px">
+    <h2>Tentang proyek</h2>
+    <div class="cards">
+      <div class="c"><b>Masalah</b><p>Siaran acara warga butuh grafis seperti TV (nama pengisi acara, skor pertandingan, sponsor) yang bisa diatur cepat dari satu PC, untuk YouTube dan TikTok sekaligus.</p></div>
+      <div class="c"><b>Solusi</b><p>Overlay HTML sebagai Browser Source plus dock kendali di OBS: lower third beranimasi, ticker, jam, ident logo, papan skor dengan timer, logo sponsor bertingkat, dan dua output (landscape + portrait) dari satu overlay.</p></div>
+      <div class="c"><b>Hasil</b><p>Dikembangkan bertahap hingga v20 untuk siaran Jatikarya Fest 2026. Versi akhir dirampingkan dengan Mode hemat dan font lokal supaya tidak membebani OBS di PC mini.</p></div>
+    </div>
+    <div class="tags"><span>OBS Studio 32</span><span>Browser Source</span><span>Custom Dock</span><span>HTML · CSS · JavaScript</span><span>YouTube + TikTok</span></div>
+  </section>
+
+  <footer>Simulasi ini hanya ilustrasi tampilan: adegan panggung, skor, dan kotak sponsor adalah contoh, bukan rekaman siaran asli. © Khaerul Mahruf · <a href="/">aufst.my.id</a></footer>
+</div>
+
+<script>
+const tpl = `<div class="ppl" style="left:33%"></div><div class="ppl" style="left:45%;height:32%"></div><div class="ppl" style="left:57%"></div><div class="stage"></div>
+<div class="live"><i></i>LIVE</div><div class="clk" data-k="clk">00:00:00</div><div class="bug">JATIKARYA<br>FEST 2026</div>
+<div class="sb" data-k="sb"><span>RT 01</span><span class="sc" data-k="sc">0 – 0</span><span>RT 03</span><span class="tm" data-k="tm">00:00</span></div>
+<div class="lt" data-k="lt"><span class="ac"></span><div class="bx"><b data-k="lb"></b><span data-k="ls"></span></div></div>
+<div class="sp" data-k="sp">DIDUKUNG OLEH<i>SPONSOR</i><i>SPONSOR</i><i>SPONSOR</i></div>
+<div class="tick on" data-k="tk"><span class="lb">INFO</span><span class="tx">Saksikan siaran langsung di YouTube & TikTok ✦ Doorprize diundi pukul 21.00 ✦ Terima kasih para sponsor & panitia ✦</span></div>
+<div class="id" data-k="id"><div>JATIKARYA <em>FEST</em> 2026</div></div>`;
+const $ = id => document.getElementById(id);
+const outs = [$('h'), $('v')]; outs.forEach(o => o.innerHTML = tpl);
+const all = k => outs.map(o => o.querySelector(`[data-k=${k}]`));
+const st = { lt: false, sb: false, run: false, l: 0, r: 0, secs: 0, tk: true, sp: false, ck: true };
+function sync() {
+  all('lb').forEach(e => e.textContent = $('iT').value || ' '); all('ls').forEach(e => e.textContent = $('iS').value || ' ');
+  all('lt').forEach(e => e.classList.toggle('on', st.lt)); all('sb').forEach(e => e.classList.toggle('on', st.sb));
+  all('tk').forEach(e => e.classList.toggle('on', st.tk)); all('sp').forEach(e => e.classList.toggle('on', st.sp));
+  all('clk').forEach(e => e.style.opacity = st.ck ? 1 : 0);
+  all('sc').forEach(e => e.textContent = `${st.l} – ${st.r}`);
+  const m = Math.floor(st.secs / 60), s = Math.floor(st.secs % 60); all('tm').forEach(e => e.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0'));
+  $('bLT').classList.toggle('on', st.lt); $('bLT').textContent = st.lt ? 'Sembunyikan' : 'Tampilkan';
+  $('bSB').classList.toggle('on', st.sb); $('bTM').classList.toggle('on', st.run); $('bTM').textContent = st.run ? 'Timer ❚❚' : 'Timer ▶';
+  $('bTK').classList.toggle('on', st.tk); $('bSP').classList.toggle('on', st.sp); $('bCK').classList.toggle('on', st.ck);
+}
+function flash() { all('sc').forEach(e => { e.classList.add('flash'); setTimeout(() => e.classList.remove('flash'), 700); }); }
+function ident() { all('id').forEach(e => { e.classList.remove('go'); void e.offsetWidth; e.classList.add('go'); }); }
+let demo = true; const stopDemo = () => { if (demo) { demo = false; $('auto').textContent = 'manual'; } };
+const act = {
+  bLT: () => st.lt = !st.lt, bID: ident, bSB: () => st.sb = !st.sb, bTM: () => { st.run = !st.run; if (st.run) st.sb = true; },
+  bL: () => { st.l++; st.sb = true; flash(); }, bR: () => { st.r++; st.sb = true; flash(); }, b0: () => { st.l = st.r = 0; st.secs = 0; st.run = false; },
+  bTK: () => st.tk = !st.tk, bSP: () => st.sp = !st.sp, bCK: () => st.ck = !st.ck
+};
+Object.keys(act).forEach(id => $(id).onclick = () => { stopDemo(); act[id](); sync(); });
+['iT', 'iS'].forEach(id => $(id).oninput = () => { stopDemo(); sync(); });
+$('cV').onchange = e => $('v').style.display = e.target.checked ? '' : 'none';
+$('auto').style.cursor = 'pointer'; $('auto').onclick = () => { demo = !demo; $('auto').textContent = demo ? '▶ demo' : 'manual'; if (demo) step = 0; };
+let last = performance.now();
+setInterval(() => {
+  const now = performance.now(); if (st.run) st.secs += (now - last) / 1000; last = now;
+  const d = new Date(); all('clk').forEach(e => e.textContent = d.toTimeString().slice(0, 8)); sync();
+}, 250);
+// demo otomatis berulang sampai pengunjung menyentuh panel
+const script = [() => ident(), () => st.lt = true, () => {}, () => { st.lt = false; st.sb = true; st.run = true; }, () => { st.l++; flash(); }, () => st.sp = true, () => { st.r++; flash(); }, () => { st.sp = false; }, () => { st.sb = false; st.run = false; st.l = st.r = 0; st.secs = 0; }];
+let step = 0;
+setInterval(() => { if (!demo || document.hidden) return; script[step % script.length](); step++; sync(); }, 2400);
+if (matchMedia('(max-width:600px)').matches) { $('cV').checked = false; $('v').style.display = 'none'; }
+sync();
+</script>
+</body>
+</html>
