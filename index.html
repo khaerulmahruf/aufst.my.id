@@ -396,6 +396,100 @@ html[data-theme] .thm-menu{box-shadow:0 18px 40px rgba(0,0,0,.12)}
   .sketch .dr{stroke-dashoffset:0}
   .sketch text{opacity:1}
 }
+/* ===== FX: animasi tambahan (hero kata besar, sorotan karya, jaringan pengalaman, orbit keahlian, jejak, nama besar) ===== */
+.hbig{position:absolute;left:55%;top:44%;transform:translate(-50%,-50%);z-index:0;pointer-events:none;font-family:var(--disp);font-weight:700;font-size:clamp(110px,15vw,230px);line-height:.85;letter-spacing:-.05em;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--ink) 17%,transparent);-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent 100%);mask-image:radial-gradient(closest-side,#000 70%,transparent 100%);text-transform:uppercase;user-select:none}
+.hbig b{font-weight:700;color:var(--ink);-webkit-text-stroke:0;opacity:.07}
+.hbig .ch{display:inline-block;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.hbig .ch.x{transform:translateY(-.25em);opacity:0}
+.h-photo img{position:relative;z-index:1}
+@media (max-width:1100px){.hbig{left:50%;top:auto;bottom:22%;transform:translateX(-50%);font-size:clamp(70px,16vw,140px)}}
+@media (max-width:760px){.hbig{font-size:24vw;bottom:auto;top:46%;left:0;right:0;transform:none;text-align:center;overflow:hidden}}
+
+/* sorotan karya: kartu bertumpuk saat digulir */
+.ss{padding:120px 0 40px}
+.ss-list{position:relative;margin-top:10px}
+.ss-card{position:sticky;display:grid;grid-template-columns:1.25fr 1fr;gap:0;min-height:440px;margin-bottom:70px;border-radius:28px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);box-shadow:0 40px 90px -50px rgba(0,0,0,.7);transform-origin:50% 0;will-change:transform}
+.ss-card .im{position:relative;background:var(--bg3);overflow:hidden}
+.ss-card .im img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.ss-card:hover .im img{transform:scale(1.04)}
+.ss-card .im .no{position:absolute;left:18px;top:16px;font-family:var(--disp);font-weight:700;font-size:.95rem;background:var(--bg);color:var(--ink);padding:6px 12px;border-radius:999px}
+.ss-card .tx{padding:40px 40px 34px;display:flex;flex-direction:column;gap:14px}
+.ss-card .cat{font-family:var(--disp);font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--org)}
+.ss-card h3{font-family:var(--disp);font-size:clamp(28px,3vw,40px);line-height:1.02;letter-spacing:-.03em}
+.ss-card p{color:var(--mut)}
+.ss-card .acts{margin-top:auto;display:flex;gap:12px;flex-wrap:wrap}
+.ss-card .acts a{font-family:var(--disp);font-weight:700;font-size:.9rem;text-decoration:none;padding:11px 18px;border-radius:999px;border:1.5px solid var(--ink)}
+.ss-card .acts a.p{background:var(--ink);color:var(--bg)}
+.ss-card .acts a:hover{background:var(--org);border-color:var(--org);color:#1A1206}
+@media (max-width:860px){.ss-card{grid-template-columns:1fr;min-height:0}.ss-card .im{aspect-ratio:16/10}.ss-card .tx{padding:24px}}
+
+/* jaringan pengalaman */
+.net{position:relative;display:grid;grid-template-columns:1.1fr .6fr 1fr;align-items:center;gap:20px;margin:0 0 70px;padding:34px;border-radius:28px;background:var(--bg2);border:1px solid var(--line);min-height:380px}
+.net svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.net svg.wires path{fill:none;stroke:var(--tline);stroke-width:1.4}
+.net svg.wires path.on{stroke:var(--org);stroke-width:2.2;stroke-dasharray:6 7;animation:wire 1s linear infinite}
+@keyframes wire{to{stroke-dashoffset:-26}}
+.net .ls{display:flex;flex-direction:column;gap:8px;position:relative;z-index:1}
+.net .ls button{all:unset;cursor:pointer;display:flex;flex-direction:column;padding:10px 14px;border-radius:14px;border:1px solid transparent;transition:background .25s,border-color .25s}
+.net .ls button b{font-family:var(--disp);font-size:1rem;line-height:1.2}
+.net .ls button small{color:var(--dim);font-size:.8rem}
+.net .ls button.on{background:var(--bg3);border-color:var(--line)}
+.net .ls button.on b{color:var(--org)}
+.net .me{justify-self:center;position:relative;z-index:1;width:120px;height:120px;border-radius:50%;background:var(--bg3);border:2px solid var(--line);overflow:hidden;box-shadow:0 0 0 10px rgba(255,138,43,.06)}
+.net .me img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.net .bd{position:relative;z-index:1;justify-self:start;display:flex;flex-direction:column;gap:10px}
+.net .bd .lg{width:96px;height:96px;border-radius:26px;display:grid;place-items:center;font-family:var(--disp);font-weight:700;font-size:2rem;color:#fff;transition:background .4s,transform .45s cubic-bezier(.3,1.5,.5,1)}
+.net .bd .lg.pop{transform:scale(.7) rotate(-8deg)}
+.net .bd h4{font-family:var(--disp);font-size:1.3rem;line-height:1.15}
+.net .bd p{color:var(--mut);font-size:.92rem;max-width:300px}
+.net .bd .per{font-family:var(--disp);font-weight:700;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+@media (max-width:860px){.net{grid-template-columns:1fr;padding:22px;gap:18px}.net .me{display:none}.net svg.wires{display:none}.net .ls{flex-direction:row;overflow-x:auto;scrollbar-width:none}.net .ls button{flex:none}}
+
+/* orbit keahlian */
+.orb{position:relative;width:min(560px,92vw);aspect-ratio:1;margin:0 auto 70px}
+.orb .or1{position:absolute;inset:0;border-radius:50%;border:1px dashed var(--tline);animation:spin 70s linear infinite}
+.orb .or2{position:absolute;inset:22%;border-radius:50%;border:1px solid var(--line)}
+.orb .ctr{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none}
+.orb .ctr b{display:block;font-family:var(--disp);font-size:clamp(54px,9vw,88px);line-height:.9;letter-spacing:-.05em}
+.orb .ctr span{display:block;font-family:var(--disp);font-weight:700;font-size:1.05rem;margin-top:6px}
+.orb .ctr small{display:block;color:var(--dim);font-size:.85rem;margin-top:4px}
+.orb .chip{position:absolute;left:50%;top:50%;width:0;height:0}
+.orb .chip span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-family:var(--disp);font-weight:700;font-size:.82rem;padding:7px 12px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);box-shadow:0 8px 20px -10px rgba(0,0,0,.5);animation:spinr 70s linear infinite}
+.orb .chip span i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.orb .spin{position:absolute;inset:0;animation:spin 70s linear infinite}
+.orb.ready .chip span{transition:opacity .6s,transform .6s}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinr{from{rotate:0deg}to{rotate:-360deg}}
+@media (max-width:560px){.orb{width:min(560px,84vw)}.orb .chip span{font-size:.68rem;padding:5px 9px}.orb .ctr span{font-size:.9rem}.orb .ctr small{display:none}}
+
+/* jejak di lapangan */
+.jj{position:relative}
+.jj-box{position:relative}
+#keahlian,#jejak,#kontak,.hero{overflow-x:clip}
+.jj-map{position:relative;border-radius:28px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;aspect-ratio:16/8.5}
+.jj-map svg{position:absolute;inset:0;width:100%;height:100%}
+.jj-map .dot{fill:var(--tline)}
+.jj-map .pin{cursor:pointer}
+.jj-map .pin circle.c{fill:var(--org)}
+.jj-map .pin circle.p{fill:none;stroke:var(--org);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
+.jj-map .pin text{font-family:var(--disp);font-weight:700;font-size:15px;fill:var(--ink)}
+.jj-map .pin.on circle.c{fill:var(--blue)}
+@keyframes pulse{from{transform:scale(.6);opacity:1}to{transform:scale(2.6);opacity:0}}
+.jj-card{position:absolute;width:260px;padding:16px 18px;border-radius:18px;background:var(--bg);border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(0,0,0,.7);transition:left .5s cubic-bezier(.2,.8,.2,1),top .5s cubic-bezier(.2,.8,.2,1),opacity .3s;pointer-events:none}
+.jj-card .yr{font-family:var(--disp);font-weight:700;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--org)}
+.jj-card b{display:block;font-family:var(--disp);font-size:1.1rem;line-height:1.2;margin-top:4px}
+.jj-card p{color:var(--mut);font-size:.88rem;margin-top:4px;line-height:1.45}
+.jj-card .pl{display:flex;gap:6px;align-items:center;font-size:.8rem;color:var(--dim);margin-top:8px}
+@media (max-width:760px){.jj-map{aspect-ratio:1000/620}.jj-map svg{inset:-4% 0}.jj-card{position:relative;left:auto!important;top:auto!important;width:auto;margin-top:14px}.jj-map .pin text{font-size:26px}.jj-map .pin circle.c{r:10}}
+
+/* nama besar di penutup */
+.bigname{font-family:var(--disp);font-weight:700;line-height:.82;letter-spacing:-.05em;white-space:nowrap;text-transform:uppercase;margin:90px 0 10px;overflow:hidden;color:var(--ink)}
+.bigname .ch{display:inline-block;transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.bigname.in .ch{transform:none}
+.bigname .ch.o{color:var(--org)}
+
+@media (prefers-reduced-motion:reduce){.orb .or1,.orb .spin,.orb .chip span,.jj-map .pin circle.p,.net svg.wires path.on{animation:none}.bigname .ch{transform:none}.ss-card{position:relative}}
+
 </style>
 </head>
 <body>
@@ -442,6 +536,7 @@ html[data-theme] .thm-menu{box-shadow:0 18px 40px rgba(0,0,0,.12)}
       </a>
     </div>
 
+    <div class="hbig" id="hBig" aria-hidden="true"></div>
     <div class="h-photo">
       <svg class="ring" viewBox="0 0 440 440" aria-hidden="true"><circle class="r1" cx="220" cy="220" r="210"/><circle class="r1" cx="220" cy="220" r="160"/><circle class="r2" cx="220" cy="220" r="190"/><circle class="r3" cx="220" cy="220" r="210"/></svg>
       <img id="hPhoto" src="foto.webp" alt="" width="720" height="840">
@@ -556,7 +651,15 @@ html[data-theme] .thm-menu{box-shadow:0 18px 40px rgba(0,0,0,.12)}
       </div>
     </div>
     <p class="fcount" id="fcount" aria-live="polite"></p>
+    <div class="net rv" id="net"></div>
     <div class="tl" id="tl"></div>
+  </div>
+</section>
+
+<section class="ss" id="sorotan">
+  <div class="wrap">
+    <div class="sh rv"><div><p class="lbl"><i>/</i> <span id="ssL">Sorotan</span></p><h2 id="ssH">Karya pilihan</h2></div></div>
+    <div class="ss-list" id="ssList"></div>
   </div>
 </section>
 
@@ -570,7 +673,15 @@ html[data-theme] .thm-menu{box-shadow:0 18px 40px rgba(0,0,0,.12)}
 <section class="sec" id="keahlian">
   <div class="wrap">
     <div class="sh rv"><div><p class="lbl"><i>/</i> <span data-i="l_skills">Keahlian &amp; latar</span></p><h2 data-i="h_skills">Yang saya kuasai dan pelajari</h2></div><p data-i="p_skills">Dikelompokkan per bidang, tanpa skor yang dibuat-buat.</p></div>
+    <div class="orb rv" id="orb" aria-hidden="true"></div>
     <div class="se"><div class="rv" id="sk"></div><div class="ed rv" id="ed"></div></div>
+  </div>
+</section>
+
+<section class="sec jj" id="jejak">
+  <div class="wrap">
+    <div class="sh rv"><div><p class="lbl"><i>/</i> <span id="jjL">Jejak</span></p><h2 id="jjH">Dari ruang kontrol sampai lapangan</h2></div><p id="jjP"></p></div>
+    <div class="jj-box rv"><div class="jj-map" id="jjMap"></div><div class="jj-card" id="jjCard"></div></div>
   </div>
 </section>
 
@@ -588,6 +699,7 @@ html[data-theme] .thm-menu{box-shadow:0 18px 40px rgba(0,0,0,.12)}
         <div class="frow"><button class="btn p" type="submit" data-i="fm_send">Kirim pesan</button><span class="fstat" id="fstat" role="status"></span></div>
       </form>
     </div>
+    <div class="bigname" id="bigName" aria-hidden="true"></div>
     <footer id="foot"></footer>
   </div>
 </section>
@@ -647,7 +759,7 @@ function set(id,html){var e=$(id);if(e)e.innerHTML=html}
 function svg(p,box){return '<svg viewBox="'+(box||'0 0 24 24')+'" aria-hidden="true">'+p+'</svg>'}
 function row(it){return '<div class="er"><span>'+esc(it.year)+'</span><div><b>'+esc(it.title)+'</b><small>'+esc(it.sub)+'</small></div></div>'}
 
-function render(d){
+function render(d){window.LANG=LANG;setTimeout(function(){window.FX&&window.FX(d)},0);
   var p=d.profile||{},h=d.hero||{},a=d.about||{},c=d.contact||{},m=d.meta||{};
   document.documentElement.lang=LANG;
   document.querySelectorAll('[data-i]').forEach(function(e){e.textContent=t(e.dataset.i)});
@@ -788,6 +900,149 @@ if(/[?&]preview=1/.test(location.search)){
 if(location.protocol==='file:'){go(fb);return}
 fetch('data.json?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(go,function(){go(fb)});
 })();
+</script>
+<script>
+/* ===== FX: animasi tambahan ===== */
+(function(){
+var REDUCE=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function Q(id){return document.getElementById(id)}
+function L(id,en){return (window.LANG==='en')?en:id}
+var COL=['#2F6BFF','#FF8A2B','#BE78FF','#1FA463','#E5352B','#0EA5B7','#D9A400'];
+function initials(s){s=String(s||'').replace(/\(.*?\)/g,'').replace(/^PT\.?\s+/i,'').trim();var w=s.split(/[\s·.]+/).filter(function(x){return x&&/[A-Za-z0-9]/.test(x[0])});return ((w[0]||'?')[0]+((w[1]||'')[0]||'')).toUpperCase()}
+
+/* 1. kata besar di belakang foto */
+var bigT=null;
+function heroBig(d){
+  var el=Q('hBig');if(!el)return;
+  var words=(d.skills||[]).map(function(g){return String(g.name||'').split(/[&,]/)[0].trim()}).filter(Boolean);
+  if(!words.length)words=[L('Teknologi','Tech'),L('Operasional','Ops'),L('Kreatif','Creative')];
+  var i=0;
+  function show(w){el.innerHTML=w.toUpperCase().split('').map(function(c){return '<span class="ch">'+(c===' '?'&nbsp;':E(c))+'</span>'}).join('')}
+  show(words[0]);
+  if(bigT)clearInterval(bigT);
+  if(REDUCE||words.length<2)return;
+  bigT=setInterval(function(){
+    var chs=el.querySelectorAll('.ch');chs.forEach(function(c,k){setTimeout(function(){c.classList.add('x')},k*28)});
+    setTimeout(function(){i=(i+1)%words.length;show(words[i]);var n=el.querySelectorAll('.ch');n.forEach(function(c){c.classList.add('x')});requestAnimationFrame(function(){n.forEach(function(c,k){setTimeout(function(){c.classList.remove('x')},k*28)})})},chs.length*28+320);
+  },3200);
+}
+
+/* 2. sorotan karya bertumpuk */
+function stack(d){
+  var box=Q('ssList');if(!box)return;
+  var ws=(d.works||[]).filter(function(w){return !w.hidden&&w.image}).slice(0,5);
+  var sec=Q('sorotan');if(sec)sec.style.display=ws.length?'':'none';
+  box.innerHTML=ws.map(function(w,i){
+    var demo=w.demo?'<a class="p" href="'+E(w.demo)+'">'+L('Lihat langsung','Open live')+' ↗</a>':'',lk=w.link?'<a href="'+E(w.link)+'" target="_blank" rel="noopener">'+E(String(w.link).replace(/^https?:\/\//,'').replace(/\/$/,''))+' ↗</a>':'';
+    return '<article class="ss-card" style="top:'+(96+i*18)+'px"><div class="im"><span class="no">'+String(i+1).padStart(2,'0')+'</span><img src="'+E(w.image)+'" alt="'+E(w.title)+'" loading="lazy"></div><div class="tx"><span class="cat">'+E(w.cat)+'</span><h3>'+E(w.title)+'</h3><p>'+E(w.desc)+'</p><div class="acts">'+(demo||lk?demo+(demo?'':lk):'<a href="#karya">'+L('Detail di bawah','Details below')+' ↓</a>')+'</div></div></article>';
+  }).join('');
+  onScroll();
+}
+function onScroll(){
+  var cs=document.querySelectorAll('.ss-card');if(!cs.length||REDUCE)return;
+  var vh=window.innerHeight;
+  cs.forEach(function(c,i){var nx=cs[i+1];if(!nx){c.style.transform='';c.style.filter='';return}
+    var top=parseFloat(c.style.top)||96,r=nx.getBoundingClientRect(),p=Math.max(0,Math.min(1,(vh-r.top)/(vh-top-18)));
+    c.style.transform='scale('+(1-p*.06)+')';c.style.filter='brightness('+(1-p*.35)+')'});
+}
+
+/* 3. jaringan pengalaman */
+var netT=null,netI=0,netItems=[];
+function net(d){
+  var el=Q('net');if(!el)return;
+  netItems=(d.experience||[]).slice(0,5);if(!netItems.length){el.style.display='none';return}
+  var photo=(d.profile&&d.profile.photo)||'foto.webp';
+  el.innerHTML='<svg class="wires" aria-hidden="true"></svg><div class="ls" role="tablist">'+netItems.map(function(x,i){return '<button type="button" role="tab" data-i="'+i+'"><b>'+E(x.role)+'</b><small>'+E(String(x.company).split('·')[0].trim())+'</small></button>'}).join('')+'</div><div class="me"><img src="'+E(photo)+'" alt=""></div><div class="bd"><span class="lg" id="netLg"></span><span class="per" id="netPer"></span><h4 id="netH"></h4><p id="netP"></p></div>';
+  el.querySelectorAll('.ls button').forEach(function(b){b.addEventListener('click',function(){netSel(+b.dataset.i,true)});b.addEventListener('mouseenter',function(){netSel(+b.dataset.i,true)})});
+  netSel(0);
+  if(netT)clearInterval(netT);
+  if(!REDUCE)netT=setInterval(function(){if(!el.matches(':hover'))netSel((netI+1)%netItems.length)},2800);
+}
+function netSel(i,user){
+  var el=Q('net');if(!el||!netItems[i])return;netI=i;var x=netItems[i];
+  el.querySelectorAll('.ls button').forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i)});
+  var lg=Q('netLg');lg.classList.add('pop');setTimeout(function(){lg.textContent=initials(x.company);lg.style.background=COL[i%COL.length];lg.classList.remove('pop')},160);
+  Q('netPer').textContent=x.period||'';Q('netH').textContent=String(x.company||'');Q('netP').textContent=x.desc||'';
+  wires();
+}
+function wires(){
+  var el=Q('net');if(!el)return;var sv=el.querySelector('svg.wires');if(!sv||getComputedStyle(sv).display==='none')return;
+  var R=el.getBoundingClientRect(),me=el.querySelector('.me').getBoundingClientRect(),lg=Q('netLg').getBoundingClientRect();
+  var mx=me.left-R.left,my=me.top-R.top+me.height/2,s='';
+  el.querySelectorAll('.ls button').forEach(function(b,k){var r=b.getBoundingClientRect(),x0=r.right-R.left,y0=r.top-R.top+r.height/2,dx=(mx-x0)*.5;
+    s+='<path class="'+(k===netI?'on':'')+'" d="M'+x0+' '+y0+' C'+(x0+dx)+' '+y0+' '+(mx-dx)+' '+my+' '+mx+' '+my+'"/>'});
+  var ex=me.right-R.left,lx=lg.left-R.left,ly=lg.top-R.top+lg.height/2;
+  s+='<path class="on" d="M'+ex+' '+my+' C'+(ex+(lx-ex)*.5)+' '+my+' '+(ex+(lx-ex)*.5)+' '+ly+' '+lx+' '+ly+'"/>';
+  sv.innerHTML=s;
+}
+
+/* 4. orbit keahlian */
+function orbit(d){
+  var el=Q('orb');if(!el)return;var gs=d.skills||[];if(!gs.length){el.style.display='none';return}
+  var total=gs.reduce(function(s,g){return s+(g.items||[]).length},0),pick=[];
+  var per=Math.ceil(12/gs.length);gs.forEach(function(g){(g.items||[]).map(function(t){return String(t).split(/[,(&]/)[0].trim()}).filter(function(t){return t.length>=3&&t.length<=16}).slice(0,per).forEach(function(t){pick.push({t:t,c:g.color||'#D3D7DE'})})});
+  pick=pick.slice(0,window.innerWidth<600?8:12);
+  // selang-seling antar bidang supaya warnanya tersebar
+  var by={};pick.forEach(function(p){(by[p.c]=by[p.c]||[]).push(p)});var keys=Object.keys(by),mix=[];
+  for(var k=0;mix.length<pick.length;k++)keys.forEach(function(c){if(by[c][k])mix.push(by[c][k])});
+  var n=mix.length;
+  el.innerHTML='<div class="or1"></div><div class="or2"></div><div class="ctr"><div><b>'+total+'</b><span>'+L('keahlian, satu orang','skills, one person')+'</span><small>'+L('dari jaringan sampai panggung','from networks to the stage')+'</small></div></div><div class="spin">'+mix.map(function(p,i){var a=i/n*Math.PI*2-Math.PI/2,r=window.innerWidth<600?41:46;
+    return '<div class="chip" style="left:'+(50+Math.cos(a)*r)+'%;top:'+(50+Math.sin(a)*r)+'%"><span><i style="background:'+E(p.c)+'"></i>'+E(p.t)+'</span></div>'}).join('')+'</div>';
+}
+
+/* 5. jejak di lapangan (Jabodetabek) */
+var TRAIL=[
+ {x:107.15,y:-6.30,pl:'Cikarang',yr:'2026 – kini',yrEn:'2026 – now',t:'Graha Trans',d:'Fleet Control Staff: memantau armada, SLA, dan laporan harian.',dEn:'Fleet Control Staff: fleet monitoring, SLA and daily reports.'},
+ {x:106.93,y:-6.37,pl:'Jatikarya, Bekasi',yr:'Des 2026',yrEn:'Dec 2026',t:'Jatikarya Fest 2026',d:'Produser live streaming ke YouTube dan TikTok, plus overlay OBS buatan sendiri.',dEn:'Live streaming producer for YouTube and TikTok, with a self-built OBS overlay.'},
+ {x:106.83,y:-6.36,pl:'Kampus UI, Depok',yr:'Des 2026',yrEn:'Dec 2026',t:'UI Ultra Marathon',d:'Dukungan event dan animasi vidiotron.',dEn:'Event support and LED screen animation.'},
+ {x:106.76,y:-6.43,pl:'Kota Depok',yr:'2017 – 2022',yrEn:'2017 – 2022',t:'Pramuka Kota Depok',d:'Tim Kominfo: fotografer, videografer, operator streaming, dan pilot drone.',dEn:'Media team: photographer, videographer, streaming operator and drone pilot.'},
+ {x:107.00,y:-6.24,pl:'Kota Bekasi',yr:'2024',yrEn:'2024',t:'Bekasi Marathon',d:'Marshal di jalur lomba.',dEn:'Course marshal.'},
+ {x:106.98,y:-6.17,pl:'Harapan Indah, Bekasi',yr:'2027',yrEn:'2027',t:'Bekasi 10K',d:'Pembuatan video trailer event.',dEn:'Event trailer video production.'}
+];
+var jjT=null,jjI=0;
+function proj(p){return [80+((p.x-106.72)/(107.20-106.72))*840,60+((-6.13-p.y)/(-6.13+6.46))*410]}
+function jejak(){
+  var map=Q('jjMap');if(!map)return;
+  var dots='';for(var y=12;y<530;y+=16)for(var x=10;x<1000;x+=16){var nx=x/1000,ny=y/530,v=Math.sin(nx*7.3)+Math.cos(ny*5.1+nx*2.2)+Math.sin((nx+ny)*11)*.5-(Math.pow(nx-.5,2)*3+Math.pow(ny-.52,2)*2.4);if(v>-.6)dots+='<circle class="dot" cx="'+x+'" cy="'+y+'" r="'+(v>.4?2.4:1.7)+'"/>'}
+  var pins=TRAIL.map(function(p,i){var c=proj(p);return '<g class="pin" data-i="'+i+'" tabindex="0" role="button" aria-label="'+E(p.t)+'"><circle class="p" cx="'+c[0]+'" cy="'+c[1]+'" r="9"/><circle class="c" cx="'+c[0]+'" cy="'+c[1]+'" r="7"/><text x="'+(c[0]+13)+'" y="'+(c[1]+5)+'">'+E(p.pl.split(',')[0])+'</text></g>'}).join('');
+  map.innerHTML='<svg viewBox="0 0 1000 530" preserveAspectRatio="xMidYMid slice" aria-hidden="false">'+dots+pins+'</svg>';
+  map.querySelectorAll('.pin').forEach(function(g){var f=function(){jjSel(+g.dataset.i)};g.addEventListener('click',f);g.addEventListener('mouseenter',f);g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})});
+  jjSel(0);
+  if(jjT)clearInterval(jjT);
+  if(!REDUCE)jjT=setInterval(function(){if(!map.matches(':hover'))jjSel((jjI+1)%TRAIL.length)},3400);
+}
+function jjSel(i){
+  var map=Q('jjMap'),cd=Q('jjCard');if(!map||!cd)return;jjI=i;var p=TRAIL[i],en=window.LANG==='en';
+  map.querySelectorAll('.pin').forEach(function(g,k){g.classList.toggle('on',k===i)});
+  cd.innerHTML='<span class="yr">'+E(en?p.yrEn:p.yr)+'</span><b>'+E(p.t)+'</b><p>'+E(en?p.dEn:p.d)+'</p><span class="pl">📍 '+E(p.pl)+'</span>';
+  if(window.innerWidth<=760){cd.style.left='';cd.style.top='';return}
+  var g=map.querySelectorAll('.pin .c')[i].getBoundingClientRect(),R=map.getBoundingClientRect(),h=cd.offsetHeight,px=g.left-R.left+g.width/2,py=g.top-R.top,x=px-130,y=py-h-22;
+  if(y<12)y=py+g.height+30;if(x<12)x=12;if(x+272>R.width)x=R.width-272;if(y+h>R.height-12)y=R.height-h-12;
+  cd.style.left=x+'px';cd.style.top=y+'px';
+}
+
+/* 6. nama besar */
+function bigName(d){
+  var el=Q('bigName');if(!el)return;var nm=String((d.profile&&d.profile.name)||'Khaerul Mahruf').toUpperCase();
+  el.innerHTML=nm.split('').map(function(c,i){return '<span class="ch'+(c==='.'?' o':'')+'" style="transition-delay:'+(i*35)+'ms">'+(c===' '?'&nbsp;':E(c))+'</span>'}).join('')+'<span class="ch o" style="transition-delay:'+(nm.length*35)+'ms">.</span>';
+  fit();
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){el.classList.add('in');io.disconnect()}})},{threshold:.3});io.observe(el)}else el.classList.add('in');
+}
+function fit(){var el=Q('bigName');if(!el)return;var w=el.clientWidth||el.parentNode.clientWidth;el.style.overflow='visible';el.style.fontSize='100px';var sw=el.scrollWidth||1;el.style.fontSize=Math.max(30,Math.floor(100*w/sw*.97))+'px';el.style.overflow=''}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fit()});
+
+/* judul & teks dua bahasa */
+function texts(){
+  var m={ssL:['Sorotan','Highlights'],ssH:['Karya pilihan','Selected work'],netL:['Peta kerja','Work map'],jjL:['Jejak','Footprint'],jjH:['Dari ruang kontrol sampai lapangan','From the control room to the field'],jjP:['Tempat-tempat saya bekerja dan bertugas di Jabodetabek. Ketuk titik untuk detail.','Places around Greater Jakarta where I have worked. Tap a point for details.']};
+  Object.keys(m).forEach(function(k){var e=Q(k);if(e)e.textContent=L(m[k][0],m[k][1])});
+}
+
+window.FX=function(d){try{texts();heroBig(d);stack(d);net(d);orbit(d);jejak();bigName(d)}catch(e){console.error('FX',e)}};
+var raf=0;window.addEventListener('scroll',function(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;onScroll()})},{passive:true});
+window.addEventListener('resize',function(){wires();fit();jjSel(jjI);onScroll()});
+})();
+
 </script>
 </body>
 </html>
